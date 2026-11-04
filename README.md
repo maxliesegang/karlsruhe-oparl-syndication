@@ -44,6 +44,19 @@ Similarity uses original attachment text, with substantive documents ahead of an
 
 Both files are linked from the generated landing page. They are data indexes for viewers; Atom entries retain their existing content. Offline quality tools are `npm run audit:similarity`, `npm run review:similarity`, and `npm run compare:similarity`; the comparison preserves original labels and records assistant judgments separately from human review.
 
+### Places (`paper-orte.json`)
+
+Every generation publishes the streets, addresses and facilities each paper is about, for map viewers:
+
+`{ version: 1, license, attribution, places: { "<placeId>": { name, kind, precision, geometry } }, papers: { "<id>": [ { place, basis, quote, file? } ] } }`
+
+- `basis: "model"`: a language model judged the place affected by the paper, choosing only among places the extractor found in its title and attachments (papers dated 2026 or later). `basis: "title"`: the paper's own title names the place; this is all that is published for papers no model has judged.
+- `quote` is the text passage the place was found in; `file` names `file-contents/<file>.txt` when it came from an attachment.
+- `precision` says what the geometry stands for: an `address` or `site` point, an `extent` (a street as a line) or a `representative` point for a larger area. Streets are not pins.
+- Geometry comes from OpenStreetMap: © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). The place catalogue is committed as `data/location-gazetteer.json.gz` and refreshed with `npm run locations:gazetteer`; the scheduled run does not download it.
+
+Coverage is incomplete by design: ambiguous names (`Hauptstraße` exists in several Stadtteile), junctions and places missing from OpenStreetMap are left out rather than guessed. `npm run audit:locations` reports what the index contains.
+
 ## Local Development
 
 **Requirements:** Node.js ≥ 24 (see `.node-version`), npm

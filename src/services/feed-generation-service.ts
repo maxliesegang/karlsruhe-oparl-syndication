@@ -34,9 +34,17 @@ import {
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
 import { updatePaperSummaries } from './paper-summary-service.js';
+import { readLocationGazetteer } from '../location-gazetteer.js';
+import {
+  buildPaperLocationIndex,
+  buildPaperLocationSources,
+  PAPER_LOCATION_INDEX_FILE_NAME,
+  writePaperLocationIndex,
+} from './paper-location-index-service.js';
+import { updatePaperLocationJudgments } from './paper-location-judgment-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
-import { MeetingDigest, PaperSummary } from '../types/index.js';
+import { MeetingDigest, PaperLocationJudgment, PaperSummary } from '../types/index.js';
 
 interface GenerationManifest {
   version: number;
@@ -216,6 +224,21 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   } catch (error) {
     logger.warn('Paper summary refresh failed; continuing without LLM summaries.', error);
   }
+  // Extracted once and shared, so the published places are exactly the candidates
+  // the model judged. Judgments are fail-open per paper; the index itself is not.
+  const gazetteer = await readLocationGazetteer();
+  const locationSources = buildPaperLocationSources(gazetteer);
+  let locationJudgments = new Map<string, PaperLocationJudgment>();
+  try {
+    locationJudgments = await updatePaperLocationJudgments(locationSources, {
+      enabled: options.generateSummaries,
+    });
+  } catch (error) {
+    logger.warn('Location judgment refresh failed; publishing title evidence only.', error);
+  }
+  await writePaperLocationIndex(
+    buildPaperLocationIndex(locationSources, locationJudgments, gazetteer),
+  );
   // Composed from the summaries the step above certified as current, so a preview
   // can never carry text the feed itself suppresses as stale.
   let meetingDigests: MeetingDigest[] = [];
@@ -265,7 +288,9 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_SUBMITTER_INDEX_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
+        PAPER_LOCATION_INDEX_FILE_NAME,
         'summaries/',
+        'locations/',
         config.meetingDigestFeedFileName,
         'digests/meetings/',
       ],

@@ -11,3 +11,4 @@ export {
   GeneratedPaperSummary,
 } from './paper-summary.js';
 export { MeetingDigest, MeetingDigestBody, MeetingDigestLead } from './meeting-digest.js';
+export { PaperLocationJudgment, PlaceRole } from './paper-location-judgment.js';

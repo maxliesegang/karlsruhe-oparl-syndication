@@ -62,6 +62,15 @@ const PAGE_MARKER = /^(--\s*\d+\s+of\s+\d+\s*--|[–-]\s*\d+\s*[–-])$/;
 
 /** Remove the scheduling table and the checkbox form from one document's extracted text. */
 export function stripTemplateBoilerplate(text: string): string {
+  return processTemplateBoilerplate(text, false);
+}
+
+/** Same removals, with original offsets preserved for source-linked extraction. */
+export function maskTemplateBoilerplate(text: string): string {
+  return processTemplateBoilerplate(text, true);
+}
+
+function processTemplateBoilerplate(text: string, preserveOffsets: boolean): string {
   const lines = text.split('\n');
   const kept: string[] = [];
 
@@ -69,10 +78,17 @@ export function stripTemplateBoilerplate(text: string): string {
     const line = lines[index].trim();
 
     if (CONSULTATION_TABLE_HEADER.test(line)) {
-      index = findTableEnd(lines, index + 1) - 1;
+      const end = findTableEnd(lines, index + 1);
+      if (preserveOffsets)
+        for (let removed = index; removed < end; removed++)
+          kept.push(' '.repeat(lines[removed].length));
+      index = end - 1;
       continue;
     }
-    if (FORM_CHECKBOX.test(line) || EMPTY_FORM_LABEL.test(line)) continue;
+    if (FORM_CHECKBOX.test(line) || EMPTY_FORM_LABEL.test(line)) {
+      if (preserveOffsets) kept.push(' '.repeat(lines[index].length));
+      continue;
+    }
 
     kept.push(lines[index]);
   }

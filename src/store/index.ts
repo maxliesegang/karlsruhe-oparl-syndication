@@ -5,6 +5,7 @@ import { organizationStore } from './organization-store.js';
 import { fileContentStore } from './file-content-store.js';
 import { paperSummaryStore } from './paper-summary-store.js';
 import { meetingDigestStore } from './meeting-digest-store.js';
+import { paperLocationJudgmentStore } from './paper-location-judgment-store.js';
 
 /**
  * Minimal contract the lifecycle helpers below need. Declaring it here keeps
@@ -26,6 +27,7 @@ const registry = {
   fileContents: fileContentStore,
   paperSummaries: paperSummaryStore,
   meetingDigests: meetingDigestStore,
+  paperLocationJudgments: paperLocationJudgmentStore,
 } as const;
 
 /**

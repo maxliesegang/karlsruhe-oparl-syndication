@@ -71,6 +71,20 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
       'Schlüssel und Werte sind die Dateinamen unter papers/ ohne .json.',
   },
   {
+    path: 'paper-orte.json',
+    description:
+      'Orte je Vorlage (Straßen, Adressen, Einrichtungen) mit Geometrie und Fundstelle. ' +
+      '"basis" sagt, ob ein Sprachmodell den Ort als betroffen eingestuft hat ("model") oder ' +
+      'der Titel ihn nennt ("title"); keine Gewähr für Vollständigkeit. Geometrie aus ' +
+      'OpenStreetMap (© OpenStreetMap contributors, ODbL). Schlüssel ist der Dateiname unter papers/.',
+  },
+  {
+    path: 'locations/papers/',
+    description:
+      'Maschinelle Einstufung der Ortskandidaten je Vorlage (LLM, mit Quell-Hash): ' +
+      'locations/papers/<id>.json.',
+  },
+  {
     path: 'papers/',
     description:
       'Eine JSON-Datei je Vorlage, unverändert aus der OParl-API: papers/<id>.json, ' +

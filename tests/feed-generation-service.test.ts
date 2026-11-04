@@ -26,6 +26,11 @@ const mocks = vi.hoisted(() => ({
   writePaperRelationIndex: vi.fn(),
   buildPaperSimilarityIndex: vi.fn().mockReturnValue({ version: 3, papers: {} }),
   writePaperSimilarityIndex: vi.fn(),
+  readLocationGazetteer: vi.fn().mockResolvedValue({ version: 3, sources: {}, places: [] }),
+  buildPaperLocationSources: vi.fn().mockReturnValue([]),
+  updatePaperLocationJudgments: vi.fn().mockResolvedValue(new Map()),
+  buildPaperLocationIndex: vi.fn().mockReturnValue({ version: 1, places: {}, papers: {} }),
+  writePaperLocationIndex: vi.fn(),
   resolveMissingConsultationPapers: vi.fn(),
   writeJsonToDocs: vi.fn(),
   readJsonFromDocs: vi.fn().mockResolvedValue(null),
@@ -97,6 +102,21 @@ vi.mock('../src/services/paper-similarity-index-service.js', () => ({
   PAPER_SIMILARITY_INDEX_FILE_NAME: 'paper-similar.json',
   buildPaperSimilarityIndex: mocks.buildPaperSimilarityIndex,
   writePaperSimilarityIndex: mocks.writePaperSimilarityIndex,
+}));
+
+vi.mock('../src/location-gazetteer.js', () => ({
+  readLocationGazetteer: mocks.readLocationGazetteer,
+}));
+
+vi.mock('../src/services/paper-location-index-service.js', () => ({
+  PAPER_LOCATION_INDEX_FILE_NAME: 'paper-orte.json',
+  buildPaperLocationSources: mocks.buildPaperLocationSources,
+  buildPaperLocationIndex: mocks.buildPaperLocationIndex,
+  writePaperLocationIndex: mocks.writePaperLocationIndex,
+}));
+
+vi.mock('../src/services/paper-location-judgment-service.js', () => ({
+  updatePaperLocationJudgments: mocks.updatePaperLocationJudgments,
 }));
 
 vi.mock('../src/services/agenda-item-record-service.js', () => ({
@@ -196,6 +216,21 @@ describe('generation service cache handling', () => {
     const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
     expect(manifest.artifacts).toContain('paper-relations.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
+  });
+
+  it('publishes places from the one extraction the judgments saw, and judges nothing without summaries', async () => {
+    await runFeedGeneration({ generateSummaries: false });
+    const gazetteer = await mocks.readLocationGazetteer.mock.results[0].value;
+    const sources = mocks.buildPaperLocationSources.mock.results[0].value;
+    expect(mocks.buildPaperLocationSources).toHaveBeenCalledOnce();
+    expect(mocks.updatePaperLocationJudgments).toHaveBeenCalledWith(sources, { enabled: false });
+    const judgments = await mocks.updatePaperLocationJudgments.mock.results[0].value;
+    expect(mocks.buildPaperLocationIndex).toHaveBeenCalledWith(sources, judgments, gazetteer);
+    expect(mocks.writePaperLocationIndex).toHaveBeenCalledWith(
+      mocks.buildPaperLocationIndex.mock.results[0].value,
+    );
+    const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
+    expect(manifest.artifacts).toEqual(expect.arrayContaining(['paper-orte.json', 'locations/']));
   });
 
   it('generates the landing page from the feeds this run actually wrote', async () => {

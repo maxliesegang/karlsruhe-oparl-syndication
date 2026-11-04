@@ -163,6 +163,23 @@ export const config = {
     process.env.SUMMARY_REQUEST_TIMEOUT_MS || '900000',
   ),
 
+  // Which named places a paper actually affects (docs/paper-orte.json). Runs with the
+  // summaries (GENERATE_LLM_SUMMARIES, same key and model) and is bounded separately:
+  // worst case is locationJudgmentMaxItemsPerRun / summaryConcurrency batches at this
+  // timeout, ~80 min at the defaults, on top of the summary step's ~3.3 h against
+  // GitHub's 6 h ceiling. Requests are small, but on 2026-10-30 mimo-v2.6-pro took
+  // ~25 s per paper on one run and timed out on 6 of 50 at 120 s on the next, so
+  // the timeout matches the summaries' and the cap is lower instead.
+  locationJudgmentPromptVersion: process.env.LOCATION_JUDGMENT_PROMPT_VERSION || 'location-de-v2',
+  locationJudgmentMaxItemsPerRun: parseNonNegativeInteger(
+    'LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN',
+    process.env.LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN || '40',
+  ),
+  locationJudgmentRequestTimeoutMs: parsePositiveInteger(
+    'LOCATION_JUDGMENT_REQUEST_TIMEOUT_MS',
+    process.env.LOCATION_JUDGMENT_REQUEST_TIMEOUT_MS || '240000',
+  ),
+
   // The monthly Stadtteil/stadtweit rollup spike's model budget, separate from
   // per-paper summaries and defaulting to a stronger model. There are ~90 rollup
   // calls a month against ~3,000 paper summaries, so the cost difference is
