@@ -19031,6 +19031,11 @@
         "superordinated"
       ]
     },
+    "50399": {
+      "55139": [
+        "cited-by"
+      ]
+    },
     "50400": {
       "41735": [
         "cites"
@@ -27165,6 +27170,12 @@
     "55013": {
       "54643": [
         "same-title"
+      ],
+      "55164": [
+        "cited-by",
+        "reference-family",
+        "same-title",
+        "superordinated"
       ]
     },
     "55026": {
@@ -27215,6 +27226,14 @@
     "55056": {
       "54088": [
         "same-title"
+      ]
+    },
+    "55058": {
+      "55165": [
+        "cited-by",
+        "reference-family",
+        "same-title",
+        "superordinated"
       ]
     },
     "55062": {
@@ -27323,6 +27342,27 @@
         "cites"
       ],
       "54876": [
+        "cites",
+        "reference-family",
+        "same-title",
+        "subordinated"
+      ]
+    },
+    "55139": {
+      "50399": [
+        "cites"
+      ]
+    },
+    "55164": {
+      "55013": [
+        "cites",
+        "reference-family",
+        "same-title",
+        "subordinated"
+      ]
+    },
+    "55165": {
+      "55058": [
         "cites",
         "reference-family",
         "same-title",

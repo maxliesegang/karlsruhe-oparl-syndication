@@ -1,0 +1,58 @@
+{
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682391.pdf",
+      "created": "2026-11-11T07:31:39+01:00",
+      "date": "2026-11-11",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682391.pdf",
+      "fileName": "00682391.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682391",
+      "mimeType": "application/pdf",
+      "modified": "2026-11-26T16:46:12+01:00",
+      "name": "Anfrage Wettersbach",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682395.pdf",
+      "created": "2026-11-11T07:47:02+01:00",
+      "date": "2026-11-11",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682395.pdf",
+      "fileName": "00682395.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682395",
+      "mimeType": "application/pdf",
+      "modified": "2026-11-26T16:46:12+01:00",
+      "name": "Stellungnahme Anfrage",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
+  "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
+  "consultation": [
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104574",
+      "created": "2026-11-11T07:49:10+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38291",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10462",
+      "modified": "2026-11-19T09:20:05+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/34965"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55165",
+      "role": "Kenntnisnahme",
+      "type": "https://schema.oparl.org/1.1/Consultation"
+    }
+  ],
+  "created": "2026-11-11T07:30:33+01:00",
+  "date": "2026-11-11",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55165",
+  "modified": "2026-11-26T16:46:12+01:00",
+  "name": "Vorstellung des LAP bei der Radwegplanung L623 Anfrage Bündnis90/Die Grünen Ortschaftsratsfraktion Wettersbach",
+  "paperType": "Anfrage",
+  "reference": "2026/0850/1",
+  "subordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55058"
+  ],
+  "type": "https://schema.oparl.org/1.1/Paper",
+  "underDirectionOf": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882961"
+  ]
+}
