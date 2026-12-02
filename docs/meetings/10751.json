@@ -38,14 +38,26 @@
   "created": "2025-11-07T09:03:33+01:00",
   "end": "2026-10-27T00:00:00+01:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10751",
+  "invitation": {
+    "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00681598.pdf",
+    "created": "2026-10-13T09:30:16+02:00",
+    "date": "2026-10-13",
+    "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00681598.pdf",
+    "fileName": "00681598.pdf",
+    "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681598",
+    "mimeType": "application/pdf",
+    "modified": "2026-12-02T14:27:37+01:00",
+    "name": "Tagesordnung (öffentlich) Ausschuss/Ortschaftsrat",
+    "type": "https://schema.oparl.org/1.1/File"
+  },
   "location": {
     "created": "2025-11-07T09:03:33+01:00",
     "description": "Sitzungssaal Rathaus Neureut",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10751",
-    "modified": "2026-10-26T13:43:37+01:00",
+    "modified": "2026-12-02T14:27:37+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-10-26T13:43:37+01:00",
+  "modified": "2026-12-02T14:27:37+01:00",
   "name": "Ortschaftsrat Neureut (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/34531"
