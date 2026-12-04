@@ -1,12 +1,7 @@
 {
-  "generatedAt": "2026-11-24T15:00:53.719Z",
+  "generatedAt": "2026-12-04T01:14:30.332Z",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54740",
   "keyPointSources": [
-    {
-      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/679786",
-      "page": 1,
-      "quote": "Gesamtkosten: > 1,1 Mio. € Jährliche/r Budgetbedarf/Folgekosten: > 22.200 €"
-    },
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/679786",
       "page": 6,
@@ -14,24 +9,25 @@
     },
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/679786",
-      "page": 2,
-      "quote": "bei nicht eindeutig feststellbarer Parkberechtigung eine zusätzliche Sichtkontrolle vorgeschrieben"
+      "page": 3,
+      "quote": "in einem abgegrenzten Gebiet (zum Beispiel im Umfeld des BBBank Wildparks)"
     },
+    null,
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/679786",
-      "page": 7,
-      "quote": "Eine Refinanzierung der Kosten der Stufe 1 sowie der jährlichen Kosten von 22.200 Euro bei Stufe 2 erfolgt durch entsprechende Bußgeldeinnahmen"
+      "page": 3,
+      "quote": "Zwingend notwendige Grundlage, um die digitale Parkraumkontrolle durchführen zu können, ist zudem das digitale Parkraumkataster"
     }
   ],
   "keyPoints": [
-    "Insgesamt nennt die Vorlage Gesamtkosten von mehr als 1,1 Mio. Euro sowie jährliche Folgekosten von mehr als 22.200 Euro.",
-    "Die erste Stufe ist als Anmietung eines Scan-Fahrzeugs für voraussichtlich fünf Einsatztage geplant, für die Gesamtkosten von 39.151,00 Euro veranschlagt sind.",
-    "Bundesrechtliche Vorgaben nach § 63g Straßenverkehrsgesetz verlangen bei nicht eindeutig feststellbarer Parkberechtigung eine zusätzliche Sichtkontrolle, was die ursprünglichen Annahmen zur Wirtschaftlichkeit verändert.",
-    "Die Kosten der ersten Stufe sowie die jährlichen Kosten der zweiten Stufe sollen durch entsprechende Bußgeldeinnahmen refinanziert werden."
+    "Die erste Stufe sieht die Anmietung eines Scan-Fahrzeugs für voraussichtlich fünf Einsatztage vor, für die zusammen 39.151,00 Euro veranschlagt sind.",
+    "Der Testeinsatz soll in einem abgegrenzten Gebiet mit hohem Besucheraufkommen erfolgen, als Beispiel nennt die Vorlage das Umfeld des BBBank Wildparks.",
+    "Durch die bundesrechtliche Pflicht zur ergänzenden Sichtkontrolle sinkt die Kontrollleistung gegenüber den ursprünglichen Pilotannahmen, sodass Scan-Fahrzeuge bis auf Weiteres nur die bestehende Überwachung ergänzen.",
+    "Als notwendige Grundlage nennt die Vorlage das digitale Parkraumkataster, das derzeit noch nicht für das gesamte Stadtgebiet vorliegt."
   ],
   "model": "mimo-v2.6-pro",
   "promptVersion": "paper-de-v9",
   "provider": "opencode-go",
-  "sourceHash": "sha256:e9a85deab3256b036cf1000a459f21bf7ef839ec82bc003b943959c7f0add359",
-  "summary": "Die Vorlage schlägt vor, die digitale Parkraumüberwachung mittels Scan-Fahrzeug stufenweise einzuführen, beginnend mit einer kurzfristigen Anmietung zur Erprobung unter realen Bedingungen. Vor jeder weiteren Stufe sollen Wirkungsgrad und Wirtschaftlichkeit evaluiert und entsprechend neu beschlossen werden."
+  "sourceHash": "sha256:8cf1fae9d91e8de1c663a47ea7d9ddeef259d1db19d611bfb2e735ad0b47ccc1",
+  "summary": "Die Vorlage schlägt die stufenweise Einführung der digitalen Parkraumüberwachung mittels Scan-Fahrzeug vor, wobei Wirkungsgrad und Wirtschaftlichkeit vor jeder weiteren Stufe neu bewertet werden sollen. Die Verwaltung beziffert die Gesamtkosten auf mehr als 1,1 Millionen Euro."
 }

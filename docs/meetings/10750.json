@@ -1,6 +1,20 @@
 {
   "agendaItem": [
     {
+      "auxiliaryFile": [
+        {
+          "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00680738.pdf",
+          "created": "2026-09-08T09:22:18+02:00",
+          "date": "2026-09-08",
+          "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00680738.pdf",
+          "fileName": "00680738.pdf",
+          "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/680738",
+          "mimeType": "application/pdf",
+          "modified": "2026-12-03T12:41:33+01:00",
+          "name": "Präsentation_Sachstand_Glasfaserausbau",
+          "type": "https://schema.oparl.org/1.1/File"
+        }
+      ],
       "created": "2026-08-25T13:33:50+02:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/102958",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10750",
@@ -58,6 +72,20 @@
       "type": "https://schema.oparl.org/1.1/AgendaItem"
     }
   ],
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682934.pdf",
+      "created": "2026-12-03T12:41:14+01:00",
+      "date": "2026-12-03",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682934.pdf",
+      "fileName": "00682934.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682934",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-03T12:41:33+01:00",
+      "name": "ORat ö 09_26_",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
   "created": "2025-11-07T08:59:54+01:00",
   "end": "2026-09-15T00:00:00+02:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10750",
@@ -77,10 +105,10 @@
     "created": "2025-11-07T08:59:54+01:00",
     "description": "Sitzungssaal Rathaus Neureut",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10750",
-    "modified": "2026-12-02T14:26:23+01:00",
+    "modified": "2026-12-03T12:41:32+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-12-02T14:26:23+01:00",
+  "modified": "2026-12-03T12:41:32+01:00",
   "name": "Ortschaftsrat Neureut (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/34531"
