@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-09T18:01:24.077Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/48696",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/647670",
+      "quote": "Wir haben festgestellt, dass zumindest einer der eingezeichneten Brunnen seit längerer Zeit nicht funktioniert"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/648140",
+      "quote": "Insgesamt verzeichnet die Datenbank des Gartenbauamtes derzeit 126 Brunnen (inkl. Trinkbrunnen und Wasserspiele)"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/648140",
+      "quote": "Somit stehen aktuell keine Personalkapazitäten für Reparaturen oder Sanierungen von Brunnen im Gartenbauamt zur Verfügung"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/648140",
+      "quote": "Mit dem Liegenschaftsamt wurde eine wöchentliche Aktualisierung im Stadtplan für heiße Tage vereinbart"
+    }
+  ],
+  "keyPoints": [
+    "Als konkretes Beispiel für einen defekten Brunnen nennen die Anfragenden den Trinkwasserbrunnen am Karl-Wolf-Weg bei der Brücke zur Junker-und-Ruh-Straße, der an heißen Tagen häufig genutzt wird.",
+    "Die Verwaltung beziffert die Brunnenbestandsdatenbank des Gartenbauamtes auf 126 Brunnen, darunter 27 mit Trinkwasser gespeist und 35 mit Umwälzpumpen betriebene Brunnen.",
+    "Reparaturen oder Sanierungen von Brunnen sind laut Verwaltung derzeit nicht möglich, weil die Stelle des Brunneningenieurs unbesetzt ist und sich im Ausschreibungsverfahren befindet.",
+    "Der im Anfragebeispiel genannte Trinkbrunnen wurde bereits aus dem Stadtplan entfernt; eine wöchentliche Aktualisierung soll jedoch erst nach Wiederbesetzung der Stelle Brunneningenieur greifen."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:b7d83fd89bdf048ab098144fa388714816d3b7be3e602bc20dbf67c7f8307f44",
+  "summary": "Die Anfrage fragt an, welche Brunnen des Stadtplans für heiße Tage defekt sind, wann sie repariert werden und warum sie weiterhin als nutzbar dargestellt werden. Zudem soll geprüft werden, ob Brunnen und Wasserhähne der Friedhofs-Sanitäranlagen als weitere Trinkwasserbrunnen aufgenommen werden können."
+}

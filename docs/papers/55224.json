@@ -1,0 +1,57 @@
+{
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682918.pdf",
+      "created": "2026-12-02T13:38:46+01:00",
+      "date": "2026-07-17",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682918.pdf",
+      "fileName": "00682918.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682918",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-09T08:01:16+01:00",
+      "name": "Beschlussvorlage",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
+  "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
+  "consultation": [
+    {
+      "created": "2026-12-02T13:38:46+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38373",
+      "modified": "2026-12-02T13:38:46+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/28964"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55224",
+      "role": "Vorberatung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
+    },
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104924",
+      "created": "2026-12-09T07:59:41+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38374",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
+      "modified": "2026-12-09T07:59:41+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55224",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
+    }
+  ],
+  "created": "2026-12-02T13:38:46+01:00",
+  "date": "2026-12-02",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55224",
+  "modified": "2026-12-09T08:01:48+01:00",
+  "name": "Digitale Parkraumkontrolle",
+  "paperType": "Beschlussvorlage",
+  "reference": "2026/0558/1",
+  "subordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54740"
+  ],
+  "type": "https://schema.oparl.org/1.1/Paper",
+  "underDirectionOf": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882964"
+  ]
+}
