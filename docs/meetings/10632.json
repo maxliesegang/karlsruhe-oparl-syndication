@@ -1,7 +1,57 @@
 {
+  "agendaItem": [
+    {
+      "consultation": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38264",
+      "created": "2026-11-06T07:18:00+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104542",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10632",
+      "modified": "2026-11-16T15:41:46+01:00",
+      "name": "Wohnen und Bauen in Karlsruhe - Indikatorenbericht",
+      "number": "1",
+      "order": 1,
+      "public": true,
+      "type": "https://schema.oparl.org/1.1/AgendaItem"
+    },
+    {
+      "consultation": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38118",
+      "created": "2026-10-22T06:45:09+02:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104157",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10632",
+      "modified": "2026-11-26T08:56:37+01:00",
+      "name": "Sachstandsinfo Bebauungsplan Oberer Säuterich",
+      "number": "2",
+      "order": 2,
+      "public": true,
+      "type": "https://schema.oparl.org/1.1/AgendaItem"
+    },
+    {
+      "consultation": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/37772",
+      "created": "2026-12-07T17:16:13+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104908",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10632",
+      "modified": "2026-12-07T17:16:13+01:00",
+      "name": "Weiterentwicklung Karlstraße auf Basis des Reallabors",
+      "number": "3",
+      "order": 3,
+      "public": true,
+      "type": "https://schema.oparl.org/1.1/AgendaItem"
+    }
+  ],
   "created": "2025-10-10T15:13:00+02:00",
   "end": "2026-12-17T18:30:00+01:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10632",
+  "invitation": {
+    "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683025.pdf",
+    "created": "2026-12-07T17:17:39+01:00",
+    "date": "2026-12-07",
+    "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683025.pdf",
+    "fileName": "00683025.pdf",
+    "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683025",
+    "mimeType": "application/pdf",
+    "modified": "2026-12-10T07:29:14+01:00",
+    "name": "Tagesordnung (öffentlich) Ausschuss/Ortschaftsrat",
+    "type": "https://schema.oparl.org/1.1/File"
+  },
   "location": {
     "created": "2022-12-12T11:11:26+01:00",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/rm/67907",
@@ -13,7 +63,7 @@
     "subLocality": "",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-12-09T18:00:57+01:00",
+  "modified": "2026-12-10T07:29:13+01:00",
   "name": "Planungsausschuss (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/38449"

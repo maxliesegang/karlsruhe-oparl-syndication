@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-01T02:24:02.046Z",
+  "generatedAt": "2026-12-10T08:59:21.050Z",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55054",
   "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
+      "page": 2,
+      "quote": "Bei Realisierung der Planung verliert ein landwirtschaftlicher Betrieb Produktionsflächen im Umfang von insgesamt ca. 4,4 ha"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
+      "page": 2,
+      "quote": "Die Stadt kann keine geeigneten Ersatzflächen zur Verfügung stellen ohne in die Existenz anderer Betriebe einzugreifen"
+    },
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
       "page": 2,
@@ -10,28 +20,18 @@
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
       "page": 2,
-      "quote": "In diesem Fall muss der Betrieb gänzlich aufgegeben werden. Um diese Lösung umzusetzen, wurden seit der letzten Vorstellung in den Gremien Verkehrsgutachten"
-    },
-    {
-      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
-      "page": 2,
-      "quote": "Besonders schwerwiegend ist der Wegfall von ca. 0,5 ha geschützter Produktionsflächen in Folienhäusern"
-    },
-    {
-      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681618",
-      "page": 2,
       "quote": "Für die Gebietserweiterung ist eine Änderung des Flächennutzungsplans im Parallelverfahren notwendig. Diese soll im Jahr 2027 erfolgen"
     }
   ],
   "keyPoints": [
-    "Bei Umsetzung des Baugebietes wäre ein landwirtschaftlicher Betrieb existenziell bedroht, wobei die Stadt keine geeigneten Ersatzflächen bereitstellen kann.",
-    "Der Betrieb müsste laut der weiterverfolgten Planungsvariante vollständig aufgegeben werden, da der Geltungsbereich auf sein Betriebsgelände ausgedehnt wird.",
-    "Die Planung lässt Produktionsflächen von insgesamt ca. 4,4 ha Wegfallen, darunter geschützte Flächen in Folienhäusern.",
-    "Die Änderung des Flächennutzungsplans soll im Parallelverfahren im Jahr 2027 erfolgen."
+    "Die Planung lässt einem landwirtschaftlichen Betrieb Produktionsflächen von insgesamt ca. 4,4 ha verlorengehen.",
+    "Davon entfallen ca. 0,5 ha geschützte Produktionsflächen in Folienhäusern, und geeignete Ersatzflächen kann die Stadt nicht bereitstellen, ohne andere Betriebe zu gefährden.",
+    "Das beauftragte Existenzgutachten kommt zu dem Ergebnis, dass der Betrieb durch die Umsetzung des Baugebiets existenziell bedroht ist.",
+    "Für die Gebietserweiterung ist eine Änderung des Flächennutzungsplans im Parallelverfahren vorgesehen, die im Jahr 2027 erfolgen soll."
   ],
   "model": "mimo-v2.6-pro",
   "promptVersion": "paper-de-v9",
   "provider": "opencode-go",
-  "sourceHash": "sha256:884a8461cebd6141fb63a1732b67cce4cbbfa9d6ec5e4a072c50131e9e2ba8c7",
-  "summary": "Die Vorlage informiert zum Bebauungsplan Oberer Säuterich in Durlach über eine geplante Erweiterung des Plangebiets auf das Gelände eines landwirtschaftlichen Betriebs, um dort etwa 100 neue Wohneinheiten zu schaffen. Als nächster Schritt ist die Beantragung der dafür nötigen Flächennutzungsplanänderung beim Nachbarschaftsverband Karlsruhe vorgesehen."
+  "sourceHash": "sha256:4515cb9eb0c8b88a5ddc925909bca96dbe5dbcb88e57b14f4cebb877673c5e7d",
+  "summary": "Die geplante Gebietserweiterung beim Bebauungsplan Oberer Säuterich sieht rund 100 neue Wohneinheiten auf dem Gelände eines landwirtschaftlichen Betriebs vor, der dafür vollständig aufgegeben werden müsste. Als nächsten Schritt soll die dafür nötige Flächennutzungsplanänderung beim Nachbarschaftsverband Karlsruhe beantragt werden."
 }
