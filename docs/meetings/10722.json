@@ -74,6 +74,20 @@
       "type": "https://schema.oparl.org/1.1/AgendaItem"
     }
   ],
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683104.pdf",
+      "created": "2026-12-11T16:01:50+01:00",
+      "date": "2026-12-11",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683104.pdf",
+      "fileName": "00683104.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683104",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-11T16:02:58+01:00",
+      "name": "Protokoll OR 04.11.2026 öffentlich",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
   "created": "2025-10-17T14:38:58+02:00",
   "end": "2026-11-04T00:00:00+01:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10722",
@@ -93,10 +107,10 @@
     "created": "2025-10-17T14:38:58+02:00",
     "description": "Bürgersaal im Rathaus, Pfinztalstr. 33",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10722",
-    "modified": "2026-11-05T09:00:04+01:00",
+    "modified": "2026-12-11T16:02:58+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-11-05T09:00:04+01:00",
+  "modified": "2026-12-11T16:02:58+01:00",
   "name": "Ortschaftsrat Durlach (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/40333"
