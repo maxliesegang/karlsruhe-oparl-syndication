@@ -53,19 +53,6 @@
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54740",
       "role": "Vorberatung",
       "type": "https://schema.oparl.org/1.1/Consultation"
-    },
-    {
-      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104874",
-      "created": "2026-12-03T10:22:17+01:00",
-      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38378",
-      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
-      "modified": "2026-12-04T08:58:14+01:00",
-      "organization": [
-        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
-      ],
-      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54740",
-      "role": "Entscheidung",
-      "type": "https://schema.oparl.org/1.1/Consultation"
     }
   ],
   "created": "2026-07-16T13:49:17+02:00",
@@ -75,6 +62,9 @@
   "name": "Digitale Parkraumkontrolle",
   "paperType": "Beschlussvorlage",
   "reference": "2026/0558",
+  "superordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55224"
+  ],
   "type": "https://schema.oparl.org/1.1/Paper",
   "underDirectionOf": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882964"
