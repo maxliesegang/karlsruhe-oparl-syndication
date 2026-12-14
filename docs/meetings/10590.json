@@ -116,6 +116,20 @@
       "type": "https://schema.oparl.org/1.1/AgendaItem"
     }
   ],
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683111.pdf",
+      "created": "2026-12-14T08:55:20+01:00",
+      "date": "2026-12-14",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683111.pdf",
+      "fileName": "00683111.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683111",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T08:55:41+01:00",
+      "name": "Protokoll Kulturausschuss öffentlich",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
   "created": "2025-10-10T14:06:52+02:00",
   "end": "2026-11-13T18:30:00+01:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10590",
@@ -135,10 +149,10 @@
     "created": "2025-10-10T14:06:52+02:00",
     "description": "Anne-Frank-Haus, Moltkestraße 20",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10590",
-    "modified": "2026-11-16T11:06:42+01:00",
+    "modified": "2026-12-14T08:55:41+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-11-16T11:06:42+01:00",
+  "modified": "2026-12-14T08:55:41+01:00",
   "name": "Kulturausschuss (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/29599"

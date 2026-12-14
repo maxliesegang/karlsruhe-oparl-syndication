@@ -1,16 +1,11 @@
 {
-  "generatedAt": "2026-11-12T16:55:20.265Z",
+  "generatedAt": "2026-12-14T21:03:41.518Z",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54796",
   "keyPointSources": [
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/680869",
       "page": 5,
-      "quote": "vom 1. Januar 2027 bis 31. August 2030 satzungsrechtlich befristet"
-    },
-    {
-      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681093",
-      "page": 2,
-      "quote": "für die beantragte öffentliche Leistung eine Festbetragsgebühr erhoben wird, deren Höhe bei der Beantragung bereits feststeht"
+      "quote": "wird gemäß der Genehmigung durch das Ministerium des Inneren, für Digitalisierung und Europa Baden-Württemberg vom 1. Januar 2027 bis 31. August 2030 satzungsrechtlich befristet"
     },
     {
       "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681093",
@@ -18,20 +13,25 @@
       "quote": "Auf Rahmen-, Wert- oder Zeitgebühren findet dies keine Anwendung"
     },
     {
-      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681095",
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/680869",
       "page": 3,
-      "quote": "ist eine Gebühr von 5 Euro bis 10.000 Euro zu erheben"
+      "quote": "Gebühr für die Reservierung der Trautermine im Onlinetraukalender (OA_M5)"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681095",
+      "page": 1,
+      "quote": "wer die Gebühren- oder Auslagenschuld durch eine gegenüber der Stadt abgegebene schriftliche oder elektronische Erklärung übernommen hat"
     }
   ],
   "keyPoints": [
-    "Die Ausnahmeregelung zur früheren Gebührenentstehung ist satzungsrechtlich befristet.",
-    "Voraussetzung ist ein hinterlegtes Online-Bezahlverfahren sowie eine Festbetragsgebühr, deren Höhe bei der Beantragung bereits feststeht.",
-    "Rahmen-, Wert- oder Zeitgebühren sollen weiterhin erst mit Beendigung der Leistung entstehen.",
-    "Für Leistungen ohne festgelegte Verwaltungsgebühr und ohne Gebührenfreiheit sieht der Entwurf eine Gebühr in einer Bandbreite von 5 Euro bis 10.000 Euro vor."
+    "Die vorzeitige Gebührenentstehung soll satzungsrechtlich auf Anträge zwischen dem 1. Januar 2027 und dem 31. August 2030 begrenzt werden.",
+    "Rahmen-, Wert- oder Zeitgebühren sind von der vorzeitigen Entstehung der Gebührenschuld ausgenommen.",
+    "Im Rahmen von Haushaltssicherungsmaßnahmen der 4. Stufe sind unter anderem Gebühren für die Reservierung von Trauteterminen, die Erteilung von Hausnummern, Genehmigungen nach § 51 BauGB und Baumfällanträge vorgesehen.",
+    "Die Übernahme einer Gebühren- oder Auslagenschuld soll künftig auch durch eine elektronische Erklärung gegenüber der Stadt möglich sein."
   ],
   "model": "mimo-v2.6-pro",
   "promptVersion": "paper-de-v9",
   "provider": "opencode-go",
-  "sourceHash": "sha256:accd97ff8805d74adbc97c5f53d3144e75f9bb37a35b8a501b28af805bc8d5ae",
-  "summary": "Die Vorlage schlägt vor, die Verwaltungsgebührensatzung zu ändern, damit die Gebühren- und Auslagenschuld bei online beantragten Leistungen mit Festbetragsgebühr schon mit Eingang des Antrags entsteht. Zugleich wird die Gebührenfreiheit für Wohlfahrtsorganisationen ausgeweitet, die Schuldnerübernahme elektronisch ermöglicht und ein neues Gebührenverzeichnis eingeführt."
+  "sourceHash": "sha256:ef2cb554783b960b34e4588daf07385f9035f2578768b7e079169e0af6626186",
+  "summary": "Die Vorlage schlägt eine geänderte Verwaltungsgebührensatzung mit neuem Gebührenverzeichnis vor, die zum 1. Januar 2027 in Kraft treten soll. Ergänzend wird eine genehmigte Regelbefreiung umgesetzt, damit Gebühren für elektronisch beantragte Leistungen mit Festbetrag bereits mit Antragstellung entstehen, sofern ein Online-Bezahlverfahren hinterlegt ist."
 }

@@ -661,15 +661,27 @@
           "fileName": "00682875.pdf",
           "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682875",
           "mimeType": "application/pdf",
-          "modified": "2026-12-07T14:13:42+01:00",
+          "modified": "2026-12-14T13:35:31+01:00",
           "name": "24.11.2026",
+          "type": "https://schema.oparl.org/1.1/File"
+        },
+        {
+          "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683160.pdf",
+          "created": "2026-12-14T13:35:05+01:00",
+          "date": "2026-12-14",
+          "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683160.pdf",
+          "fileName": "00683160.pdf",
+          "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683160",
+          "mimeType": "application/pdf",
+          "modified": "2026-12-14T13:35:31+01:00",
+          "name": "GR 24.11.2026 TOP 41",
           "type": "https://schema.oparl.org/1.1/File"
         }
       ],
       "created": "2026-10-27T07:29:44+01:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104303",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10613",
-      "modified": "2026-12-01T10:46:29+01:00",
+      "modified": "2026-12-14T13:35:07+01:00",
       "name": "Bekanntgabe nichtöffentlich gefasster Beschlüsse",
       "number": "41",
       "order": 52,
@@ -678,16 +690,44 @@
       "type": "https://schema.oparl.org/1.1/AgendaItem"
     },
     {
+      "auxiliaryFile": [
+        {
+          "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683161.pdf",
+          "created": "2026-12-14T13:35:19+01:00",
+          "date": "2026-12-14",
+          "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683161.pdf",
+          "fileName": "00683161.pdf",
+          "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683161",
+          "mimeType": "application/pdf",
+          "modified": "2026-12-14T13:35:31+01:00",
+          "name": "GR 24.11.2026 TOP 42",
+          "type": "https://schema.oparl.org/1.1/File"
+        }
+      ],
       "created": "2026-10-27T07:29:44+01:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104304",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10613",
-      "modified": "2026-12-01T10:46:35+01:00",
+      "modified": "2026-12-14T13:35:21+01:00",
       "name": "Mitteilungen des Bürgermeisteramtes",
       "number": "42",
       "order": 53,
       "public": true,
       "result": "Kenntnisnahme",
       "type": "https://schema.oparl.org/1.1/AgendaItem"
+    }
+  ],
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683158.pdf",
+      "created": "2026-12-14T13:34:07+01:00",
+      "date": "2026-12-14",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683158.pdf",
+      "fileName": "00683158.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683158",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T13:35:31+01:00",
+      "name": "GR 24.11.2026 Sitzungseröffnung",
+      "type": "https://schema.oparl.org/1.1/File"
     }
   ],
   "created": "2025-10-10T14:44:10+02:00",
@@ -716,7 +756,7 @@
     "subLocality": "",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-12-07T14:13:42+01:00",
+  "modified": "2026-12-14T13:35:31+01:00",
   "name": "Gemeinderat (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
@@ -729,7 +769,7 @@
     "fileName": "00682745.pdf",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682745",
     "mimeType": "application/pdf",
-    "modified": "2026-12-07T14:13:42+01:00",
+    "modified": "2026-12-14T13:35:31+01:00",
     "name": "Anwesenheit (Protokoll)",
     "type": "https://schema.oparl.org/1.1/File"
   },
