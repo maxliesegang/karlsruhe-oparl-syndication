@@ -26933,6 +26933,14 @@
       "55234": [
         "cited-by",
         "reference-family"
+      ],
+      "55259": [
+        "cited-by",
+        "reference-family"
+      ],
+      "55263": [
+        "cited-by",
+        "reference-family"
       ]
     },
     "54780": {
@@ -27535,6 +27543,13 @@
         "cites"
       ]
     },
+    "55151": {
+      "55245": [
+        "cited-by",
+        "reference-family",
+        "same-title"
+      ]
+    },
     "55164": {
       "55013": [
         "cites",
@@ -27570,6 +27585,9 @@
     "55178": {
       "54093": [
         "cites"
+      ],
+      "55261": [
+        "superordinated"
       ]
     },
     "55186": {
@@ -27680,6 +27698,54 @@
       "54777": [
         "cites",
         "reference-family"
+      ],
+      "55259": [
+        "cited-by",
+        "same-title",
+        "superordinated"
+      ],
+      "55263": [
+        "cited-by",
+        "superordinated"
+      ]
+    },
+    "55245": {
+      "55151": [
+        "cites",
+        "reference-family",
+        "same-title"
+      ]
+    },
+    "55259": {
+      "54777": [
+        "cites",
+        "reference-family"
+      ],
+      "55234": [
+        "cites",
+        "same-title",
+        "subordinated"
+      ],
+      "55263": [
+        "same-title"
+      ]
+    },
+    "55261": {
+      "55178": [
+        "subordinated"
+      ]
+    },
+    "55263": {
+      "54777": [
+        "cites",
+        "reference-family"
+      ],
+      "55234": [
+        "cites",
+        "subordinated"
+      ],
+      "55259": [
+        "same-title"
       ]
     }
   },

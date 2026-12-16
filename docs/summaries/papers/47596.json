@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-16T09:16:30.125Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/47596",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/641402",
+      "quote": "Bei einem Blackout, der laut der von der Stadt verteilten Broschüren des Bundesamtes für Bevölkerungsschutz und Katastrophenhilfe (BBK) 10 bis 14 Tage dauern kann"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/642099",
+      "quote": "Die Freigabe von Lasten und der Einsatz von Kraftwerken wird durch die TransnetBW vorgegeben"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/642099",
+      "quote": "Die Stadtwerke selbst können sich nicht durch eigene Stromerzeugungsanlagen an einem Netzaufbau beteiligen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/642099",
+      "quote": "Mitarbeiter des Stromnetzbetriebs der Stadtwerke beteiligen sich im Rahmen der sogenannten Systemstabilitätsverordnung u.a. an regelmäßigen Trainings (Do-Train) der TransnetBW"
+    }
+  ],
+  "keyPoints": [
+    "Die Anfrage verweist auf Broschüren des Bundesamtes für Bevölkerungsschutz und Katastrophenhilfe, nach denen ein Blackout bis zu 14 Tage dauern kann und mit Versorgungsengpässen zu rechnen ist.",
+    "Der Netzwiederaufbau nach einem überregionalen Stromausfall folgt festgelegten Routinen der TransnetBW, die auch Lastfreigaben und Kraftwerkseinsatz vorgibt.",
+    "Die Stadtwerke können sich nach eigener Aussage nicht mit eigenen Stromerzeugungsanlagen am Netzaufbau beteiligen, der stattdessen kontrolliert über Teillasten erfolgt.",
+    "Mitarbeiter des Stromnetzbetriebs der Stadtwerke üben im Rahmen der Systemstabilitätsverordnung regelmäßig verschiedene Ausfallszenarien, um mit Gegenmaßnahmen wie partiellen Lastabwürfen reagieren zu können."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:51263e52894ffbfc255a04a1da0cc79c53311457364745d259461d91728456be",
+  "summary": "Die Anfrage der AfD-Gemeinderatsfraktion erkundigt sich, wie die Versorgung der Karlsruher Haushalte und Betriebe mit Strom, Fernwärme und Trinkwasser bei einem großflächigen Stromausfall gesichert werden kann. Die Stellungnahme führt aus, dass das Stadtnetz keinen Inselbetrieb erlaubt und der Netzaufbau von der TransnetBW gesteuert wird, dass die Fernwärme bei Stromausfall beeinträchtigt ist und die Trinkwasserversorgung durch Netzersatzaggregate gesichert bleibt."
+}
