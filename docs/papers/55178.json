@@ -29,10 +29,11 @@
   "consultation": [
     {
       "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104757",
+      "authoritative": true,
       "created": "2026-11-18T07:36:06+01:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38314",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
-      "modified": "2026-12-10T10:28:53+01:00",
+      "modified": "2026-12-15T19:59:33+01:00",
       "organization": [
         "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
       ],
@@ -48,6 +49,9 @@
   "name": "Aktueller Sachstandsbericht zur Verlagerung der Sportanlagen der ESG Frankonia auf das Areal an der Stuttgarter Straße",
   "paperType": "Informationsvorlage",
   "reference": "2026/0767/1",
+  "superordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55261"
+  ],
   "type": "https://schema.oparl.org/1.1/Paper",
   "underDirectionOf": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882984"
