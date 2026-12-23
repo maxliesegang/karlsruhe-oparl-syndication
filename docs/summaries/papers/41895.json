@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-23T11:36:54.807Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/41895",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/633462",
+      "quote": "DC-Laden ist vor allem dann wirtschaftlich, wenn die Kunden nur kurze Zeit aufladen und häufig wechseln"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/628511",
+      "quote": "Laut Leitziel Nummer 4 des Rahmenkonzepts (S. 7) sollen AC-Ladepunkte abgesehen von Carsharing- Stellplätzen jedoch trotz ihrer Kosteneffizienz nicht weiter im öffentlichen Raum ausgebaut werden"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/633462",
+      "quote": "In der Parkgarage unter dem Festplatz wurden vier Wallboxen zu Einzelkosten von 1.800 € zuzüglich Kosten für die Anbindung in das örtliche Stromversorgungsnetz errichtet"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/633462",
+      "quote": "Gerade bei Schnellladepunkten auf DC-Basis ist eine Einbindung ohne deutlichen Ausbau der Versorgungsstrukturen selten möglich"
+    }
+  ],
+  "keyPoints": [
+    "DC-Laden wird nur bei kurzen Standzeiten als wirtschaftlich beschrieben, zusätzlich soll kein weiterer Verkehr in die Innenstadt gelockt werden.",
+    "Im Rahmenkonzept zur E-Ladeinfrastruktur sollen AC-Ladepunkte mit Ausnahme von Carsharing-Stellplätzen künftig nicht weiter im öffentlichen Raum ausgebaut werden.",
+    "In der Parkgarage unter dem Festplatz wurden bereits vier Wallboxen zu Einzelkosten von 1.800 Euro errichtet, zuzüglich Kosten für die Netzanbindung.",
+    "Für Schnellladepunkte auf DC-Basis wäre meist ein deutlicher Ausbau der Versorgungsstrukturen nötig, weshalb es in städtischen Parkhäusern keine DC-Ausbaupläne gibt."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:b91f05ca8f05883265b8a2ec8f28488909755d6d5f5d03a9193115ce32e7e192",
+  "summary": "Die Anfrage erkundigt sich nach den Kriterien für AC- oder DC-Ladepunkte in städtischen Parkhäusern, nach dem finanziellen Aufwand am Beispiel des Kongresszentrums PH1 und nach dem Ausbaupotenzial der Parkhäuser. Die Stellungnahme erachtet die Ausstattung mit AC-Ladepunkten als sinnhaft, hält DC-Ladepunkte in der Innenstadt für weniger relevant und beziffert die Kosten bisheriger Wallboxen."
+}

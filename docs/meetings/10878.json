@@ -1,15 +1,53 @@
 {
+  "agendaItem": [
+    {
+      "consultation": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38254",
+      "created": "2026-12-03T11:41:06+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104879",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10878",
+      "modified": "2026-12-21T09:42:35+01:00",
+      "name": "Bebauungsplan Esslinger Straße Sachstandsinfo",
+      "number": "1",
+      "order": 1,
+      "public": true,
+      "type": "https://schema.oparl.org/1.1/AgendaItem"
+    },
+    {
+      "consultation": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38230",
+      "created": "2026-12-03T11:41:07+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104880",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10878",
+      "modified": "2026-12-21T13:15:56+01:00",
+      "name": "Werderplatz: Erweiterung der Fußgängerzone - Teileinziehung",
+      "number": "2",
+      "order": 2,
+      "public": true,
+      "type": "https://schema.oparl.org/1.1/AgendaItem"
+    }
+  ],
   "created": "2026-09-28T09:57:36+02:00",
   "end": "2027-01-21T20:00:00+01:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10878",
+  "invitation": {
+    "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683303.pdf",
+    "created": "2026-12-21T13:17:57+01:00",
+    "date": "2026-12-21",
+    "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683303.pdf",
+    "fileName": "00683303.pdf",
+    "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683303",
+    "mimeType": "application/pdf",
+    "modified": "2026-12-23T10:54:41+01:00",
+    "name": "Tagesordnung (öffentlich) Ausschuss/Ortschaftsrat",
+    "type": "https://schema.oparl.org/1.1/File"
+  },
   "location": {
     "created": "2026-09-28T09:57:36+02:00",
     "description": "Bürgersaal, Rathaus am Marktplatz",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10878",
-    "modified": "2026-12-22T08:45:20+01:00",
+    "modified": "2026-12-23T10:54:41+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-12-22T08:45:20+01:00",
+  "modified": "2026-12-23T10:54:41+01:00",
   "name": "Planungsausschuss (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/38449"
