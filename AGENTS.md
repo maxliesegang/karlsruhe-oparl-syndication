@@ -20,7 +20,7 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
 4. Persist artifacts to `docs/`:
    - `tagesordnungspunkte.xml` (or `FEED_FILENAME` override).
    - `meetings/<meetingId>.json` and `papers/<paperId>.json` — **one JSON object per record** (see below). These are the two largest, most git-churning stores.
-   - `consultations.json`, `organizations.json`, `paper-stadtteile.json`, `paper-submitters.json`, `paper-relations.json`, `paper-similar.json` — kept as single monolithic files (small, low churn).
+   - `consultations.json`, `organizations.json`, `paper-stadtteile.json`, `paper-submitters.json`, `paper-relations.json`, `paper-similar.json`, `paper-votes.json` — kept as single monolithic files (small, low churn).
    - `file-contents/<fileId>.json` — **one metadata object per file** (see below), co-located next to its `file-contents/<fileId>.txt` (the single source of truth for extracted text). The metadata JSON never contains the extracted text.
    - `summaries/papers/<paperId>.json` — one content-addressed LLM summary per public paper with usable extracted text.
    - `index.html` — the GitHub Pages landing page, **generated** (see below).
@@ -244,6 +244,17 @@ v7 also fixes the lede. Every v6 summary opened with a reworded entry title (“
 - **Rebuilt in full every run**, unlike the incremental Stadtteil index. Measured on the full archive: 14,004 papers → 4,752 motion papers → 13,400 extracted texts (~55 M chars) → 4,341 indexed, in **116 ms**. The 25-line header window is what makes that cheap — it reads a few hundred bytes per file, not the 55 MB. `FileContentStore.drainChangedFileIds()` would make an incremental build possible, but it would need invalidation on changed text _and_ on changed `name`/`paperType`/`auxiliaryFile` plus a periodic full rebuild, all to save ~110 ms. Don't. Serialized with `canonicalStringify`, so an unchanged archive produces byte-identical output and git dedupes the blob.
 - `feed-generation-service.ts` builds the index once, writes it, and feeds the same object to `buildAgendaItemRecords` via `createPaperSubmitterResolver` — so the published file and the feed categories cannot drift apart. Keep that single-build wiring when changing the pipeline.
 - When re-tuning the parser, measure against `docs/` before and after; `tests/paper-submitters.test.ts` pins the four real letterhead layouts.
+
+## Roll Calls (`paper-votes.json`)
+
+- The city publishes roll calls only as PDFs with one screenshot of the voting panel, without a text layer: ~2,500 files on ~1,900 papers since 2017. OParl has no vote data.
+- `src/vote-panel.ts` finds the 48 members' tiles and the mayor's by colour and size, not by layout; the panel has been redesigned four times. `src/vote-panel-image.ts` prepares cut-outs for tesseract.js, `src/vote-panel-labels.ts` maps labels to groups, `src/services/vote-panel-reader.ts` ties them together, `src/services/paper-vote-index-service.ts` maintains the index.
+- **A vote is published only if the counted tiles equal the totals printed on the same panel.** Group counts are published only if every member's label was read. Do not loosen either rule to raise the yield: a wrong vote on a real decision is worse than none, and the reader has no other check.
+- **No names.** The panel shows how each member voted; the index holds counts only.
+- Labels like `FW|FÜR` stay joint groups (`fw-fuer`), since the panel does not tell the parties apart. Single parties use the ids of `paper-submitters.ts`.
+- Measured 2026-12-24 on 58 randomly chosen files the reader was not tuned on: 56 read, 51 of them with groups. In all 87 group results from the whole sample the group sizes match the council's composition at the time. Not readable: panels without printed totals, tiles hidden by a mouse pointer or menu. Pictures 1024 px wide or less (mostly 2021–22) yield totals but usually no groups.
+- Files are read newest first, `VOTE_PANEL_MAX_FILES_PER_RUN` (300) per run. Failed downloads are retried in the next run, unreadable files only after a bump of `VOTE_READER_VERSION`. A file the city replaces under the same id is not read again; delete its entry to force that.
+- `@napi-rs/canvas` and `pdfjs-dist` must stay on the versions `pdf-parse` depends on. The reader needs `pdfjs-dist` for its JPEG 2000 decoder.
 
 ## Paper Relations (`paper-relations.json`)
 

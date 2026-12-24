@@ -33,6 +33,7 @@ import {
   PAPER_SIMILARITY_INDEX_FILE_NAME,
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
+import { PAPER_VOTE_INDEX_FILE_NAME, updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updatePaperSummaries } from './paper-summary-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
@@ -206,6 +207,14 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   const relationIndex = buildPaperRelationIndex();
   await writePaperRelationIndex(relationIndex);
   await writePaperSimilarityIndex(buildPaperSimilarityIndex(relationIndex));
+  if (!options.skipFetch) {
+    // Published only, like the relations. The viewer copes with an outdated index.
+    try {
+      await updatePaperVoteIndex();
+    } catch (error) {
+      logger.warn('Roll call refresh failed; keeping the published index.', error);
+    }
+  }
   const llmBudget = createRunLlmBudget();
   let paperSummaries = new Map<string, PaperSummary>();
   try {
@@ -265,6 +274,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_SUBMITTER_INDEX_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
+        PAPER_VOTE_INDEX_FILE_NAME,
         'summaries/',
         config.meetingDigestFeedFileName,
         'digests/meetings/',
