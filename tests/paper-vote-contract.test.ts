@@ -31,6 +31,9 @@ describe('paper vote contract', () => {
   it('accepts a valid index and tolerates added fields', () => {
     expect(() => assertPaperVoteIndex(index())).not.toThrow();
     expect(validate({ ...index(), added: true })).toBe(true);
+    const withMissing = { ...index(), missing: { '4': '2026-12-25' } };
+    expect(() => assertPaperVoteIndex(withMissing)).not.toThrow();
+    expect(validate(withMissing)).toBe(true);
   });
 
   it.each([
@@ -38,6 +41,7 @@ describe('paper vote contract', () => {
     ['a zero count', { votes: { '1': { total: { ja: 49, nein: 0 }, mayor: 'ja' } } }],
     ['an unknown choice', { votes: { '1': { total: { vielleicht: 49 }, mayor: 'ja' } } }],
     ['a vote without the mayor', { votes: { '1': { total: { ja: 49 } } } }],
+    ['a missing file without a day', { missing: { '4': 'gestern' } }],
     ['a key that is no file number', { votes: { 'papers/1': { total: {}, mayor: 'ja' } } }],
   ])('rejects %s in the published schema and before writing', (_, change) => {
     const broken = { ...index(), ...change } as unknown as PaperVoteIndex;
@@ -57,6 +61,11 @@ describe('paper vote contract', () => {
     const contradictory = index();
     contradictory.unreadable['1'] = 'no-panel';
     expect(() => assertPaperVoteIndex(contradictory)).toThrow(/both/);
+    for (const id of ['1', '3']) {
+      expect(() => assertPaperVoteIndex({ ...index(), missing: { [id]: '2026-12-25' } })).toThrow(
+        /both/,
+      );
+    }
   });
 
   it('matches the committed schema', async () => {

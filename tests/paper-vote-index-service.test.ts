@@ -1,7 +1,9 @@
+import { AxiosError, AxiosResponse } from 'axios';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
   isVoteFile,
+  listOpenVoteFiles,
   listVoteFiles,
   readNewVotes,
   VoteFile,
@@ -20,7 +22,14 @@ const emptyIndex = (): PaperVoteIndex => ({
   votes: {},
   unreadable: {},
 });
-const file = (id: string): VoteFile => ({ id, url: `https://example.test/${id}.pdf`, date: '' });
+const file = (id: string, date = '2024-01-01'): VoteFile => ({
+  id,
+  url: `https://example.test/${id}.pdf`,
+  date,
+});
+const now = new Date('2026-12-25T12:00:00Z');
+const httpError = (status: number) =>
+  new AxiosError('failed', undefined, undefined, undefined, { status } as AxiosResponse);
 
 describe('roll call files', () => {
   it('recognises the spellings in the archive', () => {
@@ -55,15 +64,38 @@ describe('readNewVotes', () => {
       if (id === '2') throw new Error('timeout');
       return id === '3' ? { unreadable: 'totals-differ' } : vote;
     });
-    const files = ['1', '2', '3', '4', '5'].map(file);
-    expect(await readNewVotes(index, files, [read], 3)).toEqual({
+    const files = ['1', '2', '3', '4', '5'].map((id) => file(id));
+    expect(await readNewVotes(index, files, [read], 3, now)).toEqual({
       read: 1,
       unreadable: 1,
+      missing: 0,
       failed: 1,
       remaining: 1,
     });
     expect(Object.keys(index.votes)).toEqual(['4']);
     expect(index.unreadable).toEqual({ '1': 'no-panel', '3': 'totals-differ' });
+    expect(index.missing).toBeUndefined();
+  });
+
+  it('remembers a 404 on an older file only, and no other failure', async () => {
+    const index = emptyIndex();
+    const read = async ({ id }: VoteFile): Promise<PanelReading> => {
+      throw httpError(id === 'broken' ? 503 : 404);
+    };
+    const files = [file('recent', '2026-12-10'), file('broken'), file('gone')];
+    const result = await readNewVotes(index, files, [read], 10, now);
+    expect(result).toMatchObject({ missing: 1, failed: 2 });
+    expect(index.missing).toEqual({ gone: '2026-12-25' });
+    expect(listOpenVoteFiles(index, files, now).map(({ id }) => id)).toEqual(['recent', 'broken']);
+  });
+
+  it('retries a missing file after 30 days, behind new files, and forgets it once read', async () => {
+    const index = { ...emptyIndex(), missing: { '9': '2026-11-25', '8': '2026-11-26' } };
+    const files = ['9', '8', '1'].map((id) => file(id));
+    expect(listOpenVoteFiles(index, files, now).map(({ id }) => id)).toEqual(['1', '9']);
+    await readNewVotes(index, files, [async () => vote], 10, now);
+    expect(Object.keys(index.votes)).toEqual(['1', '9']);
+    expect(index.missing).toEqual({ '8': '2026-11-26' });
   });
 });
 

@@ -40,6 +40,10 @@ export const paperVoteIndexSchema = z
     unreadable: z
       .record(fileId, z.enum(['no-panel', 'no-printed-totals', 'totals-differ']))
       .describe('Files without a usable result, with the reason.'),
+    missing: z
+      .record(fileId, z.string().regex(/^\d{4}-\d{2}-\d{2}$/))
+      .optional()
+      .describe('Files the city lists but does not serve, with the day this was last checked.'),
   })
   .meta({ title: 'Roll calls of the Karlsruhe city council' });
 
@@ -61,8 +65,12 @@ export function buildPaperVoteSchema() {
 /** Schema plus the rules JSON Schema cannot express. Throws; call before writing. */
 export function assertPaperVoteIndex(index: PaperVoteIndex): void {
   paperVoteIndexSchema.parse(index);
+  for (const id of Object.keys(index.missing ?? {})) {
+    if (index.unreadable[id]) throw new Error(`Roll call ${id} is both missing and unreadable`);
+  }
   for (const [id, vote] of Object.entries(index.votes)) {
     if (index.unreadable[id]) throw new Error(`Roll call ${id} is both read and unreadable`);
+    if (index.missing?.[id]) throw new Error(`Roll call ${id} is both read and missing`);
     if (!vote.groups) continue;
     const unknown = Object.keys(vote.groups).find((group) => !index.groups[group]);
     if (unknown) throw new Error(`Roll call ${id} names the unknown group ${unknown}`);

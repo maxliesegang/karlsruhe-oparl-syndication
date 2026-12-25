@@ -13,6 +13,18 @@
       },
       "type": "object"
     },
+    "missing": {
+      "additionalProperties": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+      },
+      "description": "Files the city lists but does not serve, with the day this was last checked.",
+      "propertyNames": {
+        "pattern": "^\\d+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
     "readerVersion": {
       "description": "Version of the picture reader, not of this format.",
       "exclusiveMinimum": 0,

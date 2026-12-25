@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { createRetryingHttpClient } from '../api/http-client.js';
 import { config } from '../config.js';
 import { PDF_MIME_TYPE } from '../constants.js';
@@ -27,6 +28,12 @@ import { PanelReading, VotePanelReader } from './vote-panel-reader.js';
  * then tried again. Votes already read stay, they matched the printed totals.
  */
 export const VOTE_READER_VERSION = 1;
+
+/**
+ * How long a file the city lists but does not serve (HTTP 404) is left alone. A file
+ * younger than this is tried every run: its picture may simply not be uploaded yet.
+ */
+export const MISSING_VOTE_FILE_RETRY_DAYS = 30;
 
 export interface VoteFile {
   id: string;
@@ -70,6 +77,7 @@ async function loadIndex(): Promise<PaperVoteIndex> {
   const index = createEmptyIndex();
   if (stored?.version !== PAPER_VOTE_INDEX_VERSION) return index;
   index.votes = stored.votes;
+  if (stored.missing) index.missing = stored.missing;
   if (stored.readerVersion === VOTE_READER_VERSION) index.unreadable = stored.unreadable;
   return index;
 }
@@ -77,25 +85,63 @@ async function loadIndex(): Promise<PaperVoteIndex> {
 /** Downloads one file and reads it. Throws when the download fails, so it is retried. */
 export type VoteFileReader = (file: VoteFile) => Promise<PanelReading>;
 
+function dayBefore(now: Date, days: number): string {
+  const day = new Date(now);
+  day.setUTCDate(day.getUTCDate() - days);
+  return day.toISOString().slice(0, 10);
+}
+
+/** Files to try now: new ones first, then missing ones whose last check is long enough ago. */
+export function listOpenVoteFiles(
+  index: PaperVoteIndex,
+  files: readonly VoteFile[],
+  now: Date,
+): VoteFile[] {
+  const retryBefore = dayBefore(now, MISSING_VOTE_FILE_RETRY_DAYS);
+  const open = files.filter((file) => !index.votes[file.id] && !index.unreadable[file.id]);
+  return [
+    ...open.filter((file) => !index.missing?.[file.id]),
+    ...open.filter((file) => {
+      const lastChecked = index.missing?.[file.id];
+      return lastChecked !== undefined && lastChecked <= retryBefore;
+    }),
+  ];
+}
+
 /**
- * Reads up to `limit` new roll calls into the index. A failed download leaves no
- * trace and is tried again in the next run.
+ * Reads up to `limit` open roll calls into the index. A 404 on an older file is
+ * remembered; any other failed download leaves no trace and is tried again next run.
  */
 export async function readNewVotes(
   index: PaperVoteIndex,
   files: readonly VoteFile[],
   readers: readonly VoteFileReader[],
   limit: number,
-): Promise<{ read: number; unreadable: number; failed: number; remaining: number }> {
-  const open = files.filter((file) => !index.votes[file.id] && !index.unreadable[file.id]);
+  now: Date,
+): Promise<{
+  read: number;
+  unreadable: number;
+  missing: number;
+  failed: number;
+  remaining: number;
+}> {
+  const open = listOpenVoteFiles(index, files, now);
+  const missing = { ...index.missing };
   const queue = open.slice(0, limit);
-  const result = { read: 0, unreadable: 0, failed: 0, remaining: open.length - queue.length };
+  const result = {
+    read: 0,
+    unreadable: 0,
+    missing: 0,
+    failed: 0,
+    remaining: open.length - queue.length,
+  };
 
   await Promise.all(
     readers.map(async (read) => {
       for (let file = queue.shift(); file; file = queue.shift()) {
         try {
           const reading = await read(file);
+          delete missing[file.id];
           if ('vote' in reading) {
             index.votes[file.id] = reading.vote;
             result.read++;
@@ -104,12 +150,20 @@ export async function readNewVotes(
             result.unreadable++;
           }
         } catch (error) {
+          const isMissing = axios.isAxiosError(error) && error.response?.status === 404;
+          if (isMissing && file.date.slice(0, 10) <= dayBefore(now, MISSING_VOTE_FILE_RETRY_DAYS)) {
+            missing[file.id] = now.toISOString().slice(0, 10);
+            result.missing++;
+            continue;
+          }
           result.failed++;
           logger.warn(`Could not read roll call ${file.url}: ${(error as Error).message}`);
         }
       }
     }),
   );
+  if (Object.keys(missing).length > 0) index.missing = missing;
+  else delete index.missing;
   return result;
 }
 
@@ -117,9 +171,9 @@ export async function readNewVotes(
 export async function updatePaperVoteIndex(): Promise<void> {
   const index = await loadIndex();
   const files = listVoteFiles(stores.papers.getAll());
-  const hasNewFiles = files.some((file) => !index.votes[file.id] && !index.unreadable[file.id]);
+  const now = new Date();
 
-  if (hasNewFiles && config.votePanelMaxFilesPerRun > 0) {
+  if (listOpenVoteFiles(index, files, now).length > 0 && config.votePanelMaxFilesPerRun > 0) {
     const httpClient = createRetryingHttpClient();
     const panelReaders: VotePanelReader[] = [];
     try {
@@ -139,10 +193,11 @@ export async function updatePaperVoteIndex(): Promise<void> {
           return panelReader.readPdf(new Uint8Array(response.data));
         }),
         config.votePanelMaxFilesPerRun,
+        now,
       );
       logger.info(
         `Roll calls: ${result.read} read, ${result.unreadable} unreadable, ` +
-          `${result.failed} failed, ${result.remaining} left for later runs`,
+          `${result.missing} missing, ${result.failed} failed, ${result.remaining} left for later runs`,
       );
     } finally {
       await Promise.all(panelReaders.map((panelReader) => panelReader.close()));
