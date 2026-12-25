@@ -495,7 +495,7 @@
           </li>
           <li>
             <a href="paper-stadtteile.json"><code>paper-stadtteile.json</code></a>
-            <p>Erkannte Stadtteile je Vorlage, getrennt nach &quot;primary&quot; (Vorlage handelt davon, speist die Stadtteil-Feeds) und &quot;mentioned&quot; (nur beiläufig genannt). Schlüssel ist der Dateiname unter papers/.</p>
+            <p>Erkannte Stadtteile je Vorlage, getrennt nach &quot;primary&quot; (Vorlage handelt davon, speist die Stadtteil-Feeds), &quot;mentioned&quot; (nur beiläufig genannt) und &quot;located&quot; (eine betroffene Adresse oder Einrichtung liegt dort, nach Kartendaten von © OpenStreetMap-Mitwirkenden, ODbL). Schlüssel ist der Dateiname unter papers/.</p>
           </li>
           <li>
             <a href="paper-relations.json"><code>paper-relations.json</code></a>
@@ -530,6 +530,30 @@
             <p>Abstimmungsergebnisse des Gemeinderats, gesamt und je Fraktion, automatisch aus den veröffentlichten Bildern der Abstimmungstafel gelesen. Enthält keine Namen. Schlüssel ist die Nummer am Ende der Datei-ID, wie sie unter auxiliaryFile in papers/ steht.</p>
           </li>
           <li>
+            <a href="stadtteile.geojson"><code>stadtteile.geojson</code></a>
+            <p>Grenzen der 27 amtlichen Stadtteile als GeoJSON, mit Stadtteilnummer als feature.id. Der Name verbindet sie mit paper-stadtteile.json; der Sammelname „Innenstadt“ hat keine eigene Fläche. © OpenStreetMap contributors, ODbL.</p>
+          </li>
+          <li>
+            <a href="schemas/stadtteile.schema.json"><code>schemas/stadtteile.schema.json</code></a>
+            <p>JSON Schema für die Stadtteilgrenzen (Draft 2020-12).</p>
+          </li>
+          <li>
+            <a href="schemas/paper-stadtteile.schema.json"><code>schemas/paper-stadtteile.schema.json</code></a>
+            <p>JSON Schema für die erkannten Stadtteile (Draft 2020-12).</p>
+          </li>
+          <li>
+            <a href="schemas/paper-submitters.schema.json"><code>schemas/paper-submitters.schema.json</code></a>
+            <p>JSON Schema für die antragstellenden Fraktionen (Draft 2020-12).</p>
+          </li>
+          <li>
+            <a href="schemas/paper-relations.schema.json"><code>schemas/paper-relations.schema.json</code></a>
+            <p>JSON Schema für die Verbindungen zwischen Vorlagen (Draft 2020-12).</p>
+          </li>
+          <li>
+            <a href="schemas/paper-votes.schema.json"><code>schemas/paper-votes.schema.json</code></a>
+            <p>JSON Schema für die Abstimmungsergebnisse (Draft 2020-12).</p>
+          </li>
+          <li>
             <code>papers/</code>
             <p>Eine JSON-Datei je Vorlage, unverändert aus der OParl-API: papers/&lt;id&gt;.json, wobei &lt;id&gt; das letzte Segment der OParl-URL ist.</p>
           </li>
@@ -551,7 +575,7 @@
           </li>
           <li>
             <a href="consultations.json"><code>consultations.json</code></a>
-            <p>Beratungsfolgen, die Tagesordnungspunkte mit Vorlagen verbinden.</p>
+            <p>Nur Beratungen, deren Vorlage nicht im Archiv liegt, meist weil die API sie nicht herausgibt. Alle übrigen stehen unter consultation in papers/&lt;id&gt;.json.</p>
           </li>
           <li>
             <a href="organizations.json"><code>organizations.json</code></a>
