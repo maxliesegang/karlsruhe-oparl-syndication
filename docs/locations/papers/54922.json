@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-25T11:47:42.621Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54922",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "place|osm:street:way/26661547|": "affected",
+    "place|osm:street:way/3390238|": "affected",
+    "place|osm:street:way/3527437|": "affected",
+    "place|osm:street:way/3530513|": "affected",
+    "place|osm:street:way/3530520|": "context",
+    "place|osm:street:way/4230597|": "affected",
+    "place|osm:street:way/4232342|": "affected",
+    "place|osm:street:way/4267899|": "affected",
+    "place|osm:street:way/4300177|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "f1c16c0646b7142a5eaccfcb5d6aaa7866bf35cc33874b9a4eff0f2ed39b1b3b",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/26661547|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/3390238|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/3527437|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [
+        "place|osm:street:way/3530520|"
+      ],
+      "targets": [
+        "place|osm:street:way/3530513|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4230597|",
+        "place|osm:street:way/4232342|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4267899|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4300177|"
+      ]
+    }
+  ]
+}

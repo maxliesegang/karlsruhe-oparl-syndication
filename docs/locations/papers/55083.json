@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-10-30T06:13:21.209Z",
+  "generatedAt": "2026-12-25T11:47:42.621Z",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55083",
   "model": "mimo-v2.6-pro",
   "places": {
-    "place|osm:poi:node/2022674301|": "none",
+    "place|osm:poi:node/2022674301|": "context",
     "place|osm:poi:way/108351526|": "context",
     "place|osm:poi:way/4068431|": "context"
   },
-  "promptVersion": "location-de-v1",
+  "promptVersion": "location-de-v3",
   "provider": "opencode-go",
-  "sourceHash": "914809cfa93af17ca70915cc96dd5bfaad112bec3dfa61930344a3ff0ca3d5e9"
+  "sourceHash": "914809cfa93af17ca70915cc96dd5bfaad112bec3dfa61930344a3ff0ca3d5e9",
+  "units": []
 }

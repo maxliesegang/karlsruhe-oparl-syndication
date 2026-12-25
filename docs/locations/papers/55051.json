@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-25T11:47:42.621Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55051",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "address|osm:address:node/3686189863:14|": "context",
+    "address|osm:address:node/825443646:200|": "affected",
+    "address|osm:address:way/109918096:74|": "context",
+    "address|osm:address:way/110399753:198|": "context",
+    "junction|osm:street:way/3527665|": "context",
+    "junction|osm:street:way/3527666|": "context",
+    "place|osm:poi:node/1686486985|": "context",
+    "place|osm:poi:node/2958859136|": "context",
+    "place|osm:poi:node/3426925515|": "context",
+    "place|osm:poi:way/1188027135|": "context",
+    "place|osm:poi:way/4068415|": "context",
+    "place|osm:poi:way/584930935|": "context",
+    "place|osm:street:way/103361548|": "context",
+    "place|osm:street:way/159853354|": "context",
+    "place|osm:street:way/161882136|": "context",
+    "place|osm:street:way/3113675|": "context",
+    "place|osm:street:way/3454808|": "context",
+    "place|osm:street:way/3527665|": "context",
+    "place|osm:street:way/3527666|": "context",
+    "place|osm:street:way/3528409|": "context",
+    "place|osm:street:way/3533017|": "context",
+    "place|osm:street:way/3577471|": "context",
+    "place|osm:street:way/3577474|": "context",
+    "place|osm:street:way/35978355|": "context",
+    "place|osm:street:way/36966883|": "context",
+    "place|osm:street:way/4211383|": "context",
+    "place|osm:street:way/4243084|": "context"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "d988cb35312d02481add7e24cfb8def4be98f7cd275ad8fdca58d898088491f2",
+  "units": [
+    {
+      "boundaries": [
+        "junction|osm:street:way/3527665|",
+        "place|osm:street:way/3527665|",
+        "place|osm:street:way/3528409|",
+        "place|osm:street:way/3533017|"
+      ],
+      "endpoints": [],
+      "form": "area",
+      "locators": [
+        "junction|osm:street:way/3527666|",
+        "place|osm:street:way/3527666|"
+      ],
+      "targets": [
+        "address|osm:address:node/825443646:200|"
+      ]
+    }
+  ]
+}
