@@ -38,6 +38,7 @@ const mocks = vi.hoisted(() => ({
     geometry: { version: 4, type: 'FeatureCollection', features: [] },
   }),
   writePaperLocationIndex: vi.fn(),
+  updatePaperVoteIndex: vi.fn(),
   resolveMissingConsultationPapers: vi.fn(),
   writeJsonToDocs: vi.fn(),
   readJsonFromDocs: vi.fn().mockResolvedValue(null),
@@ -71,6 +72,11 @@ vi.mock('../src/feed.js', () => ({
 
 vi.mock('../src/services/meeting-digest-service.js', () => ({
   updateMeetingDigests: mocks.updateMeetingDigests,
+}));
+
+vi.mock('../src/services/paper-vote-index-service.js', () => ({
+  PAPER_VOTE_INDEX_FILE_NAME: 'paper-votes.json',
+  updatePaperVoteIndex: mocks.updatePaperVoteIndex,
 }));
 
 vi.mock('../src/meeting-digest-feed.js', () => ({

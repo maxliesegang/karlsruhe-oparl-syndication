@@ -8,7 +8,7 @@
       "fileName": "00678634.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/678634",
       "mimeType": "application/pdf",
-      "modified": "2026-11-03T13:37:47+01:00",
+      "modified": "2026-12-14T10:10:30+01:00",
       "name": "Antrag",
       "type": "https://schema.oparl.org/1.1/File"
     },
@@ -20,7 +20,7 @@
       "fileName": "00678646.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/678646",
       "mimeType": "application/pdf",
-      "modified": "2026-11-03T13:37:47+01:00",
+      "modified": "2026-12-14T10:10:30+01:00",
       "name": "Stellungnahme Antrag",
       "type": "https://schema.oparl.org/1.1/File"
     },
@@ -32,8 +32,32 @@
       "fileName": "00679635.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/679635",
       "mimeType": "application/pdf",
-      "modified": "2026-11-03T13:37:47+01:00",
+      "modified": "2026-12-14T10:10:30+01:00",
       "name": "Protokoll GR 23.06.2026 TOP 29",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682538.pdf",
+      "created": "2026-11-16T16:24:07+01:00",
+      "date": "2026-11-16",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682538.pdf",
+      "fileName": "00682538.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682538",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T10:10:30+01:00",
+      "name": "TOP 1 Mobile Taubenschläge - Protokoll AföE am 8. Oktober 2026",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683147.pdf",
+      "created": "2026-12-14T10:10:27+01:00",
+      "date": "2026-12-14",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683147.pdf",
+      "fileName": "00683147.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683147",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T10:10:30+01:00",
+      "name": "GR 24.11.2026 TOP 32",
       "type": "https://schema.oparl.org/1.1/File"
     }
   ],
@@ -65,12 +89,26 @@
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54603",
       "role": "Vorberatung",
       "type": "https://schema.oparl.org/1.1/Consultation"
+    },
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104291",
+      "authoritative": true,
+      "created": "2026-10-27T07:29:43+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38107",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10613",
+      "modified": "2026-12-01T10:43:31+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54603",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
     }
   ],
   "created": "2026-05-26T07:24:21+02:00",
   "date": "2026-05-26",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54603",
-  "modified": "2026-11-03T13:37:47+01:00",
+  "modified": "2026-12-14T10:10:29+01:00",
   "name": "Mobile Taubenschläge in Karlsruhe",
   "paperType": "Antrag",
   "reference": "2026/0436",

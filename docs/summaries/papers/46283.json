@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-22T02:14:21.228Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/46283",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/634961",
+      "quote": "Nein, das ist bisher auf Basis der o. g. Vertriebsdaten nicht geplant. Es gibt im gesamten Karlsruher Stadtgebiet keine Fahrkartenautomaten an reinen Bushaltestellen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/634961",
+      "quote": "Insgesamt erzielten die beiden Verkaufsstellen 21.540 EUR bzw. 8.370 EUR jährlich an Fahrkartenumsätzen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/634961",
+      "quote": "Ja, da durch das Leitsystem die Anschlüsse auch bei möglichen Verspätungen gesichert bleiben"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/634961",
+      "quote": "Eine Taktungsänderung wird es nicht geben, sofern erforderlich lediglich eine Fahrzeitverlängerung, was die Verkehrsbetriebe Karlsruhe GmbH jedoch nicht anstreben"
+    }
+  ],
+  "keyPoints": [
+    "Für Wettersbach ist der Aufbau von Fahrkartenautomaten nicht geplant; in Karlsruhe gibt es überhaupt keine Automaten an reinen Bushaltestellen.",
+    "Die beiden Verkaufsstellen in Grünwettersbach und Stupferich erzielten jährliche Fahrkartenumsätze von 21.540 EUR beziehungsweise 8.370 EUR, was als eher geringer Umsatz eingeschätzt wird.",
+    "Die Fahr- und Haltezeiten sollen unverändert bleiben, und die Anschlüsse am Zündhütle und am Hauptbahnhof werden durch das Leitsystem gesichert.",
+    "Eine Änderung der Taktung der Buslinien ist nicht vorgesehen, eine Fahrzeitverlängerung wird nicht angestrebt."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:08860dd18861ea8837890b3902ae83d778be41999a062926453d19ba313be360",
+  "summary": "Die Anfrage will wissen, welche Auswirkungen die KVV-Änderung beim Ticketverkauf für die Stadtteile von Wettersbach hat, da dort keine Fahrkartenautomaten stehen und Fahrkarten künftig im Bus bezahlt werden müssten. Die mit KVV und VBK abgestimmten Antworten sehen keine Automaten, keine Fahrzeitverlängerung und keine Taktungsänderung vor."
+}

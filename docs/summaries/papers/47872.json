@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-13T08:43:47.098Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/47872",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644047",
+      "quote": "Seit dem Fahrplanwechsel gibt es noch bis zu zwei S4-Verbindungen je Richtung: einen Langläufer nach Heilbronn/Öhringen sowie einen Kurzläufer nach Flehingen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644047",
+      "quote": "Seit dem Fahrplanwechsel gibt es noch bis zu zwei Verbindungen der Linien S31/S32 je Richtung. Die dritte Lage ist ersetzt worden durch den RE 73"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644047",
+      "quote": "Aufgrund der fehlenden Verbindung zwischen den DB-Gleisen (Bahnsteige 1, 2, 5, 6 und 9) sowie den VBK-Gleisen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644047",
+      "quote": "Im betrieblichen Alltag ist dies aufgrund mangelnder Streckenkapazitäten sowie der sich ergebenden, recht langen Fahrzeigt nicht umsetzbar bzw. attraktiv"
+    }
+  ],
+  "keyPoints": [
+    "Auf der Strecke Bahnhof Durlach-Marktplatz-Hauptbahnhof verkehrt die S4 seit dem Fahrplanwechsel nur noch mit bis zu zwei statt zuvor bis zu drei Verbindungen je Richtung; der Eilzug nach Heilbronn wurde durch den RE 45 der DB Regio Mitte ersetzt.",
+    "Auch die Linien S31/S32 zwischen Bahnhof Durlach und Hauptbahnhof bieten seit dem Fahrplanwechsel nur noch bis zu zwei Verbindungen je Richtung; die dritte Lage ersetzte der RE 73 der DB Regio Mitte.",
+    "Eine sofortige Führung der S31/S32 über Bahnhof Durlach-Marktplatz-Hauptbahnhof hält die Stellungnahme wegen der fehlenden Verbindung zwischen den DB-Gleisen und den VBK-Gleisen im Bahnhof Karlsruhe-Durlach für nicht möglich.",
+    "Als Alternative wäre nur eine Fahrt mit Kopfwenden in Karlsruhe-Durlach und Grötzingen möglich, was die Stellungnahme wegen mangelnder Streckenkapazitäten und langer Fahrzeiten für unattraktiv hält."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:1f3c939872047a5c21d4b9c5378cba0d91b66f7b89ed2461ec40e7dca976bf77",
+  "summary": "Die Anfrage erkundigt sich, wie sich die Fahrtenzahlen der Linien S4 und S31/S32 durch den Fahrplanwechsel im Dezember verändert haben, und fragt, ob die S31/S32 sofort über Durlach-Marktplatz zum Hauptbahnhof geführt werden können. Die Stellungnahme der AVG beziffert die verringerten Verbindungen und hält die Umleitung mangels Gleisverknüpfung im Bahnhof Durlach derzeit für nicht umsetzbar."
+}

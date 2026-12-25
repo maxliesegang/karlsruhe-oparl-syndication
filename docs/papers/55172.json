@@ -1,0 +1,56 @@
+{
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682549.pdf",
+      "created": "2026-11-17T10:38:27+01:00",
+      "date": "2026-11-17",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682549.pdf",
+      "fileName": "00682549.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682549",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-07T08:32:55+01:00",
+      "name": "Beschlussvorlage",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682981.pdf",
+      "created": "2026-12-07T08:32:53+01:00",
+      "date": "2026-12-07",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682981.pdf",
+      "fileName": "00682981.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682981",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-07T08:32:55+01:00",
+      "name": "Protokoll HFA 01.12.2026 TOP 3",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
+  "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
+  "consultation": [
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104597",
+      "authoritative": true,
+      "created": "2026-11-13T12:38:24+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38306",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10620",
+      "modified": "2026-12-02T07:31:27+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/28964"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55172",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
+    }
+  ],
+  "created": "2026-11-13T12:01:18+01:00",
+  "date": "2026-11-13",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55172",
+  "modified": "2026-12-07T08:32:55+01:00",
+  "name": "Fahrzeugbeschaffung der Feuerwehr Karlsruhe - Tanklöschfahrzeug (TLF 3000)",
+  "paperType": "Beschlussvorlage",
+  "reference": "2026/0949",
+  "type": "https://schema.oparl.org/1.1/Paper",
+  "underDirectionOf": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882976"
+  ]
+}

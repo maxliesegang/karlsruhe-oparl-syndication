@@ -8,7 +8,7 @@
       "fileName": "00681610.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681610",
       "mimeType": "application/pdf",
-      "modified": "2026-11-04T15:53:01+01:00",
+      "modified": "2026-12-03T09:47:33+01:00",
       "name": "Beschlussvorlage",
       "type": "https://schema.oparl.org/1.1/File"
     },
@@ -20,7 +20,7 @@
       "fileName": "00681612.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681612",
       "mimeType": "application/pdf",
-      "modified": "2026-11-04T15:53:01+01:00",
+      "modified": "2026-12-03T09:47:33+01:00",
       "name": "Anlage pädagogisches Konzept_SBBZ",
       "type": "https://schema.oparl.org/1.1/File"
     }
@@ -28,34 +28,52 @@
   "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
   "consultation": [
     {
-      "created": "2026-10-13T10:28:11+02:00",
-      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38114",
-      "modified": "2026-10-30T09:40:32+01:00",
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/103853",
+      "authoritative": true,
+      "created": "2026-10-13T14:45:04+02:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38113",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10723",
+      "modified": "2026-12-10T13:20:22+01:00",
       "organization": [
-        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/40333"
       ],
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55050",
-      "role": "Entscheidung",
+      "role": "Anhörung",
       "type": "https://schema.oparl.org/1.1/Consultation"
     },
     {
       "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104471",
+      "authoritative": true,
       "created": "2026-11-02T16:27:27+01:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38112",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10600",
-      "modified": "2026-11-02T16:30:58+01:00",
+      "modified": "2026-11-12T17:38:31+01:00",
       "organization": [
         "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32806"
       ],
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55050",
       "role": "Vorberatung",
       "type": "https://schema.oparl.org/1.1/Consultation"
+    },
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104655",
+      "authoritative": true,
+      "created": "2026-11-16T13:26:29+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38114",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
+      "modified": "2026-12-15T19:54:03+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55050",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
     }
   ],
   "created": "2026-10-13T10:22:26+02:00",
   "date": "2026-10-13",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55050",
-  "modified": "2026-11-04T15:53:01+01:00",
+  "modified": "2026-12-03T09:47:33+01:00",
   "name": "Pädagogisches Konzept zur Umsetzung des Rechtsanspruchs auf Ganztagsförderung an Sonderpädagogischen Bildungs- und Beratungszentren (SBBZ) ab dem Schuljahr 2027/28",
   "paperType": "Beschlussvorlage",
   "reference": "2026/0843",

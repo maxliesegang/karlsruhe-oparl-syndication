@@ -260,6 +260,37 @@ describe('paper location index', () => {
     expect(() => validateLocationArtifacts(pair)).toThrow('Invalid paper location');
   });
 
+  it('keeps area boundaries out of affected links and joins them to GeoJSON through the cache', async () => {
+    addPaper('7', 'Gebiet zwischen Konzerthaus und Bismarckstraße', '2026-07-01', '');
+    const sources = buildPaperLocationSources(gazetteer);
+    const judge: PaperLocationJudge = {
+      providerName: 'fixture',
+      model: 'test',
+      judge: async ({ candidates }) => ({
+        places: Object.fromEntries(candidates.map((c) => [c.id, 'context' as const])),
+        units: [
+          {
+            form: 'area',
+            targets: [],
+            boundaries: candidates.map((c) => c.id),
+            locators: [],
+            endpoints: [],
+          },
+        ],
+      }),
+    };
+    const judgments = await updatePaperLocationJudgments(sources, { ...options, judge });
+    const pair = buildPaperLocationIndex(sources, judgments, gazetteer);
+    validateLocationArtifacts(pair);
+    expect(pair.index.papers['7']).toBeUndefined();
+    const area = pair.index.spatial!['7'];
+    expect(area.units[0].boundaries).toEqual(['osm:poi:way/2', 'osm:street:way/1']);
+    expect(area.references.map((r) => r.place)).toEqual(area.units[0].boundaries);
+    expect(pair.geometry.features.map((f) => f.id)).toEqual(area.units[0].boundaries);
+    area.units[0].boundaries = ['missing'];
+    expect(() => validateLocationArtifacts(pair)).toThrow();
+  });
+
   it('publishes only title evidence for a paper no model has judged', () => {
     addPaper('1', 'Brandschutz im Konzerthaus', '2025-03-01', 'Umbau der Bismarckstraße geplant.');
     const sources = buildPaperLocationSources(gazetteer);

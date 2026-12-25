@@ -1,3 +1,4 @@
+import type { SpatialUnit } from '../../locations/spatial.js';
 import { PlaceRole } from '../../types/index.js';
 
 export interface PaperLocationCandidateInput {
@@ -19,6 +20,7 @@ export interface PaperLocationJudgmentRequest {
 export interface GeneratedPaperLocationJudgment {
   /** Keyed by candidate id. Ids the request did not contain are dropped. */
   places: Record<string, PlaceRole>;
+  units?: SpatialUnit[];
   /** The model that answered, when it is not the judge's primary one. */
   model?: string;
 }

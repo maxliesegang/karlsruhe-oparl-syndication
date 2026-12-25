@@ -133,6 +133,106 @@
       },
       "type": "object"
     },
+    "spatial": {
+      "additionalProperties": {
+        "properties": {
+          "references": {
+            "items": {
+              "properties": {
+                "file": {
+                  "pattern": "^[A-Za-z0-9._-]+$",
+                  "type": "string"
+                },
+                "page": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "type": "integer"
+                },
+                "place": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "quote": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "place",
+                "quote"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "units": {
+            "items": {
+              "properties": {
+                "boundaries": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "endpoints": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "form": {
+                  "enum": [
+                    "site",
+                    "segment",
+                    "area",
+                    "district",
+                    "citywide",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                "locators": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "targets": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "form",
+                "targets",
+                "boundaries",
+                "endpoints",
+                "locators"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "units",
+          "references"
+        ],
+        "type": "object"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
     "version": {
       "const": 4,
       "type": "number"

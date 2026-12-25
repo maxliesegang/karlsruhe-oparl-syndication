@@ -81,6 +81,20 @@
       "type": "https://schema.oparl.org/1.1/AgendaItem"
     }
   ],
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682694.pdf",
+      "created": "2026-11-23T15:57:25+01:00",
+      "date": "2026-11-23",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682694.pdf",
+      "fileName": "00682694.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682694",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-01T16:18:13+01:00",
+      "name": "ORat ö 04_26",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
   "created": "2025-11-07T08:54:12+01:00",
   "end": "2026-04-16T00:00:00+02:00",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10746",
@@ -100,10 +114,10 @@
     "created": "2025-11-07T08:54:12+01:00",
     "description": "Sitzungssaal Rathaus Neureut",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10746",
-    "modified": "2026-04-08T14:42:16+02:00",
+    "modified": "2026-12-01T16:18:13+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-04-08T14:42:16+02:00",
+  "modified": "2026-12-01T16:18:13+01:00",
   "name": "Ortschaftsrat Neureut (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/34531"

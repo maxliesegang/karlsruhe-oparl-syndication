@@ -12,10 +12,12 @@ export const LOCATION_GAZETTEER_PATH = path.resolve('data', 'location-gazetteer.
 export type LocationKind =
   'street' | 'square' | 'school' | 'place' | 'building' | 'park' | 'transit' | 'water' | 'address';
 export type Position = [number, number];
-export interface LocationGeometry {
-  type: 'Point' | 'LineString' | 'MultiLineString' | 'Polygon' | 'MultiPolygon';
+interface SimpleGeometry {
+  type: 'Point' | 'MultiPoint' | 'LineString' | 'MultiLineString' | 'Polygon' | 'MultiPolygon';
   coordinates: Position | Position[] | Position[][] | Position[][][];
 }
+export type LocationGeometry =
+  SimpleGeometry | { type: 'GeometryCollection'; geometries: SimpleGeometry[] };
 export interface GazetteerPlace {
   id: string;
   name: string;

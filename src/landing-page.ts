@@ -101,6 +101,13 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
       'locations/papers/<id>.json.',
   },
   {
+    path: 'paper-votes.json',
+    description:
+      'Abstimmungsergebnisse des Gemeinderats, gesamt und je Fraktion, automatisch aus den ' +
+      'veröffentlichten Bildern der Abstimmungstafel gelesen. Enthält keine Namen. Schlüssel ' +
+      'ist die Nummer am Ende der Datei-ID, wie sie unter auxiliaryFile in papers/ steht.',
+  },
+  {
     path: 'papers/',
     description:
       'Eine JSON-Datei je Vorlage, unverändert aus der OParl-API: papers/<id>.json, ' +

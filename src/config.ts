@@ -168,7 +168,7 @@ export const config = {
   // under the run's shared LLM budget, after the summaries and meeting previews:
   // papers whose latest sitting is inside summaryWindowDays first, the archive only
   // on spare quota. The item cap bounds what one run pays for, like the summaries'.
-  locationJudgmentPromptVersion: process.env.LOCATION_JUDGMENT_PROMPT_VERSION || 'location-de-v2',
+  locationJudgmentPromptVersion: process.env.LOCATION_JUDGMENT_PROMPT_VERSION || 'location-de-v3',
   // Oldest prompt version whose judgments are still published; see
   // isPublishablePromptVersion. v2 is the floor because v1 split one measure's list
   // of sites arbitrarily between affected and context, which a map shows as wrong.
@@ -235,5 +235,17 @@ export const config = {
   pdfMaxContentBytes: parsePositiveInteger(
     'PDF_MAX_CONTENT_BYTES',
     process.env.PDF_MAX_CONTENT_BYTES || String(50 * 1024 * 1024),
+  ),
+
+  // Roll calls (paper-vote-index-service.ts). A panel takes about two seconds of text
+  // recognition per worker, so the ~2,500 files of the archive are read over the first
+  // eight or so runs; afterwards a council sitting adds a few dozen. 0 turns it off.
+  votePanelMaxFilesPerRun: parseNonNegativeInteger(
+    'VOTE_PANEL_MAX_FILES_PER_RUN',
+    process.env.VOTE_PANEL_MAX_FILES_PER_RUN || '300',
+  ),
+  votePanelConcurrency: parsePositiveInteger(
+    'VOTE_PANEL_CONCURRENCY',
+    process.env.VOTE_PANEL_CONCURRENCY || '2',
   ),
 };

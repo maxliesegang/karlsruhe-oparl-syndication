@@ -1,6 +1,6 @@
 {
   "attribution": "© OpenStreetMap contributors",
-  "classifierVersion": 7,
+  "classifierVersion": 8,
   "coverage": {
     "1": {
       "status": "pending"
@@ -3675,7 +3675,7 @@
       "status": "title-only"
     },
     "20115": {
-      "status": "title-only"
+      "status": "pending"
     },
     "20119": {
       "status": "title-only"
@@ -13483,7 +13483,7 @@
       "status": "pending"
     },
     "33117": {
-      "status": "pending"
+      "status": "judged"
     },
     "33118": {
       "status": "no-candidates"
@@ -16220,7 +16220,7 @@
       "status": "pending"
     },
     "34696": {
-      "status": "pending"
+      "status": "judged"
     },
     "34699": {
       "status": "no-candidates"
@@ -29408,7 +29408,7 @@
       "status": "pending"
     },
     "47101": {
-      "status": "title-only"
+      "status": "pending"
     },
     "47102": {
       "status": "pending"
@@ -31222,7 +31222,7 @@
       "status": "no-candidates"
     },
     "48326": {
-      "status": "title-only"
+      "status": "pending"
     },
     "48327": {
       "status": "no-candidates"
@@ -32053,7 +32053,7 @@
       "status": "pending"
     },
     "48794": {
-      "status": "pending"
+      "status": "no-candidates"
     },
     "48795": {
       "status": "pending",
@@ -39327,7 +39327,7 @@
       "status": "no-candidates"
     },
     "52563": {
-      "status": "pending"
+      "status": "judged"
     },
     "52565": {
       "status": "pending"
@@ -40874,7 +40874,7 @@
       "status": "pending"
     },
     "54097": {
-      "status": "title-only"
+      "status": "pending"
     },
     "54098": {
       "status": "pending"
@@ -41673,7 +41673,7 @@
       "status": "no-candidates"
     },
     "54448": {
-      "status": "judged"
+      "status": "stale"
     },
     "54450": {
       "status": "no-candidates"
@@ -41880,7 +41880,7 @@
       "status": "pending"
     },
     "54541": {
-      "status": "stale"
+      "status": "judged"
     },
     "54543": {
       "status": "judged"
@@ -42255,6 +42255,9 @@
     "54707": {
       "status": "pending"
     },
+    "54709": {
+      "status": "pending"
+    },
     "54710": {
       "status": "pending"
     },
@@ -42304,6 +42307,9 @@
       "status": "no-candidates"
     },
     "54739": {
+      "status": "no-candidates"
+    },
+    "54740": {
       "status": "no-candidates"
     },
     "54741": {
@@ -42378,6 +42384,9 @@
     "54776": {
       "status": "no-candidates"
     },
+    "54777": {
+      "status": "pending"
+    },
     "54778": {
       "status": "pending"
     },
@@ -42405,8 +42414,14 @@
     "54791": {
       "status": "judged"
     },
+    "54793": {
+      "status": "pending"
+    },
     "54795": {
       "status": "no-candidates"
+    },
+    "54796": {
+      "status": "pending"
     },
     "54797": {
       "status": "no-candidates"
@@ -42439,6 +42454,9 @@
       "status": "no-candidates"
     },
     "54848": {
+      "status": "no-candidates"
+    },
+    "54849": {
       "status": "no-candidates"
     },
     "54854": {
@@ -42477,9 +42495,6 @@
     "54869": {
       "status": "no-candidates"
     },
-    "54870": {
-      "status": "no-candidates"
-    },
     "54871": {
       "status": "no-candidates"
     },
@@ -42501,7 +42516,19 @@
     "54883": {
       "status": "pending"
     },
+    "54886": {
+      "status": "pending"
+    },
     "54887": {
+      "status": "pending"
+    },
+    "54888": {
+      "status": "no-candidates"
+    },
+    "54890": {
+      "status": "pending"
+    },
+    "54891": {
       "status": "pending"
     },
     "54892": {
@@ -42513,11 +42540,17 @@
     "54895": {
       "status": "no-candidates"
     },
+    "54896": {
+      "status": "no-candidates"
+    },
+    "54897": {
+      "status": "no-candidates"
+    },
     "54898": {
       "status": "pending"
     },
     "54899": {
-      "status": "title-only"
+      "status": "pending"
     },
     "54902": {
       "status": "pending"
@@ -42535,13 +42568,22 @@
     "54923": {
       "status": "judged"
     },
+    "54931": {
+      "status": "pending"
+    },
     "54933": {
+      "status": "no-candidates"
+    },
+    "54935": {
       "status": "no-candidates"
     },
     "54936": {
       "status": "pending"
     },
     "54940": {
+      "status": "pending"
+    },
+    "54941": {
       "status": "pending"
     },
     "54943": {
@@ -42558,6 +42600,9 @@
     },
     "54947": {
       "status": "pending"
+    },
+    "54948": {
+      "status": "no-candidates"
     },
     "54950": {
       "status": "judged"
@@ -42581,7 +42626,16 @@
       "status": "pending"
     },
     "54963": {
-      "status": "judged"
+      "status": "stale"
+    },
+    "54965": {
+      "status": "pending"
+    },
+    "54966": {
+      "status": "pending"
+    },
+    "54967": {
+      "status": "pending"
     },
     "54968": {
       "status": "pending"
@@ -42628,6 +42682,12 @@
     "54991": {
       "status": "pending"
     },
+    "54997": {
+      "status": "pending"
+    },
+    "54998": {
+      "status": "no-candidates"
+    },
     "54999": {
       "status": "pending"
     },
@@ -42639,6 +42699,9 @@
     },
     "55005": {
       "status": "pending"
+    },
+    "55007": {
+      "status": "no-candidates"
     },
     "55011": {
       "status": "pending"
@@ -42658,6 +42721,12 @@
     "55025": {
       "status": "pending"
     },
+    "55026": {
+      "status": "pending"
+    },
+    "55028": {
+      "status": "no-candidates"
+    },
     "55031": {
       "status": "pending"
     },
@@ -42667,10 +42736,28 @@
     "55037": {
       "status": "no-candidates"
     },
+    "55038": {
+      "status": "pending"
+    },
+    "55040": {
+      "status": "no-candidates"
+    },
+    "55042": {
+      "status": "pending"
+    },
+    "55043": {
+      "status": "no-candidates"
+    },
     "55044": {
       "status": "no-candidates"
     },
+    "55045": {
+      "status": "no-candidates"
+    },
     "55046": {
+      "status": "pending"
+    },
+    "55047": {
       "status": "pending"
     },
     "55049": {
@@ -42679,11 +42766,20 @@
     "55050": {
       "status": "pending"
     },
+    "55051": {
+      "status": "pending"
+    },
     "55052": {
+      "status": "pending"
+    },
+    "55054": {
       "status": "pending"
     },
     "55055": {
       "status": "pending"
+    },
+    "55056": {
+      "status": "no-candidates"
     },
     "55058": {
       "status": "judged"
@@ -42691,16 +42787,37 @@
     "55059": {
       "status": "no-candidates"
     },
+    "55060": {
+      "status": "no-candidates"
+    },
+    "55061": {
+      "status": "no-candidates"
+    },
     "55062": {
+      "status": "pending"
+    },
+    "55063": {
+      "status": "pending"
+    },
+    "55064": {
       "status": "pending"
     },
     "55065": {
       "status": "no-candidates"
     },
+    "55066": {
+      "status": "pending"
+    },
     "55067": {
       "status": "pending"
     },
     "55069": {
+      "status": "pending"
+    },
+    "55070": {
+      "status": "pending"
+    },
+    "55071": {
       "status": "pending"
     },
     "55074": {
@@ -42715,10 +42832,31 @@
     "55079": {
       "status": "pending"
     },
+    "55080": {
+      "status": "no-candidates"
+    },
+    "55081": {
+      "status": "pending"
+    },
+    "55082": {
+      "status": "no-candidates"
+    },
     "55083": {
       "status": "stale"
     },
     "55084": {
+      "status": "no-candidates"
+    },
+    "55085": {
+      "status": "pending"
+    },
+    "55086": {
+      "status": "no-candidates"
+    },
+    "55087": {
+      "status": "pending"
+    },
+    "55088": {
       "status": "no-candidates"
     },
     "55093": {
@@ -42732,6 +42870,166 @@
     },
     "55097": {
       "status": "stale"
+    },
+    "55098": {
+      "status": "pending"
+    },
+    "55099": {
+      "status": "no-candidates"
+    },
+    "55102": {
+      "status": "pending"
+    },
+    "55110": {
+      "status": "pending"
+    },
+    "55111": {
+      "status": "no-candidates"
+    },
+    "55115": {
+      "status": "no-candidates"
+    },
+    "55116": {
+      "status": "no-candidates"
+    },
+    "55118": {
+      "status": "pending"
+    },
+    "55119": {
+      "status": "pending"
+    },
+    "55123": {
+      "status": "pending"
+    },
+    "55136": {
+      "status": "no-candidates"
+    },
+    "55137": {
+      "status": "pending"
+    },
+    "55139": {
+      "status": "pending"
+    },
+    "55141": {
+      "status": "no-candidates"
+    },
+    "55144": {
+      "status": "pending"
+    },
+    "55145": {
+      "status": "no-candidates"
+    },
+    "55147": {
+      "status": "pending"
+    },
+    "55149": {
+      "status": "no-candidates"
+    },
+    "55151": {
+      "status": "pending"
+    },
+    "55159": {
+      "status": "pending"
+    },
+    "55164": {
+      "status": "no-candidates"
+    },
+    "55165": {
+      "status": "pending"
+    },
+    "55169": {
+      "status": "pending"
+    },
+    "55170": {
+      "status": "pending"
+    },
+    "55171": {
+      "status": "pending"
+    },
+    "55172": {
+      "status": "no-candidates"
+    },
+    "55178": {
+      "status": "pending"
+    },
+    "55184": {
+      "status": "no-candidates"
+    },
+    "55186": {
+      "status": "no-candidates"
+    },
+    "55188": {
+      "status": "no-candidates"
+    },
+    "55189": {
+      "status": "pending"
+    },
+    "55190": {
+      "status": "pending"
+    },
+    "55191": {
+      "status": "no-candidates"
+    },
+    "55195": {
+      "status": "pending"
+    },
+    "55197": {
+      "status": "pending"
+    },
+    "55198": {
+      "status": "pending"
+    },
+    "55199": {
+      "status": "pending",
+      "truncated": true
+    },
+    "55206": {
+      "status": "pending"
+    },
+    "55207": {
+      "status": "no-candidates"
+    },
+    "55208": {
+      "status": "no-candidates"
+    },
+    "55214": {
+      "status": "no-candidates"
+    },
+    "55216": {
+      "status": "pending"
+    },
+    "55217": {
+      "status": "pending"
+    },
+    "55222": {
+      "status": "pending"
+    },
+    "55224": {
+      "status": "no-candidates"
+    },
+    "55227": {
+      "status": "no-candidates"
+    },
+    "55228": {
+      "status": "pending"
+    },
+    "55234": {
+      "status": "pending"
+    },
+    "55237": {
+      "status": "pending"
+    },
+    "55245": {
+      "status": "pending"
+    },
+    "55259": {
+      "status": "no-candidates"
+    },
+    "55261": {
+      "status": "pending"
+    },
+    "55263": {
+      "status": "no-candidates"
     }
   },
   "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)",
@@ -49467,23 +49765,6 @@
         "quote": "Karl-Apotheke und Stephanplatz"
       }
     ],
-    "33117": [
-      {
-        "basis": "title",
-        "place": "osm:street:way/3527428",
-        "quote": "Städteplanerische Betrachtung Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
-      },
-      {
-        "basis": "title",
-        "place": "osm:street:way/3527431",
-        "quote": "Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
-      },
-      {
-        "basis": "title",
-        "place": "osm:street:way/4242629",
-        "quote": "erische Betrachtung Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
-      }
-    ],
     "33122": [
       {
         "basis": "title",
@@ -50625,18 +50906,8 @@
     ],
     "34696": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:street:way/3454179",
-        "quote": "Fahrbahnerneuerung Adenauerring zwischen \"Am Fasanengarten\" und \"Lärchenallee\" - Sanierung des Radweges"
-      },
-      {
-        "basis": "title",
-        "place": "osm:street:way/3528264",
-        "quote": "Fahrbahnerneuerung Adenauerring zwischen \"Am Fasanengarten\" und \"Lärchenallee\" - Sanierung des Radweges"
-      },
-      {
-        "basis": "title",
-        "place": "osm:street:way/4081566",
         "quote": "Fahrbahnerneuerung Adenauerring zwischen \"Am Fasanengarten\" und \"Lärchenallee\" - Sanierung des Radweges"
       }
     ],
@@ -63461,7 +63732,7 @@
     ],
     "52563": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:address:way/98647543:40",
         "quote": "Lebensmittelmarkt in Grünwettersbach, vorhabenbezogener Bebauungsplan „Wiesenstraße 40\" Interfraktioneller Antrag der Ortschaftsratsfraktionen Wettersbach"
       }
@@ -64549,7 +64820,7 @@
     ],
     "54541": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:address:node/304957736:5a",
         "quote": "Dammerstock Aufstockung Nürnberger Straße 5a"
       }
@@ -64954,6 +65225,13 @@
         "quote": "e öffentliche Ehrung des früheren Bürgermeisters und Ortsvorstehers Walter Rohrer. Hierzu soll die „Sporthalle Wettersbach“ künftig den Namen „Walter-Rohrer-Halle“ tragen. Damit wollen wir die besonderen Verdienste würdigen, die sich Walter"
       }
     ],
+    "54709": [
+      {
+        "basis": "title",
+        "place": "osm:address:relation/1922186:101",
+        "quote": "Sporthalle Tennesseeallee 101 – Errichtung PV-Anlage/Dachsanierung (Sporthalle)"
+      }
+    ],
     "54730": [
       {
         "basis": "title",
@@ -65103,6 +65381,13 @@
         "quote": "Sachstand und weiteres Vorgehen Bernhardusplatz"
       }
     ],
+    "54793": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/3454808",
+        "quote": "Weiterentwicklung Karlstraße auf Basis des Reallabors"
+      }
+    ],
     "54806": [
       {
         "basis": "title",
@@ -65196,9 +65481,16 @@
     ],
     "54963": [
       {
-        "basis": "model",
+        "basis": "title",
         "place": "osm:address:way/110575646:45",
         "quote": "Einrichtung einer Außenstelle der Realschule am Rennbuckel am Standort Uhlandstraße 45 zum Schuljahr 2027/28"
+      }
+    ],
+    "54965": [
+      {
+        "basis": "title",
+        "place": "osm:poi:node/5359487139",
+        "quote": "Vertrag zur Aufhebung der öffentlich-rechtlichen Vereinbarung des Schulverbunds Hardtwaldschule"
       }
     ],
     "54978": [
@@ -65236,6 +65528,20 @@
         "quote": "Freibad Wolfartsweier, Zuschuss für Instandsetzung Elektrolyseanlage"
       }
     ],
+    "55047": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/7652212",
+        "quote": "Entgeltanpassung Badnerlandhalle"
+      }
+    ],
+    "55051": [
+      {
+        "basis": "title",
+        "place": "osm:address:node/825443646:200",
+        "quote": "Bebauungsplan \"Kriegsstraße 200\","
+      }
+    ],
     "55052": [
       {
         "basis": "title",
@@ -65253,6 +65559,20 @@
         "basis": "title",
         "place": "osm:poi:way/125335287",
         "quote": "Satzung zur Änderung der Gebührensatzung der Stadt Karlsruhe für den Großmarkt, die Wochenmärkte, die Jahrmärkte, die Kirchweihen und andere Volksfeste, den Christkindlesmarkt und die Spezialmärkte"
+      }
+    ],
+    "55063": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/50832715",
+        "quote": "Anfrage der Grünen-OR-Fraktion vom 07.10.2026; hier: Planungsstand Umbau/Erweiterung Grundschule Stupferich"
+      }
+    ],
+    "55064": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/4058925",
+        "quote": "Badisches Staatstheater, Sanierung und Erweiterung: Überarbeitung Modul 3, Kostenentwicklung Gesamtprojekt und Fortschreibung Finanzierungsvere"
       }
     ],
     "55067": [
@@ -65277,6 +65597,114 @@
         "basis": "title",
         "place": "osm:street:way/3527666",
         "quote": "Lärmaktionsplan - Ergänzung von Maßnahmen zur Geschwindigkeitsbegrenzung in der Karlstraße und Brauerstraße"
+      }
+    ],
+    "55087": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/1042986146",
+        "quote": "Freigabe von Flächen im Lustgarten Hohenwettersbach zur Entwicklung eines Gestaltung- und Nutzungskonzeptes im Rahmen des Bundes-Förderprojekts „Urbaner W"
+      }
+    ],
+    "55118": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/262435736",
+        "quote": "Werderplatz: Erweiterung der Fußgängerzone - Teileinziehung"
+      }
+    ],
+    "55119": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/151345444",
+        "quote": "Zugang zum Kunstfachwerk N6 (Anfrage MfG-Fraktion)"
+      }
+    ],
+    "55139": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/100269782",
+        "quote": "Friedhof Palmbach – Planungsstand der geplanten Parkanlage auf der Wiesenfreifläche Anfrage der CDU/FW-Ortschaftsratsfraktion Wettersbach"
+      }
+    ],
+    "55151": [
+      {
+        "basis": "title",
+        "place": "osm:address:way/109861633:1b",
+        "quote": "Erwerb des bebauten Grundstücks Nr. 5541/1 mit 1.237 m² Gebäude- und Freifläche, Hoffstraße 1 b (Verwaltungsschule Baden-Württemberg), vom Gemeindetag Baden-Württemberg e.V. in Stuttgart"
+      }
+    ],
+    "55178": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/118703950",
+        "quote": "Aktueller Sachstandsbericht zur Verlagerung der Sportanlagen der ESG Frankonia auf das Areal an der Stuttgarter Straße"
+      },
+      {
+        "basis": "title",
+        "place": "osm:street:way/4231280",
+        "quote": "Aktueller Sachstandsbericht zur Verlagerung der Sportanlagen der ESG Frankonia auf das Areal an der Stuttgarter Straße"
+      }
+    ],
+    "55190": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/23528715",
+        "quote": "Umsetzung des Namensrechte-Sponsoring für das Sport- und Freizeitareal rund um die Europahalle"
+      }
+    ],
+    "55198": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/4058925",
+        "quote": "Badisches Staatstheater, Sanierung und Erweiterung: Überarbeitung Modul 3, Kostenentwicklung Gesamtprojekt und Fortschreibung Finanzierungsvere"
+      }
+    ],
+    "55216": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/131712864",
+        "quote": "Verbesserung der ÖPNV-Anbindung am Haltepunkt Oberausstraße (Interfraktioneller Antrag)"
+      }
+    ],
+    "55217": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/159853354",
+        "quote": "Neubau einer Bootshalle für die Feuerwehr im Rheinhafen – Aktueller Sachstand des Projekts und weiteres Vorgehen"
+      }
+    ],
+    "55228": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/4404567",
+        "quote": "Veräußerung Flst. Nr. 22229 Los 5, Albert-Einstein-Str., Gemarkung Durlach"
+      }
+    ],
+    "55237": [
+      {
+        "basis": "title",
+        "place": "osm:street:way/4404633",
+        "quote": "Grundstücksveräußerung am Zündhütle"
+      }
+    ],
+    "55245": [
+      {
+        "basis": "title",
+        "place": "osm:address:way/109861633:1b",
+        "quote": "Erwerb des bebauten Grundstücks Nr. 5541/1 mit 1.237 m² Gebäude- und Freifläche, Hoffstraße 1 b (Verwaltungsschule Baden-Württemberg), vom Gemeindetag Baden-Württemberg e.V. in Stuttgart"
+      }
+    ],
+    "55261": [
+      {
+        "basis": "title",
+        "place": "osm:poi:way/118703950",
+        "quote": "ESG Frankonia: Standortsicherung Stuttgarter Straße Neu und Alt - Erhalt und Sanierung der Vereinsgaststätte"
+      },
+      {
+        "basis": "title",
+        "place": "osm:street:way/4231280",
+        "quote": "ESG Frankonia: Standortsicherung Stuttgarter Straße Neu und Alt - Erhalt und Sanierung der Vereinsgaststätte"
       }
     ]
   },
@@ -65604,6 +66032,11 @@
     "osm:address:way/109861116:1": {
       "kind": "address",
       "name": "Helmholtzstraße 1",
+      "precision": "address"
+    },
+    "osm:address:way/109861633:1b": {
+      "kind": "address",
+      "name": "Hoffstraße 1b",
       "precision": "address"
     },
     "osm:address:way/110001872:20": {
@@ -67051,6 +67484,11 @@
       "name": "Begegnungsstätte Grötzingen",
       "precision": "site"
     },
+    "osm:poi:way/151345444": {
+      "kind": "building",
+      "name": "Kunstfachwerk N6",
+      "precision": "site"
+    },
     "osm:poi:way/152261126": {
       "kind": "place",
       "name": "Rheinhafen-Dampfkraftwerk",
@@ -67515,6 +67953,11 @@
       "kind": "place",
       "name": "Michelin",
       "precision": "representative"
+    },
+    "osm:poi:way/645896918": {
+      "kind": "building",
+      "name": "Dammerstocksiedlung",
+      "precision": "site"
     },
     "osm:poi:way/66327868": {
       "kind": "park",
@@ -69676,6 +70119,11 @@
       "name": "Albert-Einstein-Straße",
       "precision": "extent"
     },
+    "osm:street:way/4404633": {
+      "kind": "street",
+      "name": "Am Zündhütle",
+      "precision": "extent"
+    },
     "osm:street:way/4404806": {
       "kind": "street",
       "name": "Katzenbergstraße",
@@ -69894,6 +70342,11 @@
     "osm:street:way/4412747": {
       "kind": "street",
       "name": "Durlacher Straße",
+      "precision": "extent"
+    },
+    "osm:street:way/4412748": {
+      "kind": "street",
+      "name": "Am hohen Stein",
       "precision": "extent"
     },
     "osm:street:way/4412749": {
@@ -70120,6 +70573,349 @@
       "kind": "street",
       "name": "Elfmorgenbruchstraße",
       "precision": "extent"
+    }
+  },
+  "spatial": {
+    "33117": {
+      "references": [
+        {
+          "file": "146103",
+          "place": "osm:poi:way/827467732",
+          "quote": "im Bereich zwi- schen westlicher Erzbergerstraße, New-York-Straße, Lilienthalstraße und östlichem Alten Flugplatz. 2. Die Planungen sollen zu einer neuen „Mitte“ des Stadtteils führen. 3. Die Bürgerinnen und Bürger werden von Begin"
+        },
+        {
+          "place": "osm:street:way/3527428",
+          "quote": "Städteplanerische Betrachtung Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
+        },
+        {
+          "place": "osm:street:way/3527431",
+          "quote": "Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
+        },
+        {
+          "place": "osm:street:way/4242629",
+          "quote": "erische Betrachtung Nordstadt westlich der Erzbergerstraße, östlich des Alten Flugplatzes, zwischen New-York-Straße und Lilienthalstraße"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [
+            "osm:poi:way/827467732",
+            "osm:street:way/3527428",
+            "osm:street:way/3527431",
+            "osm:street:way/4242629"
+          ],
+          "endpoints": [],
+          "form": "area",
+          "locators": [],
+          "targets": []
+        }
+      ]
+    },
+    "34696": {
+      "references": [
+        {
+          "place": "osm:street:way/3528264",
+          "quote": "Fahrbahnerneuerung Adenauerring zwischen \"Am Fasanengarten\" und \"Lärchenallee\" - Sanierung des Radweges"
+        },
+        {
+          "place": "osm:street:way/4081566",
+          "quote": "Fahrbahnerneuerung Adenauerring zwischen \"Am Fasanengarten\" und \"Lärchenallee\" - Sanierung des Radweges"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [
+            "osm:street:way/3528264",
+            "osm:street:way/4081566"
+          ],
+          "form": "segment",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3454179"
+          ]
+        }
+      ]
+    },
+    "52563": {
+      "references": [
+        {
+          "file": "673966",
+          "place": "osm:street:way/4407721",
+          "quote": "as sich in den Hang einfügen sollte, ein zweigeschossiges Gebäude errichtet werden, welches an die Wiesenstraße vorrücken soll. Aus Gründen der Gleichbehandlung, des Willkürverbotes und des Transparenzgebotes ist aber eine Abw"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/4407721"
+          ],
+          "targets": [
+            "osm:address:way/98647543:40"
+          ]
+        }
+      ]
+    },
+    "54129": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/121667708"
+          ]
+        }
+      ]
+    },
+    "54138": {
+      "references": [],
+      "units": []
+    },
+    "54238": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/10170180602"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/25929965"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/29847215"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:relation/1331193"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/116001854"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/118469677"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/119931062"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/123271222"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/160612274"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/163061675"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/28430782"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/4404324"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/482287697"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/540038373"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/743274098"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/90362936"
+          ]
+        }
+      ]
+    },
+    "54501": {
+      "references": [
+        {
+          "file": "678059",
+          "page": 2,
+          "place": "osm:street:way/4412748",
+          "quote": "rd Bänke unter Haltestellendach, ggf. Umpositionierung nötig Durlacher Straße (ca. auf Höhe Straße „Am hohen Stein“ Versetzung einer Bank von anderem Standort notwendig An der Pfinz / Mühlgraben Bank muss ggf. leicht versetzt werden T"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:address:way/151067634:3"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:address:way/151081648:4"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/1259100669",
+            "osm:street:way/131712764"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/131713006",
+            "osm:street:way/4410367"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/4412748"
+          ],
+          "targets": [
+            "osm:street:way/4412747"
+          ]
+        }
+      ]
+    },
+    "54541": {
+      "references": [
+        {
+          "file": "678258",
+          "page": 1,
+          "place": "osm:poi:way/645896918",
+          "quote": "ichtet, liegt südlich der Nürnberger Straße und schließt unmittelbar an das ehemalige Waschhaus der Dammerstocksiedlung an. Das aufzustockende Gebäude selbst ist kein Kulturdenkmal. Es liegt jedoch am Rande der Dammerstock-Siedlung in eine"
+        },
+        {
+          "file": "678258",
+          "page": 1,
+          "place": "osm:street:way/3665668",
+          "quote": "1950er Jahre im Ortsteil Dammerstock. Der Bau wurde als Ladenpavillon errichtet, liegt südlich der Nürnberger Straße und schließt unmittelbar an das ehemalige Waschhaus der Dammerstocksiedlung an. Das aufzustockende Gebäude selbst ist k"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:poi:way/645896918",
+            "osm:street:way/3665668"
+          ],
+          "targets": [
+            "osm:address:node/304957736:5a"
+          ]
+        }
+      ]
     }
   },
   "version": 4

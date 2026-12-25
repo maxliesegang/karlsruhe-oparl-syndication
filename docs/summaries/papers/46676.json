@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-19T14:19:05.608Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/46676",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/637214",
+      "quote": "Anzahl Haushalte (privat + Gewerbe), Stand 04/2022 fremdversorgt: 15.129 (verteilt auf 198 fremde Lieferanten)"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/637214",
+      "quote": "Über 4.000 Kund*innen mussten in den letzten 12 Monaten von den Stadtwerken übernommen werden, wovon Stand 27.03.2022 über 3.000 in der Belieferung sind"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/637214",
+      "quote": "Es entstanden sowohl ein personeller Mehraufwand, u.a. durch den großen Beratungsbedarf der Betroffenen, wie auch ein finanzieller Mehraufwand durch die hohen Beschaffungskosten der fehlenden Energiemengen"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/637214",
+      "quote": "verursachen ein Kostendefizit, da die fehlende Energiemengen kurzfristig zu sehr hohen Marktpreisen beschafft werden mussten"
+    }
+  ],
+  "keyPoints": [
+    "Stand 04/2022 werden in der Gasversorgung 15.129 Haushalte von 198 fremden Lieferanten und in der Stromversorgung 42.827 Haushalte von 265 fremden Lieferanten beliefert.",
+    "In den vergangenen zwölf Monaten mussten über 4.000 Kund*innen übernommen werden, Stand 27.03.2022 waren über 3.000 davon in Belieferung.",
+    "Durch die Übernahme entstand sowohl personeller als auch finanzieller Mehraufwand, der sich nicht kompensieren ließ.",
+    "In der Ersatzversorgung aufgenommene Kund*innen der Billigenergieanbieter verursachen für die Stadtwerke ein Kostendefizit durch kurzfristig teuer beschaffte Energiemengen."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:f6e11bc2cee33aeeecf2d3d6238fc050d2780e0138a9a8323219807df120f127",
+  "summary": "Die Anfrage bittet die Stadtverwaltung um Auskunft über die Folgen der Insolvenzen privater Energiediscounter für die Stadtwerke und die betroffenen Haushalte in Karlsruhe, etwa zu Übernahmen, Preiswirkungen und Entschädigungsmöglichkeiten. Die Stellungnahme der SWK beschreibt einen nicht kompensierbaren Mehraufwand durch teure Kurzfristbeschaffung fehlender Energiemengen und das Fehlen einer Vorratshaltung."
+}

@@ -44,7 +44,7 @@
       "created": "2026-10-20T13:58:13+02:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104107",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10733",
-      "modified": "2026-11-05T11:45:19+01:00",
+      "modified": "2026-12-14T13:51:23+01:00",
       "name": "Maßnahmen zur Reaktivierung von Dorfgaststätten - hier Gasthaus Schwanen in Wolfartsweier",
       "number": "4",
       "order": 4,
@@ -82,14 +82,26 @@
     "created": "2025-10-27T11:06:10+01:00",
     "description": "Begegnungsstätte Wolfartsweier, Rathausstr. 2a, 76228 Karlsruhe",
     "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/locations/si/10733",
-    "modified": "2026-10-23T14:30:34+02:00",
+    "modified": "2026-12-14T14:24:25+01:00",
     "type": "https://schema.oparl.org/1.1/Location"
   },
-  "modified": "2026-10-23T14:30:34+02:00",
+  "modified": "2026-12-14T14:24:25+01:00",
   "name": "Ortschaftsrat Wolfartsweier (öffentlich/nicht öffentlich)",
   "organization": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/35147"
   ],
+  "resultsProtocol": {
+    "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683171.pdf",
+    "created": "2026-12-14T14:24:06+01:00",
+    "date": "2026-12-14",
+    "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683171.pdf",
+    "fileName": "00683171.pdf",
+    "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683171",
+    "mimeType": "application/pdf",
+    "modified": "2026-12-14T14:24:26+01:00",
+    "name": "Protokoll ö",
+    "type": "https://schema.oparl.org/1.1/File"
+  },
   "start": "2026-11-03T19:00:00+01:00",
   "type": "https://schema.oparl.org/1.1/Meeting"
 }

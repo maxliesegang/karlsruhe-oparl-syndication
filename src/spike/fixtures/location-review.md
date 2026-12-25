@@ -16,7 +16,7 @@ Beschlussvorlage, 2026-01-09. [papers/54129.json](../../../docs/papers/54129.jso
 | `osm:address:way/122478886:21` | Babbergerstraße 21 | mentioned | context | nein | …e von 743.830,84 € einschl. Umsatzsteuer an die Firma Kühn Elektrotechnik GmbH, Babbergerstraße 21, 76189 Karlsruhe zu erteilen. Finanzielle Auswirkungen Ja ☒ Nein ☐ ☒ Investition … | c |
 | `osm:street:way/3665701` | Babbergerstraße | mentioned | context | nein | …e von 743.830,84 € einschl. Umsatzsteuer an die Firma Kühn Elektrotechnik GmbH, Babbergerstraße 21, 76189 Karlsruhe, zu erteilen. -- 4 of 4 -- … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54137 — Neustrukturierung der Stadtbibliothek und Kinder- und Jugendbibliothek in einem erweiterten Ständehaus - Grundsatzbeschluss
 
@@ -29,7 +29,7 @@ Beschlussvorlage, 2026-01-12. [papers/54137.json](../../../docs/papers/54137.jso
 | `osm:street:way/36966883` | Kaiserstraße | primary | context | nein | …r Sanierung des Bestandsgebäudes in den Geltungsbereich des Sanierungsgebietes „Kaiserstraße-West“ integriert. Die darin festgelegten Sanierungszielsetzungen enthalten neben der St… | c |
 | `osm:poi:way/1377367759` | Forum St. Stephan | mentioned | context | nein | …. Im Zuge der Planungen der Katholischen Kirchengemeinde zur Neukonzeption des „Forum St. Stephan“ ist die Situation entstanden, dass durch die Neuordnung der Liegenschaften und di… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54138 — Annahme des Angebots von Zuwendungen
 
@@ -41,7 +41,7 @@ Beschlussvorlage, 2026-01-12. [papers/54138.json](../../../docs/papers/54138.jso
 | `osm:poi:node/4827878035` | Waldpädagogik Karlsruhe | mentioned | context | nein | …rsbach bekam eine Zuwendung in Höhe von 155,00 Euro. Das Forstamt bekam für die Waldpädagogik Karlsruhe Zuwendungen in Höhe von insgesamt 967,86 Euro. Das Kulturamt erhielt mehrere… | c |
 | `osm:poi:way/4068431` | Zoologischer Stadtgarten | mentioned | context | nein | …, die der Stadtkämmerei von Dezember 2025 bis Januar 2026 angezeigt wurden. Der Zoologischer Stadtgarten erhielt mehrere Zuwendungen in Höhe von insgesamt 1.389,00 Euro. Die Sozial… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54153 — Bestellung eines Erbbaurechtes an dem Grundstück Nr. 14590 mit 10.007 qm, Gebäude- und Freifläche, Wikingerstraße 10 zugunsten der Firma RH Holding GmbH
 
@@ -53,7 +53,7 @@ Beschlussvorlage, 2026-01-19. [papers/54153.json](../../../docs/papers/54153.jso
 | `osm:street:way/159853354` | Rheinhafen | primary | context | nein | …kauf des Grundstückes kommt für die Stadt aufgrund der Lage des Grundstückes im Rheinhafen aus grundsätzlichen Erwägungen nicht in Betracht. Durch die Vergabe des Grundstückes im W… | c |
 | `osm:street:way/3513564` | Wikingerstraße | mentioned | context | nein | …f die finanzielle Situation der Stadt Karlsruhe nicht darstellbar. Der Standort Wikingerstraße wurde daher für die Realisierung des „Gründung- und Gewerbezentrum für Handwerk und k… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54165 — Errichtung von Plauderbänken
 
@@ -68,7 +68,7 @@ Beschlussvorlage, 2026-01-28. [papers/54165.json](../../../docs/papers/54165.jso
 | `osm:street:way/24383757` | Niddaplatz | mentioned | affected | ja | …e „Plauderbänke“ haben sich anhand der Vorschläge folgende Standorte ergeben: - Niddaplatz - Rathausplatz (vor der Apotheke) - Grezzoplatz/Grezzostraße - Mühlgraben An diesen Orten… | a |
 | `osm:street:way/34171015` | Grezzostraße | mentioned | affected | ja | …Standorte ergeben: - Niddaplatz - Rathausplatz (vor der Apotheke) - Grezzoplatz/Grezzostraße - Mühlgraben An diesen Orten soll jeweils eine Bank zu einer „Plauderbank“ gewidmet wer… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54228 — Verteilung der Leistungssportförderungsmittel für die Jahre 2026/2027
 
@@ -78,7 +78,7 @@ Informationsvorlage, 2026-02-04. [papers/54228.json](../../../docs/papers/54228.
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:address:node/3430659213:5` | Am Fächerbad 5 | mentioned | context | nein | …Sportkreis Karlsruhe e.V. Am Fächerbad 5 76131 Karlsruhe Sparkasse Karlsruhe BLZ 660 501 01 Konto-Nr. 916 9442 IBAN DE66 6605 … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54235 — Umfahrung Hagsfeld
 
@@ -89,7 +89,7 @@ Anfrage, 2026-02-03. [papers/54235.json](../../../docs/papers/54235.json). Judge
 | `osm:street:way/4301837` | Brückenstraße | primary | context | nein | …dnung der Stellplatzsituation im Rahmen des Projekts „Faires Parken“, Umbau der Brückenstraße mit Parkständen und Bäumen, umgesetzt. Grundsätzlich ist die Anordnung temporärer Maßn… | c |
 | `osm:street:way/4525768` | Herdweg | primary | affected | ja | …chätzt die Verwaltung das Risiko ein, dass beide vorgesehenen Straßensperrungen Herdweg und Bahnübergang Herdweg erfolgreich beklagt werden? 4. Falls es zu erfolgreichen Klagen kom… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54238 — Karlsruher Startchancen-Strategie (Säule III)
 
@@ -115,7 +115,7 @@ Informationsvorlage, 2026-02-04. [papers/54238.json](../../../docs/papers/54238.
 | `osm:poi:way/743274098` | Nebeniusschule | mentioned | affected | ja | …hule (Grundschule) Innenstadt-West 11 Marylandschule (Grundschule) Nordstadt 12 Nebeniusschule (Grundschule) Südstadt 13 Oberwaldschule Aue (Grundschule) Durlach 14 Pestalozzischul… | a |
 | `osm:poi:way/90362936` | Heinrich-Köhler-Schule | mentioned | affected | ja | …tenbergschule (Werkrealschule) Weststadt 8 Hardtschule (Grundschule) Mühlburg 9 Heinrich-Köhler-Schule (Grundschule) Rintheim 10 Leopoldschule (Grundschule) Innenstadt-West 11 Mary… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54252 — Abschluss einer Belegungsvereinbarung zur Unterbringung von obdachlosen Menschen – Vertragsverlängerung
 
@@ -125,7 +125,7 @@ Beschlussvorlage, 2026-02-09. [papers/54252.json](../../../docs/papers/54252.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:street:way/4229864` | Hardeckstraße | mentioned | affected | ja | …Adresse Hardeckstraße, Karlsruhe Laufzeit 01.08.2026 bis 31.07.2031 Anzahl der Betten 20 Doppelzimmer/ Einze… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54281 — Beteiligung Grötzingens an der art karlsruhe 2027 (Antrag CDU-Fraktion)
 
@@ -135,7 +135,7 @@ Antrag, 2026-03-09. [papers/54281.json](../../../docs/papers/54281.json). Judged
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:way/87255992` | Halle 3 | primary | context | nein | …art karlsruhe 2027 im Bereich der städtischen Einrichtungen und Museen (2026 in Halle 3) zu bemühen. 2. Ziel ist die Einrichtung eines eigenständigen Bereichs für Grötzingen. 3. In… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54283 — Fachstrategie Brücken
 
@@ -327,7 +327,7 @@ Beschlussvorlage, 2026-02-18. [papers/54283.json](../../../docs/papers/54283.jso
 | `osm:street:way/98296215` | Rüppurrer Straße | mentioned | – | nein | …serwerkstraße über die Südtangente L10-04 1,2 bis 2,0 152 Verkehrszeichenbrücke Rüppurrer Straße bei Hausnr. 130 L10-401 2,3 153 Stützwand EVERGREEN Raumgitter Stützwand im Bereich… | |
 | `osm:street:way/99343313` | Elfmorgenbruchstraße | mentioned | – | nein | …rücke Durlacher Allee vor Weinweg K12-401 2,4 101 Verkehrszeichenbrücke Weinweg-Elfmorgenbruchstraße K12-402 2,2 102 Verkehrszeichenbrücke Elfmorgenbruchstraße / Weinweg K12-403 2,… | |
 
-Fehlend: 
+Fehlend:
 
 ## 54316 — Ankauf von Kunstwerken für die Kunstsammlung der Ortsverwaltung Grötzingen
 
@@ -338,7 +338,7 @@ Beschlussvorlage, 2026-03-09. [papers/54316.json](../../../docs/papers/54316.jso
 | `osm:poi:way/151345444` | Kunstfachwerk N6 | mentioned | context | nein | …arlsruhe) verwaltet wird. 3. Rahmenbedingungen für Ausstellungen in der Galerie Kunstfachwerk N6 Die ausstellenden Künstlerinnen und Künstler erhalten vor den Ausstellungen stets d… | c |
 | `osm:poi:way/224089407` | Kunstmuseum Karlsruhe | mentioned | context | nein | …geeigneten Lagerflächen im Ort, sodass die Kunstsammlung der Ortsverwaltung vom Kunstmuseum Karlsruhe (ehemals Städtische Galerie Karlsruhe) verwaltet wird. 3. Rahmenbedingungen fü… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54321 — Parkraumbewirtschaftung an Schulen und Verwaltungsgebäuden, Erhöhung der Stellplatzmiete
 
@@ -348,7 +348,7 @@ Beschlussvorlage, 2026-03-02. [papers/54321.json](../../../docs/papers/54321.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:address:node/5209403297:10` | Ernst-Frey-Straße 10 | mentioned | affected | ja | …,00 €/Monat pro Stellplatz und für die Tiefgaragenplätze am Verwaltungsgebäude „Ernst-Frey- Straße 10“ von derzeit 50,00 € auf 60,00 €/Monat pro Stellplatz ab dem 1. Januar 2027. F… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54336 — Abfallwirtschaftskonzept der Stadt Karlsruhe 2026
 
@@ -388,7 +388,7 @@ Beschlussvorlage, 2026-04-01. [papers/54336.json](../../../docs/papers/54336.jso
 | `osm:street:way/4585392` | Im Eisenhafengrund | mentioned | – | nein | …liegen in der Verfüllung von zwei Steinbrüchen, die ausgehend von der Talsenke „Im Eisenhafengrund” in Richtung Osten im Buntsandstein des Nordschwarzwalds angelegt wurden. Die Abs… | |
 | `osm:street:way/4774069` | Am Junkertschritt | mentioned | context | nein | …hrott x Laub- sack x Hagsfeld Schäferstraße Kein E-Schrott x Laub- sack Neureut Am Junkertschritt Kein E-Schrott x Waldsportplatz Kein E-Schrott x Oberreut Großoberfeld Kein E-Schr… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54344 — Haushaltswirtschaftliche Sperre 2026, Umsetzung
 
@@ -398,7 +398,7 @@ Beschlussvorlage, 2026-03-11. [papers/54344.json](../../../docs/papers/54344.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:street:way/159853354` | Rheinhafen | mentioned | context | nein | …r ÖPNV-Gesellschaften belastet. Durch die Maßnahme sind alle Geschäftsbereiche (Rheinhafen, Stadtwerke Karlsruhe, Albtal-Verkehrsgesellschaft Karlsruhe, Verkehrsbetriebe Karlsruhe … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54351 — Mobilität mit geteilten Verkehrsmitteln in Hohenwettersbach
 
@@ -409,7 +409,7 @@ Antrag, 2026-03-12. [papers/54351.json](../../../docs/papers/54351.json). Judged
 | `osm:poi:node/11341313309` | Bergwald | primary | context | nein | …on Fahrzeugen. Aktuell stehen zwei Fahrzeuge in Hohenwettersbach, dazu eines in Bergwald. Durch eine Erweiterung des Angebotes in Hohenwettersbach könnte der Anbieter attraktiver w… | c |
 | `osm:street:way/4404838` | Alten Weinberg | mentioned | affected | ja | … Carsharing bereits im Sommer 2020 eine Carsharing-Station mit 2 Fahrzeugen am „Alten Weinberg“ eingerichtet. Zur Attraktivitätssteigerung wird nun aus dem Ortschaftsrat eine Erwei… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54352 — Schulbusverkehr von Hohenwettersbach
 
@@ -422,7 +422,7 @@ Anfrage, 2026-03-12. [papers/54352.json](../../../docs/papers/54352.json). Judge
 | `osm:street:way/3474598` | Ostendorfplatz | primary | context | nein | …en und Schüler müssen mit dem Bus zum Hauptbahnhof fahren, dann mit der S 1 zum Ostendorfplatz fahren und vor dort noch einmal 10-15 Minuten laufen. Google Maps berechnet dafür 45-… | c |
 | `osm:address:node/8912958937:71` | Durlacher Allee 71 | mentioned | context | nein | …llastraße 71, D-76131 Karlsruhe Postfach 1140, D-76001 Karlsruhe Büroanschrift: Durlacher Allee 71, D-76131 Karlsruhe Vorsitzender der Geschäftsführung: Prof. Dr. Alexander Pischon… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54355 — Genehmigung des Antrags auf Befreiung vom Erweiterten Beteiligungsbericht nach dem Kommunalen Regelungsbefreiungsgesetz (KommRegBefrG) / Beschlussfassung zur Umsetzung
 
@@ -433,7 +433,7 @@ Beschlussvorlage, 2026-03-17. [papers/54355.json](../../../docs/papers/54355.jso
 | `osm:address:relation/1333212:10` | Karl-Friedrich-Str. 10 | mentioned | context | nein | …lly-Brandt-Str. 41 \| 70173 Stuttgart Herrn Oberbürgermeister Dr. Frank Mentrup Karl-Friedrich-Str. 10 76133 Karlsruhe Per E-Mail an: robert.jokiel@stk.karlsruhe.de Name: Bettina S… | c |
 | `osm:poi:node/3426925515` | Regierungspräsidium Karlsruhe | mentioned | context | nein | …gung wird bei nächster Gelegenheit im Gemeinsamen Amtsblatt bekanntgemacht. Das Regierungspräsidium Karlsruhe wurde beteiligt und erhält eine Mehrfertigung dieses Schreibens. Mit f… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54384 — Haushaltswirtschaftliche Sperre 2026
 
@@ -445,7 +445,7 @@ Anfrage, 2026-03-20. [papers/54384.json](../../../docs/papers/54384.json). Judge
 | `osm:address:way/108628582:13` | Hebelstraße 13 | primary | affected | ja | …er aktuelle Stand bezüglich des Verkaufs oder der Umnutzung des Gebäudes in der Hebelstraße 13, das seit Umzug des Hauses der Fraktionen im Sommer 2023 ungenutzt ist? Wann ist hier… | a |
 | `osm:address:way/108628585:21` | Hebelstraße 21 | mentioned | context | nein | …etvertrag, welcher neben der Lammstraße 9 auch das „Haus der Fraktionen“ in der Hebelstraße 21 umfasst. Sollte man sich entschließen, von der angedachten Nutzung der Lammstraße 9 z… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54399 — Stand und Strategie des Glasfaserausbaus in Karlsruhe
 
@@ -467,7 +467,7 @@ Anfrage, 2026-03-25. [papers/54399.json](../../../docs/papers/54399.json). Judge
 | `osm:street:way/4319386` | Fettweisstraße | mentioned | context | nein | …ausgebaut, zum Beispiel die Werftstraße, die Wikingerstraße, Koellestraße sowie Fettweisstraße. Hierbei wurde bei der Erschließung ihrer Mobilfunkstandorte Leerrohre für die Erschl… | c |
 | `osm:street:way/4360151` | Unterer Dammweg | mentioned | context | nein | …torrenacker (Hagsfeld) • Kirchfeld Nord (Kirchfeld) • Am Sandfeld (Kirchfeld) • Unterer Dammweg (Neureut) • Pulverhausstraße (Grünwinkel) Im Rahmen ihres Mobilfunkausbaus hat die 1… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54400 — Geplanter Containerabbau an der Riedschule Rüppurr: Vereinbarkeit mit dem Rechtsanspruch auf Ganztagsbetreuung ab 2026
 
@@ -477,7 +477,7 @@ Anfrage, 2026-03-25. [papers/54400.json](../../../docs/papers/54400.json). Judge
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:way/126129628` | Riedschule | primary | affected | ja | …Geplanter Containerabbau an der Riedschule Rüppurr: Vereinbarkeit mit dem Rechtsanspruch auf Ganztagsbetreuung ab 2026… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54409 — Neubaustrecke - Ausbaustrecke (NBS/ABS) Mannheim-Karlsruhe, Sachstand
 
@@ -487,7 +487,7 @@ Antrag, 2026-03-30. [papers/54409.json](../../../docs/papers/54409.json). Judged
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:way/134547170` | Dornwaldsiedlung | mentioned | affected | ja | …ng der Autobahn werden Anwohnende – nahezu ausschließlich in der Untermühl- und Dornwaldsiedlung – nur geringfügig zusätzlich mit Lärm belastet. Dies liegt zum einen am geplanten V… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54428 — Erweiterung des Bike-and-Ride und Park-and-Ride-Kapazitäten am Bahnhof Durlach
 
@@ -501,7 +501,7 @@ Antrag, 2026-04-07. [papers/54428.json](../../../docs/papers/54428.json). Judged
 | `osm:street:way/134887394` | Raiherwiesenstraße | primary | context | nein | …rgrund und auch um die Anwohner der umliegenden Straßen (Insb. Hauptbahnstraße, Raiherwiesenstraße, Untermühlsiedlung) vom Parkdruck durch Pendler zu entlasten, beantragen wir eine… | c |
 | `osm:street:way/4065306` | Auer Straße | primary | context | nein | …n um die Altstadt gefordert. Das Zentrum von Durlach ist mit der Straßenbahn ab Auer Straße nach ein bis zwei Haltestellen oder auch einem kurzen Fußweg erreichbar. Für P+R und B+R… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54448 — Potenzialanalyse für mehr Wohnungsbau durch Aufstockung eingschossiger Immobilien bis 2035
 
@@ -513,7 +513,7 @@ Antrag, 2026-04-16. [papers/54448.json](../../../docs/papers/54448.json). Judged
 | `osm:street:way/134514636` | Heilbronner Straße | primary | context | nein | …üft werden. Für die Aufstockung von Garagen wurde durch die Volkswohnung in der Heilbronner Straße ein beispielhaftes Projekt durchgeführt. 5. Die Stadtverwaltung erarbeitet eine P… | c |
 | `osm:street:way/153753253` | im Haberacker | primary | context | nein | …sruhe werden schon Mixed-Use-Immobilien realisiert, etwa im Rintheimer Feld und im Haberacker, bei denen Garagen im Erdgeschoss mit Wohnungen in den oberen Geschossen kombiniert we… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54457 — Zuwendungen des Bundes im Programmbereich „Partnerschaften für Demokratie“
 
@@ -524,7 +524,7 @@ Anfrage, 2026-04-21. [papers/54457.json](../../../docs/papers/54457.json). Judge
 | `osm:poi:node/12020179979` | Antidiskriminierungsstelle | mentioned | context | nein | …tliches Schulamt Karlsruhe 1 Person Koordinierungs- und Fachstelle PfD 1 Person Antidiskriminierungsstelle Karlsruhe 1 Person Vorstand stja 3 Personen Stadtjugendausschuss e.V. Kar… | c |
 | `osm:poi:node/8075611589` | Amt für Stadtentwicklung | mentioned | context | nein | …dt Karlsruhe, SJB 1 Person Stadt Karlsruhe, Kulturamt 1 Person Stadt Karlsruhe, Amt für Stadtentwicklung 1 Person Arbeitsförderung Karlsruhe gGmbH 1 Person Staatliches Schulamt Kar… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54495 — Sachstand Circular Economy Karlsruhe: Strategieentwicklung und weitere Vorgehensweise 2026/2027
 
@@ -534,7 +534,7 @@ Informationsvorlage, 2026-04-28. [papers/54495.json](../../../docs/papers/54495.
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:node/3579302579` | Stadt Karlsruhe Wirtschaftsförderung | mentioned | context | nein | …Stand: April 2026 Leitvision der Circular Economy Karlsruhe Kreislaufstadt 2040 Stadt Karlsruhe Wirtschaftsförderung Anlage 1 -- 1 of 1 -- … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54498 — Jahresabschluss 2025 der Stiftungen und Nachlässe für Grötzingen
 
@@ -544,7 +544,7 @@ Informationsvorlage, 2026-05-29. [papers/54498.json](../../../docs/papers/54498.
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:address:way/151610441:12` | Reithohl 12 | mentioned | affected | ja | …enen Zaunreparaturarbeiten für das sich im Stiftungsvermögen befindliche Objekt Reithohl 12. Nachlass Tilly Seiter Tilly Seiter ist am 20. März 2002 verstorben. In ihrem Testament … | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54501 — Einrichtung von Mitfahrbänken (Antrag GRÜNE-Fraktion)
 
@@ -561,7 +561,7 @@ Antrag, 2026-04-29. [papers/54501.json](../../../docs/papers/54501.json). Judged
 | `osm:street:way/4412747` | Durlacher Straße | mentioned | affected | ja | …telle Grötzingen Nord Bänke unter Haltestellendach, ggf. Umpositionierung nötig Durlacher Straße (ca. auf Höhe Straße „Am hohen Stein“ Versetzung einer Bank von anderem Standort no… | a |
 | `osm:street:way/4412748` | Am hohen Stein | mentioned | context | nein | …stellendach, ggf. Umpositionierung nötig Durlacher Straße (ca. auf Höhe Straße „Am hohen Stein“ Versetzung einer Bank von anderem Standort notwendig An der Pfinz / Mühlgraben Bank … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54506 — Konzeptbeschluss: Vollausbau der Untere Straße im Sanierungsgebiet "Alt-Knielingen Ortskern"
 
@@ -577,7 +577,7 @@ Beschlussvorlage, 2026-04-30. [papers/54506.json](../../../docs/papers/54506.jso
 | `osm:street:way/4197266` | Eggensteiner Straße | mentioned | context | nein | …n möglich in den Entwurf eingearbeitet (z.B. Entwässerung im Knotenpunktbereich Eggensteiner Straße). Auswirkungen Aufgrund der Umstrukturierung des Straßenraums und der Freihaltun… | c |
 | `osm:street:way/4550810` | Burgaubrücke | mentioned | context | nein | …rungsverfahren bezüglich der Straßenraumgestaltung. Zwischen Saarlandstraße und Burgaubrücke (westlicher Abschnitt) wird südlich ein Schutzraum von mindestens 2,00 Meter für zu Fuß… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54533 — Übertragung des Betriebskostenzuschusses vom Menschenrechtszentrum Karlsruhe e.V. auf Haus der Menschenrechte e.V: Fortführung der Förderung nach Trägerwechsel
 
@@ -587,7 +587,7 @@ Offenlage, 2026-06-08. [papers/54533.json](../../../docs/papers/54533.json). Jud
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:address:node/8568721063:59` | Alten Schlachthof 59 | mentioned | affected | ja | …gen Einvernehmen beendet. Zur Weiterführung des Hauses Menschenrechtszentrum am Alten Schlachthof 59 wurde am 9. Dezember 2025 der Verein Haus der Menschenrechte e.V. als Dachverei… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54534 — Berufung sachkundiger Einwohnerinnen/Einwohner und Sachverständiger in gemeinderätliche Ausschüsse und Gremien: Änderung in der Zusammensetzung des Kulturausschusses
 
@@ -597,7 +597,7 @@ Beschlussvorlage, 2026-05-07. [papers/54534.json](../../../docs/papers/54534.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:way/549437544` | Kulturzentrum Tollhaus | mentioned | context | nein | …Nils Menrad Britta Velhagen, ehemalige und langjährige Co-Geschäftsführerin des Kulturzentrum Tollhaus, als sachkundige Einwohnerin für den Bereich Soziokultur und Kleinkunst in de… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54537 — Ergebnisbericht zur Bürgerumfrage 2025 | Nutzung städtischer Informationskanäle
 
@@ -612,7 +612,7 @@ Beschlussvorlage, 2026-05-08. [papers/54537.json](../../../docs/papers/54537.jso
 | `osm:street:way/103361548` | Marktplatz | mentioned | context | nein | …nnerhalb der Karlsruhe.App: Neben der Start-Ansicht bündeln sich auf der Ebene „Marktplatz“ zahlreiche Web-Apps und Services mit Bezug zu Karlsruhe, die nach den Themenblöcken Bild… | c |
 | `osm:street:way/160262206` | Hebelstraße | mentioned | context | nein | …zeigetafeln der unterirdischen Stadtbahn-Haltestellen beworben wird. Das in der Hebelstraße neben dem Marktplatz verortete Beratungszentrum der Karlsruher Energie- und Klimaschutza… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54539 — Westmarkstraße verkehrlich beruhigen
 
@@ -625,7 +625,7 @@ Antrag, 2026-05-11. [papers/54539.json](../../../docs/papers/54539.json). Judged
 | `osm:street:way/4404952` | Stegwiesenstraße | primary | context | nein | …ndlung Kurzfassung Die Westmarkstraße (zwischen Bergstraße/ Wasgauer Straße und Stegwiesenstraße) wurde nach den Zielen der Sanierung (Erhöhung der Aufenthaltsqualität sowie Verbes… | c |
 | `osm:street:way/4407026` | Bergstraße | primary | context | nein | …srat Durlach 22.07.2026 6 Ö Behandlung Kurzfassung Die Westmarkstraße (zwischen Bergstraße/ Wasgauer Straße und Stegwiesenstraße) wurde nach den Zielen der Sanierung (Erhöhung der … | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54541 — Dammerstock Aufstockung Nürnberger Straße 5a
 
@@ -641,7 +641,7 @@ Informationsvorlage, 2026-05-11. [papers/54541.json](../../../docs/papers/54541.
 | `osm:poi:way/108757487` | Pavillon | mentioned | affected | ja | …e Das aufzustockende Gebäude, die Nürnberger Straße 5a, ist ein eingeschossiger Pavillon von Ende der 1950er Jahre im Ortsteil Dammerstock. Der Bau wurde als Ladenpavillon errichte… | n |
 | `osm:street:way/3530520` | Ettlinger Allee | mentioned | context | nein | …eßt die Nürnberger Straße an die Grünanlage entlang der Alb an. Im Osten an die Ettlinger Allee. Hier ist der charakteristische Kopf des ehemaligen Waschhauses. Südlich der Nürnber… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54543 — Kita Wettersbach, Neubau einer 6-gruppigen Kita
 
@@ -651,7 +651,7 @@ Beschlussvorlage, 2026-05-13. [papers/54543.json](../../../docs/papers/54543.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:street:way/4407714` | Henri-Arnaud-Straße | primary | affected | ja | …e Kindertagesstätte aus den 1950er- und 1970er-Jahren auf dem Grundstück in der Henri-Arnaud-Straße in Palmbach. Hierfür wurde 2022 ein Architekturwettbewerb ausgelobt. Die vorlieg… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54565 — Ausübung des Optionsrechts zum Erwerb des Grundstücks Nr. 8927/1 mit 8.188 m², Schoemperlenstraße 3-5
 
@@ -673,7 +673,7 @@ Beschlussvorlage, 2026-06-08. [papers/54565.json](../../../docs/papers/54565.jso
 | `osm:street:way/4408659` | Schoemperlenstraße | mentioned | context | ja | …iese zu löschen. c.) Verwertbarkeit der aufstehenden Gebäude auf dem Grundstück Schoemperlenstraße Die Bestandsgebäude werden derzeit noch von der Firma Carl Roth genutzt. Erst nac… | c |
 | `osm:street:way/4408663` | Gablonzer Straße | mentioned | context | nein | …Neureuter Straße Gablonzer Straße Gablonzer Straße Schoemperlenstraße 8927 8926 8943 8836 8885 8428/3 8428/2 8428/9 8… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54566 — Verwendung der Fördermittel aus dem Länder-und-Kommunal-Infrastrukturfinanzierungsgesetz (LuKIFG)
 
@@ -702,7 +702,7 @@ Beschlussvorlage, 2026-05-15. [papers/54566.json](../../../docs/papers/54566.jso
 | `osm:street:way/4211629` | Gustav-Heinemann-Allee | mentioned | context | nein | …rung der Straße/Unterführung – Umleitung starker Verkehrsströme zum Knotenpunkt Gustav-Heinemann-Allee) und den Haftungsrisiken der Maßnahme neu aufgenommen. • Südendschule – Neuba… | c |
 | `osm:street:way/4238677` | Beuthener Straße | mentioned | affected | ja | …bau wurde um die Teilmaßnahme Brandschutz ergänzt (bislang Ergebnishaushalt); • Beuthener Straße – Fahrbahn und Bauwerk wurde aufgrund der Dringlichkeit (ansonsten Sperrung der Str… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54574 — Konzeptvergabe Rathaus West, Verwaltungsauftrag Nr. 5: Prüfauftrag: Zweckbindung der Erlöse städtischer Immobilienverkäufe für den kommunalen Bauunterhalt (Bauunterhaltungsfonds)
 
@@ -714,7 +714,7 @@ Fehlend:
 | `osm:poi:node/3426925515` | Regierungspräsidium Karlsruhe | mentioned | context | nein | …gkeit verbucht. Im Rahmen der Genehmigung des Doppelhaushalts 2026/2027 hat das Regierungspräsidium Karlsruhe der Stadt verschiedene Auflagen erteilt. Unter anderem wurde festgeleg… | c |
 | `osm:poi:way/90051674` | Prinz-Max-Palais | mentioned | context | nein | …bleibende Schlüsselimmobilien von besonderer baukultureller Bedeutung – wie das Prinz-Max-Palais – substanziell zu sanieren und für die Stadt Karlsruhe in deren Eigentum zu erhalte… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54594 — Provisorium Auer Straße beseitigen
 
@@ -729,7 +729,7 @@ Antrag, 2026-05-22. [papers/54594.json](../../../docs/papers/54594.json). Judged
 | `osm:poi:way/4404324` | Pestalozzischule | primary | context | nein | …-Kunstoff-Teilen neu aufgeteilt, insbesondere um den Schulweg zur naheliegenden Pestalozzischule sicherer zu gestalten. Die Verwaltung hat seinerzeit dieses Provisorium umgesetzt n… | c |
 | `osm:street:way/4065306` | Auer Straße | primary | affected | ja | …Provisorium Auer Straße beseitigen… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54599 — Wissenschaftliche Erhebung zum Werderplatz
 
@@ -755,7 +755,7 @@ Informationsvorlage, 2026-05-22. [papers/54599.json](../../../docs/papers/54599.
 | `osm:street:way/3390505` | Werderstraße | mentioned | context | nein | …uten, die eng mit dem Platz verknüpft sind: von der Substitutionspraxis auf der Wer- derstraße über A3 und get IN bis hin zum Sozial-Treff K88. Der Werderplatz bildet für diese Kli… | c |
 | `osm:street:way/4048288` | Marienstraße | mentioned | context | nein | …Änderung geplant. Für ein Jahr (befristet bis 30. September 2026) wurden in der Marienstraße zwölf weitere Übernachtungsplätze geschaffen. Eine Verlängerung war und ist nicht vorge… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54621 — Neue Radwegplanung L623 zwischen Grünwettersbach–Wolfartsweier Antrag der SPD/FDP-Ortschaftsratsfraktion Wettersbach
 
@@ -766,7 +766,7 @@ Antrag, 2026-05-29. [papers/54621.json](../../../docs/papers/54621.json). Judged
 | `osm:poi:way/33722463` | Wetterbach | primary | none | nein | …igkeit Ortschaftsrat Wettersbach 21.07.2026 4 Ö Kenntnisnahme Der Ortschaftsrat Wetterbach beauftragt die Ortsverwaltung Wetterbach, das Tiefbauamt der Stadt Karlsruhe aufzufordern… | n |
 | `osm:poi:node/3426925515` | Regierungspräsidium Karlsruhe | mentioned | context | nein | …d Radwegs entlang der L 623 ist das Land Baden-Württemberg, vertreten durch das Regierungspräsidium Karlsruhe. Die Planung wurde zuletzt im Bereich der Böschungssicherung überarbei… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54626 — Jahresabschluss zum 31.12.2025 des Eigenbetriebs "Fußballstadion im Wildpark"
 
@@ -780,7 +780,7 @@ Beschlussvorlage, 2026-06-02. [papers/54626.json](../../../docs/papers/54626.jso
 | `osm:poi:way/22998987` | Joos | mentioned | none | nein | …ndlichkeiten Zahlungen an die Firma AVEO GmbH für Wartungsarbeiten (182 T€), an Joos Umwelttechnik GmbH für die Rekultivierung ehemaliger Hospitality Einrich- tung (71 T€) und Wart… | n |
 | `osm:poi:way/371774193` | Karlsruher Sport-Club | mentioned | none | nein | …97 2.804.283,65 Die Sonstigen Verbindlichkeiten umfassen Weiterleitungen an die Karlsruher Sport-Club Mühlburg- Phönix GmbH & Co. KGaA, eine Annuitätsrate der Commerzbank, sowie Üb… | n |
 
-Fehlend: 
+Fehlend:
 
 ## 54684 — Erinnerung und Ehrung im öffentlichen Raum – Bürgermeister und Ortsvorsteher Walter Rohrer Interfraktioneller Antrag der Ortschaftsratsfraktionen Wettersbach
 
@@ -815,7 +815,7 @@ Antrag, 2026-06-24. [papers/54684.json](../../../docs/papers/54684.json). Judged
 | `osm:street:way/4232342` | Durlacher Allee | mentioned | context | nein | …lten Stelen für die „Märtyrer der Bewegung“ an der Kaiserstraße/Adlerstraße und Durlacher Allee beim Durlacher Bahnhof beseitigt. Die exakte Umsetzung der Direktive hätte die Besei… | c |
 | `osm:street:way/4300177` | Fritz-Haber-Straße | mentioned | context | nein | …ialisten (Lüderitz- und Wißmannstraße) Kommentierungen ergänzt wurden, auch die Fritz-Haber-Straße und die Treitschkestraße sind inzwischen mit Kommentierungen versehen. Das letztg… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54749 — Auftragsvergabe für die Übernahme, Transport, Sortierung und Verwertung von kommunalen Wertstoffen
 
@@ -825,7 +825,7 @@ Beschlussvorlage, 2026-07-17. [papers/54749.json](../../../docs/papers/54749.jso
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:way/256221186` | Kühl Entsorgung & Recycling Südwest GmbH | mentioned | none | nein | …ltung wird ermächtigt, den Zuschlag zu erteilen und einen Vertrag mit der Firma Kühl Entsorgung & Recycling Südwest GmbH, 76185 Karlsruhe mit einem Gesamtauftragswert in Höhe von 3… | n |
 
-Fehlend: 
+Fehlend:
 
 ## 54775 — Rückbau von Spielanlagen als Instrument zur Qualitätssicherung
 
@@ -837,7 +837,7 @@ Fehlend:
 | `osm:street:way/4417753` | Rabenweg | mentioned | affected | ja | …agen, stattdessen den deutlich geringer frequentierten Spielplatz Silcherstraße/Rabenweg zurückzubauen. Dieser Vorschlag wurde nach Auskunft des Bürgervereins vom Gartenbauamt aufg… | a |
 | `osm:street:way/4300410` | Theodor-Söhner-Weg | mentioned | affected | ja | …ie Entscheidung über den vollständigen Rückbau des Spielplatzes OZ 1594 Albgrün/Theodor- Söhner-Weg wird zurückgestellt. 2. Es wird geprüft, ob durch eine Teilumwidmung nur der kri… | a |
 
-Fehlend: 
+Fehlend:
 
 ## 54791 — Sachstand und weiteres Vorgehen Bernhardusplatz
 
@@ -849,7 +849,7 @@ Beschlussvorlage, 2026-08-05. [papers/54791.json](../../../docs/papers/54791.jso
 | `osm:poi:node/3770510514` | Durlacher Tor | mentioned | context | nein | …erfahrens von der Projektvorstellung zur Neugestaltung des Bernhardusplatzes am Durlacher Tor Kenntnis genommen und sich nach Vorberatung im Bauausschuss mit den veranschlagten Ges… | c |
 | `osm:street:way/134650851` | Ludwig-Wilhelm-Straße | mentioned | context | nein | …zeit laufen die Arbeiten im 2. Bauabschnitt (Bernhardusplatz einschließlich der Ludwig-Wilhelm-Straße). Auf Basis des Entwurfs des Büros Mettler wurde der Bernhardusplatz am Durlac… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54923 — Sportangebote im Pfinzbau erhalten
 
@@ -860,7 +860,7 @@ Antrag, 2026-09-09. [papers/54923.json](../../../docs/papers/54923.json). Judged
 | `osm:poi:way/4408422` | Pfinzbau | primary | affected | ja | …Sportangebote im Pfinzbau erhalten… | a |
 | `osm:street:way/4403836` | Alten Weingartener Straße | primary | context | nein | … Turnhalle im Erdgeschoss der Außenstelle der Berufs- und Gewerbeschulen an der Alten Weingartener Straße (Pfinzbau) ein Garant dafür, dass Sportvereine und Vereine des karnevalist… | c |
 
-Fehlend: 
+Fehlend:
 
 ## 54950 — Gesamtkonzept klimaangepasster Marktplatz
 
@@ -894,4 +894,4 @@ Anfrage, 2026-10-14. [papers/55058.json](../../../docs/papers/55058.json). Judge
 | --- | --- | --- | --- | --- | --- | --- |
 | `osm:poi:node/3426925515` | Regierungspräsidium Karlsruhe | primary | context | nein | … Eingriff in den Naturhaushalt bei der Radwegplanung an der L623 soll durch das Regierungspräsidium Karlsruhe vorgestellt werden. gez. Gundula Lüchtrath-Klöckner, Jessica Rabenschl… | c |
 
-Fehlend: 
+Fehlend:

@@ -1,6 +1,7 @@
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { generateText, Output } from 'ai';
 import { z } from 'zod';
+import { checkedUnits, unitSchema } from '../../locations/spatial.js';
 import { logger } from '../../logger.js';
 import { PlaceRole } from '../../types/index.js';
 import { isEmptyResponse, salvageJsonObject, SESSION_HEADER } from './opencode-paper-summarizer.js';
@@ -31,6 +32,7 @@ const MAX_OUTPUT_TOKENS = 16000;
 const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
 
 const judgmentSchema = z.object({
+  units: z.array(unitSchema),
   places: z.array(
     z.object({
       id: z.string(),
@@ -56,8 +58,14 @@ Regeln:
 - Der Titel nennt oft den betroffenen Ort; ein Ort im Titel ist meistens "affected", außer er dient erkennbar nur der Lagebeschreibung.
 - Erfinde keine Kennungen und nenne keine Orte, die nicht in der Liste stehen.
 
+Gruppiere außerdem die räumlich betroffenen Einheiten in "units". Jede Einheit enthält die Felder form, targets, boundaries, endpoints, locators. Verwende nur Kennungen. Leere Listen sind erlaubt.
+- form: site für einen Standort (auch Kreuzung oder Einrichtung mit Adresse), segment für eine Strecke, area für ein begrenztes Gebiet, district für einen ganzen Stadtteil, citywide für die ganze Stadt, unknown bei unklarer Form.
+- targets enthält nur affected. Jeder affected-Kandidat gehört mindestens einer Einheit an. Mehrere unabhängige Standorte derselben Maßnahme ergeben je eine eigene Einheit. Zwei Straßen derselben Kreuzung oder Gebäude und zugehörige Adresse gehören zusammen.
+- boundaries (Gebietsgrenzen), endpoints (Streckenenden), locators (Orientierung) enthalten nur context. Bloße Vergleiche, Firmenanschriften und sonstiger Kontext gehören in keine Einheit. Ein Gebiet kann nur über seine Grenzen beschrieben sein.
+- Bei einer Straße zwischen A und B ist die Straße target und A und B sind endpoints. Ein Stadtteilname ist kein Beleg für die gleichnamige Haltestelle.
+- Keine Einheiten ohne Beleg. Bei fehlendem Ortsbezug ist units leer.
 Antworte ausschließlich als JSON-Objekt:
-{"places":[{"id":"O1","role":"affected"},{"id":"O2","role":"context"}]}
+{"places":[{"id":"O1","role":"affected"},{"id":"O2","role":"context"}],"units":[{"form":"segment","targets":["O1"],"boundaries":[],"endpoints":["O2"],"locators":[]}]}
 Nenne jeden Kandidaten genau einmal. Verwende kein Markdown.`;
 
 /** OpenCode Go client for place judgments, sharing the summarizer's provider workarounds. */
@@ -100,7 +108,7 @@ export class OpenCodePaperLocationJudge implements PaperLocationJudge {
     for (let attempt = 1; attempt <= MAX_EMPTY_RESPONSE_ATTEMPTS; attempt++) {
       try {
         const output = await this.requestObject(this.languageModel, prompt, request.sessionId);
-        return { places: toRoles(judgmentSchema.parse(output), ids) };
+        return parseJudgment(output, ids);
       } catch (error) {
         if (!isEmptyResponse(error)) throw error;
         lastEmptyResponse = error;
@@ -114,7 +122,7 @@ export class OpenCodePaperLocationJudge implements PaperLocationJudge {
       `${this.model} returned nothing for ${request.sessionId} after ${MAX_EMPTY_RESPONSE_ATTEMPTS} attempts; falling back to ${this.fallbackModel}.`,
     );
     const output = await this.requestObject(this.fallbackLanguageModel, prompt, request.sessionId);
-    return { places: toRoles(judgmentSchema.parse(output), ids), model: this.fallbackModel };
+    return { ...parseJudgment(output, ids), model: this.fallbackModel };
   }
 
   private async requestObject(
@@ -143,12 +151,19 @@ export class OpenCodePaperLocationJudge implements PaperLocationJudge {
   }
 }
 
-/** Ids outside the request are dropped: the model may only judge what it was given. */
-function toRoles(
-  output: z.infer<typeof judgmentSchema>,
+export function parseJudgment(
+  raw: unknown,
   ids: ReadonlySet<string>,
-): Record<string, PlaceRole> {
-  const roles: Record<string, PlaceRole> = {};
-  for (const { id, role } of output.places) if (ids.has(id)) roles[id] = role;
-  return roles;
+): GeneratedPaperLocationJudgment {
+  const output = judgmentSchema.parse(raw);
+  const places: Record<string, PlaceRole> = {};
+  for (const { id, role } of output.places)
+    if (ids.has(id)) {
+      if (Object.hasOwn(places, id)) throw new Error('Duplicate candidate in location response');
+      places[id] = role;
+    }
+  if (Object.keys(places).length !== ids.size) throw new Error('Incomplete location response');
+  const units = checkedUnits(output.units, places);
+  if (!units) throw new Error('Inconsistent spatial references');
+  return { places, units };
 }

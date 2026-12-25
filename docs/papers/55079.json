@@ -8,7 +8,7 @@
       "fileName": "00681739.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681739",
       "mimeType": "application/pdf",
-      "modified": "2026-11-06T12:30:31+01:00",
+      "modified": "2026-12-04T09:23:15+01:00",
       "name": "Beschlussvorlage",
       "type": "https://schema.oparl.org/1.1/File"
     }
@@ -16,14 +16,16 @@
   "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
   "consultation": [
     {
-      "created": "2026-10-16T10:05:21+02:00",
-      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38166",
-      "modified": "2026-10-30T09:41:54+01:00",
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104112",
+      "created": "2026-10-20T14:15:15+02:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38165",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10616",
+      "modified": "2026-11-26T18:05:40+01:00",
       "organization": [
-        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/38449"
       ],
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55079",
-      "role": "Entscheidung",
+      "role": "Vorberatung",
       "type": "https://schema.oparl.org/1.1/Consultation"
     },
     {
@@ -38,12 +40,26 @@
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55079",
       "role": "Vorberatung",
       "type": "https://schema.oparl.org/1.1/Consultation"
+    },
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104660",
+      "authoritative": true,
+      "created": "2026-11-16T13:26:29+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38166",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
+      "modified": "2026-12-15T20:00:23+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55079",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
     }
   ],
   "created": "2026-10-16T10:00:33+02:00",
   "date": "2026-10-16",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55079",
-  "modified": "2026-11-09T13:49:41+01:00",
+  "modified": "2026-12-04T09:23:15+01:00",
   "name": "Lärmaktionsplan - Ergänzung von Maßnahmen zur Geschwindigkeitsbegrenzung in der Karlstraße und Brauerstraße",
   "paperType": "Beschlussvorlage",
   "reference": "2026/0869",

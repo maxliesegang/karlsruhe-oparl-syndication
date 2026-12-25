@@ -39,6 +39,7 @@ Every generation publishes two complementary indexes for archive viewers:
 
 - `paper-relations.json`: `{ version: 1, papers: { "<id>": { "<otherId>": ["<reason>"] } } }`. Reasons distinguish OParl parent/child links, reference families, citations (`cites` / `cited-by`) and matching titles (`same-title`). Matching titles are heuristic evidence, not a confirmed procedural history.
 - `paper-similar.json`: `{ version: 3, papers: { "<id>": ["<otherId>", ...] } }`. Up to three automatically selected topical recommendations, strongest first. Keys and values are the basenames of `papers/<id>.json`; read that record for the title, reference, date and authoritative source links.
+- `paper-votes.json`: `{ version: 1, readerVersion, groups: { "<groupId>": "<name>" }, votes: { "<fileId>": { total, mayor, groups? } }, unreadable: { "<fileId>": "<reason>" } }`. Roll calls of the council, read from the published pictures of the voting panel. Counts are `{ ja, nein, enthaltung, keine }`, with zeros left out; `total` includes the mayor, `groups` does not. `<fileId>` is the number at the end of the file id in `papers/<id>.json` → `auxiliaryFile`. Contains no names.
 
 Similarity uses original attachment text, with substantive documents ahead of annexes and budget forms removed. It excludes explicit relations, the query's own title/reference family, routine appointment paperwork and mismatching parcel numbers. Recommendations need title-anchored topic evidence; each target family appears at most once. Missing keys mean no recommendation passed these conservative rules. Lists need not be reciprocal and do not claim completeness or a shared proceeding. Numeric scores are not part of the public contract.
 
@@ -66,18 +67,33 @@ const features = links.map(link => byId.get(link.place)).filter(Boolean);
 
 - `basis: "model"` means the model classified a resolved candidate as affected. `basis: "title"` means the title supplied the evidence. Neither guarantees a precise area of impact.
 - Display `quote` as plain text. When `file` is present the excerpt comes from `file-contents/<file>.txt`. Optional `page` is the one-based PDF page containing the match, derived from extraction markers. With no file, the excerpt comes from the title.
-- Positions are WGS 84 longitude and latitude. `precision` describes the geometry. A point may locate an address (`address`), a facility (`site`) or represent a larger feature (`representative`). An `extent` can cover a whole street, even when only a segment is affected. Support LineString and MultiLineString. The schema also allows polygons.
+- Positions are WGS 84 longitude and latitude. `precision` describes the geometry. A point may locate an address (`address`), a facility (`site`) or represent a larger feature (`representative`). An `extent` can cover a whole street, even when only a segment is affected. Support LineString and MultiLineString. The schema also accepts polygons, MultiPoint and non-nested GeometryCollection.
 - Both data files carry `license` and `attribution` for the derived OpenStreetMap data. Display © OpenStreetMap contributors with the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) attribution.
 
 | `coverage[id].status` | Meaning |
 | --- | --- |
 | `no-candidates` | No eligible location in the available text. Missing text and unresolved names can also produce this status. |
-| `title-only` | Only title candidates. No model request needed. |
+| `title-only` | One eligible candidate from the title alone. Multiple title candidates are judged together. |
 | `pending` | Model work is possible but no cached judgment exists. |
 | `stale` | A cached judgment exists but is unusable for this run. |
 | `judged` | A current judgment was applied. Zero affected places is a valid result. |
 
 While pending or stale, only qualifying title matches are published. Optional `truncated: true` means more than 30 eligible candidates compete for the model input. It applies even when the judgment is still pending. Missing links never prove that a paper has no local effect. Generic POI names and ambiguous station names can be withheld. Junctions, partial street names and missing catalogue entries limit coverage.
+
+#### Spatial interpretation
+
+Read `index.spatial?.[id]` independently of `index.papers[id]`. It is optional during backfill and for older judgments. An empty `units` array means the model returned no supported unit. A missing interpretation means unknown. A truncated judgment represents only a subset. Counting links cannot establish the number of sites.
+
+Each unit has a `form` (`site`, `segment`, `area`, `district`, `citywide` or `unknown`) and four arrays of opaque place IDs. Several units can describe distinct sites or different kinds of measure in the same paper.
+
+| Field | Role | Evidence |
+| --- | --- | --- |
+| `targets` | Places directly affected | `papers[id]` |
+| `boundaries` | Features delimiting an area | `spatial[id].references` |
+| `endpoints` | Start or end of a segment | `spatial[id].references` |
+| `locators` | Other landmarks used for orientation | `spatial[id].references` |
+
+Join all IDs to `places` and `Feature.id`. Index only targets for affected-place searches. A planning area may have four boundaries and zero targets (33117). Two streets can identify a single intersection (54501). On 34696 the Adenauerring is the target and two side streets describe its endpoints. The catalogue geometry shows the **named feature**. It does not delimit the measure. Never draw a guessed polygon from boundary IDs or assume the whole street is affected.
 
 The extractor reads titles, current substantive documents and referenced annexes. The model can only select candidates from this set. The committed catalogue in `data/location-gazetteer.json.gz` is refreshed separately via `npm run locations:gazetteer`. Scheduled runs prioritize recent sittings and fill archive gaps as budget permits.
 

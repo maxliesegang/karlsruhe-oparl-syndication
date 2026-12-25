@@ -1,3 +1,4 @@
+import { mapUnits } from '../locations/spatial.js';
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
 import { latestValidDate } from '../dates.js';
@@ -230,6 +231,9 @@ export function preparePaperLocationJudgments(
           provider: judge.providerName,
           model: generated.model ?? judge.model,
           generatedAt: now.toISOString(),
+          ...(generated.units
+            ? { units: mapUnits(generated.units, (id) => [input.keysById.get(id)!]) }
+            : {}),
           places: Object.fromEntries(
             Object.entries(generated.places).map(([id, role]) => [input.keysById.get(id)!, role]),
           ),

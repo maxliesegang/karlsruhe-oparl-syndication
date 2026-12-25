@@ -46,6 +46,7 @@ import {
   writePaperLocationIndex,
 } from './paper-location-index-service.js';
 import { preparePaperLocationJudgments } from './paper-location-judgment-service.js';
+import { PAPER_VOTE_INDEX_FILE_NAME, updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
 import { MeetingDigest, PaperLocationJudgment, PaperSummary } from '../types/index.js';
@@ -218,6 +219,14 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   const relationIndex = buildPaperRelationIndex();
   await writePaperRelationIndex(relationIndex);
   await writePaperSimilarityIndex(buildPaperSimilarityIndex(relationIndex));
+  if (!options.skipFetch) {
+    // Published only, like the relations. The viewer copes with an outdated index.
+    try {
+      await updatePaperVoteIndex();
+    } catch (error) {
+      logger.warn('Roll call refresh failed; keeping the published index.', error);
+    }
+  }
   const gazetteer = await readLocationGazetteer();
   // Extracted once and shared, so the published places are exactly the candidates
   // the model judged.
@@ -270,6 +279,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_LOCATION_INDEX_FILE_NAME,
         PLACE_GEOMETRY_FILE_NAME,
         ...LOCATION_SCHEMA_FILES,
+        PAPER_VOTE_INDEX_FILE_NAME,
         'summaries/',
         'locations/',
         config.meetingDigestFeedFileName,

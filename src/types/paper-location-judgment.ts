@@ -1,3 +1,4 @@
+import type { SpatialUnit } from '../locations/spatial.js';
 /**
  * What a named place is to the paper. `affected`: the proposal acts on it or it is
  * the site of the facility concerned. `context`: named to locate, compare or
@@ -19,4 +20,5 @@ export interface PaperLocationJudgment {
   generatedAt: string;
   /** Keyed by the extraction's location key; candidates the model left out are absent. */
   places: Record<string, PlaceRole>;
+  units?: SpatialUnit[];
 }

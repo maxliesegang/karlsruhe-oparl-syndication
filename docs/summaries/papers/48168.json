@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-12T01:38:46.390Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/48168",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644775",
+      "quote": "Die Angebotsfrist des Vergabeverfahrens endete am 2. Februar 2023. Es ging lediglich ein Angebot zum Preis von 1.302.280,83 Euro brutto ein"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644775",
+      "quote": "Bei einem Teilausfall eines Rechenzentrums im August 2022 und dem damit verbundenen Ausfall eines von zwei Chassis wurde festgestellt"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644775",
+      "quote": "Aktuell wird die zu ersetzende Terminalserverumgebung für ca. 4.500 User auf zwei Blade Chassis mit 232 virtuellen Servern betrieben"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/644775",
+      "quote": "So benötigt ein Benutzer fast 100 % mehr Serverressourcen, als noch vor drei Jahren"
+    }
+  ],
+  "keyPoints": [
+    "Die Angebotsfrist endete am 2. Februar 2023, es ging lediglich ein Angebot ein; geplant ist die Zuschlagserteilung am 27. März 2023.",
+    "Bei einem Teilausfall eines Rechenzentrums im August 2022 zeigte sich, dass die geplante Redundanz aus zwei Chassis nicht mehr ausreichte.",
+    "Die zu ersetzende Umgebung wird für ca. 4.500 User mit 232 virtuellen Servern betrieben und versorgt ca. 100 Programme.",
+    "Ein Benutzer benötigt laut Vorlage fast doppelt so viele Serverressourcen wie vor drei Jahren."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:341250a2924721e270094ed6bee2c6e63b21239435e32937eafffb915c8039af",
+  "summary": "Die Vorlage sieht die Vergabe des EU-weit ausgeschriebenen Vergabeverfahrens IT22008 für vier Blade Chassis inklusive Service und Support an die Bechtle GmbH & Co. KG zu einem Bruttopreis von 1.302.280,83 Euro vor. Die neuen Servergehäuse sollen die seit 2019 genutzte Terminalserverumgebung in den beiden zentralen Rechenzentren ersetzen, deren Redundanz nicht mehr ausreicht."
+}

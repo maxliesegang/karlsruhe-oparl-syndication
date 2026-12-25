@@ -1,0 +1,59 @@
+{
+  "auxiliaryFile": [
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683185.pdf",
+      "created": "2026-12-15T10:46:12+01:00",
+      "date": "2026-12-15",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683185.pdf",
+      "fileName": "00683185.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683185",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-15T14:51:48+01:00",
+      "name": "Antrag",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683193.pdf",
+      "created": "2026-12-15T11:38:06+01:00",
+      "date": "2026-12-15",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683193.pdf",
+      "fileName": "00683193.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683193",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-15T14:51:48+01:00",
+      "name": "Stellungnahme Antrag",
+      "type": "https://schema.oparl.org/1.1/File"
+    }
+  ],
+  "body": "https://web2.karlsruhe.de/ris/oparl/bodies/0001",
+  "consultation": [
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104960",
+      "authoritative": true,
+      "created": "2026-12-15T11:12:54+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38421",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10630",
+      "modified": "2026-12-15T19:59:42+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55261",
+      "role": "Kenntnisnahme",
+      "type": "https://schema.oparl.org/1.1/Consultation"
+    }
+  ],
+  "created": "2026-12-15T10:46:01+01:00",
+  "date": "2026-12-15",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55261",
+  "modified": "2026-12-18T18:51:03+01:00",
+  "name": "ESG Frankonia: Standortsicherung Stuttgarter Straße Neu und Alt - Erhalt und Sanierung der Vereinsgaststätte",
+  "paperType": "Antrag",
+  "reference": "2026/0767/2",
+  "subordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55178"
+  ],
+  "type": "https://schema.oparl.org/1.1/Paper",
+  "underDirectionOf": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882984"
+  ]
+}

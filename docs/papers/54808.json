@@ -8,7 +8,7 @@
       "fileName": "00680170.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/680170",
       "mimeType": "application/pdf",
-      "modified": "2026-10-29T07:41:02+01:00",
+      "modified": "2026-12-14T10:11:07+01:00",
       "name": "Antrag",
       "type": "https://schema.oparl.org/1.1/File"
     },
@@ -20,7 +20,7 @@
       "fileName": "00680747.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/680747",
       "mimeType": "application/pdf",
-      "modified": "2026-10-29T07:41:02+01:00",
+      "modified": "2026-12-14T10:11:07+01:00",
       "name": "Stellungnahme Antrag",
       "type": "https://schema.oparl.org/1.1/File"
     },
@@ -32,8 +32,32 @@
       "fileName": "00681347.pdf",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/681347",
       "mimeType": "application/pdf",
-      "modified": "2026-10-29T07:41:02+01:00",
+      "modified": "2026-12-14T10:11:07+01:00",
       "name": "Protokoll GR 29.09.2026 TOP 26",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00682459.pdf",
+      "created": "2026-11-13T11:42:43+01:00",
+      "date": "2026-11-13",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00682459.pdf",
+      "fileName": "00682459.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/682459",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T10:11:07+01:00",
+      "name": "Protokoll HFA 10.11.2026 TOP 3",
+      "type": "https://schema.oparl.org/1.1/File"
+    },
+    {
+      "accessUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00683149.pdf",
+      "created": "2026-12-14T10:11:04+01:00",
+      "date": "2026-12-14",
+      "downloadUrl": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00683149.pdf",
+      "fileName": "00683149.pdf",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/683149",
+      "mimeType": "application/pdf",
+      "modified": "2026-12-14T10:11:07+01:00",
+      "name": "GR 24.11.2026 TOP 34",
       "type": "https://schema.oparl.org/1.1/File"
     }
   ],
@@ -55,25 +79,44 @@
     },
     {
       "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/103825",
+      "authoritative": true,
       "created": "2026-10-13T11:57:16+02:00",
       "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/37860",
       "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10599",
-      "modified": "2026-10-22T14:06:52+02:00",
+      "modified": "2026-11-11T07:48:38+01:00",
       "organization": [
         "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/28964"
       ],
       "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54808",
       "role": "Behandlung",
       "type": "https://schema.oparl.org/1.1/Consultation"
+    },
+    {
+      "agendaItem": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/agendaitems/104576",
+      "authoritative": true,
+      "created": "2026-11-11T09:36:25+01:00",
+      "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/consultations/38289",
+      "meeting": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/meetings/10613",
+      "modified": "2026-12-01T10:44:23+01:00",
+      "organization": [
+        "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/gr/32130"
+      ],
+      "paper": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54808",
+      "role": "Entscheidung",
+      "type": "https://schema.oparl.org/1.1/Consultation"
     }
   ],
   "created": "2026-08-14T08:41:40+02:00",
   "date": "2026-08-14",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54808",
-  "modified": "2026-10-29T07:41:02+01:00",
+  "modified": "2026-12-14T10:11:07+01:00",
   "name": "City Tax an neue Rahmenbedingungen anpassen",
   "paperType": "Antrag",
   "reference": "2026/0619",
+  "superordinatedPaper": [
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55207",
+    "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/55208"
+  ],
   "type": "https://schema.oparl.org/1.1/Paper",
   "underDirectionOf": [
     "https://web2.karlsruhe.de/ris/oparl/bodies/0001/organizations/at/882972"

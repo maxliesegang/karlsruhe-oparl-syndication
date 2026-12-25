@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-01T02:24:02.046Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/50048",
+  "keyPointSources": [
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/656511",
+      "quote": "Das Risiko einer Versorgungsunterbrechung im 20-kV-Netz in Karlsruhe ist im Vergleich zu anderen Netzbetreibern in Baden-Württemberg deutlich geringer"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/656511",
+      "quote": "dass die Umspannwerke, die in der Regel ein bis zwei Stadtteile versorgen, komplett redundant aufgebaut sind"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/656511",
+      "quote": "Dieser Fall trat in den letzten 20 Jahren nur ein einziges Mal auf, daher entzieht sich dieser Fall einer statistischen Betrachtung"
+    },
+    {
+      "file": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/files/656511",
+      "quote": "Daher wird nicht mit einem Anstieg der Versorgungsunterbrechungen durch den Umbau des Verteilnetzes gerechnet"
+    }
+  ],
+  "keyPoints": [
+    "Für das 20-kV-Netz wird die Gefahr von Versorgungsunterbrechungen im landesweiten Vergleich als deutlich geringer eingeschätzt und über Ausfallraten der Betriebsmittel langfristig gesteuert.",
+    "Ein stadtteilweiter Ausfall lasse sich statistisch nicht belastbar bewerten, weil die Umspannwerke vollständig redundant aufgebaut seien.",
+    "Ein die ganze Stadt betreffender Ausfall sei in den letzten 20 Jahren nur einmal aufgetreten; das Hochspannungsnetz sei mehrfach redundant ausgeführt.",
+    "Trotz wachsender Netzlänge erwarten die Stadtwerke durch den Ersatz alter Infrastruktur und die Ausstattung der Ortsnetzstationen mit Fernüberwachung keinen Anstieg der Versorgungsunterbrechungen."
+  ],
+  "model": "mimo-v2.6-pro",
+  "promptVersion": "paper-de-v9",
+  "provider": "opencode-go",
+  "sourceHash": "sha256:a53e9399a9f521ac3034efe6cb65a655dba1cf7db1057d1c5b054a5a31269338",
+  "summary": "Die Anfrage bittet die Verwaltung um Auskunft zur Größe der Stromausfallrisiken in Karlsruhe auf Quartier-, Stadtteil- und Stadtebene sowie zur Versorgungssicherheit unter Berücksichtigung des geplanten Netzausbaus. Die Stellungnahme stuft ein Blackout als äußerst unwahrscheinlich ein, verweist auf redundante Netzstrukturen und sieht keinen Anstieg der Versorgungsunterbrechungen."
+}
