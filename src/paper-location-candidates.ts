@@ -41,7 +41,56 @@ const GENERIC_NAMES = new Set([
   'forum',
   'mensa',
   'pavillon',
+  // Types of institution, some mapped under the bare type, others reached through the
+  // alias of a longer name (`Realschule Rüppurr`). `Grötzinger Wochenmarkt` landed in
+  // the Südstadt and every `Grund- und Hauptschule` in Daxlanden.
+  'hochschule',
+  'musikschule',
+  'realschule',
+  'berufsfachschule',
+  'sportschule',
+  'volksschule',
+  'grund- und hauptschule',
+  'grund- und realschule',
+  'gemeindehaus',
+  'gemeindezentrum',
+  'evangelisches gemeindezentrum',
+  'ökumenisches gemeindezentrum',
+  'friedhofskapelle',
+  'kinderhaus',
+  'waldkindergarten',
+  'ev. kindergarten',
+  'freier kindergarten',
+  'sonderschulkindergarten',
+  'städt. kindertagesstätte',
+  'städtischer schülerhort',
+  'rathaus',
+  'wochenmarkt',
+  'abendmarkt',
+  'schulgarten',
+  'kleingartengebiet',
+  'großer spielplatz',
+  'wasserspielplatz',
+  'spiel- und sportanlage',
+  'multisportfeld',
+  'volleyballfeld',
+  'planschbecken',
+  'schwimmerbecken',
+  'mehrzweckbecken',
+  'warmwasserbecken',
+  'großer saal',
+  'kleiner saal',
+  // A construction site mapped under its builder, who also buys land elsewhere.
+  'peter gross bau',
 ]);
+/** Numbered parts of some larger site: every cemetery has a `Feld 6`. */
+const NUMBERED_PART = /^(?:Atelier|Becken|Feld|Halle|Mauer|Sporthalle) (?:\d+|[IVX]+|[A-Z])$/;
+
+/** Names that cannot identify a site on their own. Qualified names stay eligible. */
+function isGenericName(name: string): boolean {
+  return GENERIC_NAMES.has(name.toLocaleLowerCase('de')) || NUMBERED_PART.test(name);
+}
+
 const WORD = '[\\p{L}\\p{N}]';
 
 function escapePattern(text: string): string {
@@ -104,7 +153,7 @@ export function createLocationCandidateExtractor(gazetteer: LocationGazetteer) {
       continue;
     }
     for (const name of [place.name, ...(place.aliases ?? [])]) {
-      if (name.length < 4 || GENERIC_NAMES.has(name.toLocaleLowerCase('de'))) continue;
+      if (name.length < 4 || isGenericName(name)) continue;
       const pattern = namePattern(name);
       const places = names.get(pattern) ?? [];
       if (!places.some(({ id }) => id === place.id)) places.push(place);
@@ -175,7 +224,7 @@ export function createLocationCandidateExtractor(gazetteer: LocationGazetteer) {
     for (const match of title.matchAll(unknown)) {
       const start = match.index;
       const end = start + match[0].length;
-      if (GENERIC_NAMES.has(match[0].toLocaleLowerCase('de'))) continue;
+      if (isGenericName(match[0])) continue;
       if (candidates.some((candidate) => start < candidate.end && end > candidate.start)) continue;
       const kind: LocationKind = /schule|gymnasium/i.test(match[0])
         ? 'school'

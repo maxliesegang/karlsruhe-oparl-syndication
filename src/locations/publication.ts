@@ -61,7 +61,10 @@ export function buildPaperLocationIndex(
             : 'pending';
     coverage[id] = { status, ...(truncated ? { truncated: true } : {}) };
     const published = judgment
-      ? candidates.filter((location) => judgment.places[location.key] === 'affected')
+      ? candidates.filter(
+          (location) =>
+            judgment.places[location.key] === 'affected' && hasStationEvidence(location),
+        )
       : eligible.filter(isPublishableTitle);
     const entries = new Map<string, PaperLocationEntry>();
     for (const location of published)
@@ -129,7 +132,8 @@ export function buildPaperLocationIndex(
 }
 
 // Dammerstock and Maxau also name neighbourhoods. A bare title match must
-// not pin a housing proposal or Hofgut Maxau to the station of the same name.
+// not pin a housing proposal or Hofgut Maxau to the station of the same name. The
+// same holds after a judgment: `Deponie Karlsruhe West` is affected, the station is not.
 function isPublishableTitle(location: ExtractedPaperLocation) {
   const first = location.evidence[0];
   if (location.relevance !== 'primary' || first?.source !== 'title') return false;

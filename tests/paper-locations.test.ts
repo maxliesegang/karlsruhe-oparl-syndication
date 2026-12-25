@@ -293,3 +293,32 @@ it('rejects generic POI names but keeps a qualified Forum name', () => {
     'Forum St. Stephan',
   ]);
 });
+
+it('rejects institution types and numbered parts, by name or by alias', () => {
+  const places = [
+    { ...street('Realschule Rüppurr'), aliases: ['Realschule'] },
+    { ...street('Grund- und Hauptschule Daxlanden'), aliases: ['Grund- und Hauptschule'] },
+    ...['Wochenmarkt', 'Gemeindezentrum', 'Feld 6', 'Halle 1', 'Haus R', 'Wochenmarkt Durlach'].map(
+      street,
+    ),
+  ].map((place) => ({ ...place, kind: 'building' as const }));
+  const extractPOIs = createPaperLocationExtractor({ ...catalogue, places });
+  const names = (title: string) =>
+    extractPOIs(paper(title), [])
+      .locations.filter(isJudgeableLocation)
+      .map(({ name }) => name);
+  for (const title of [
+    'Grötzinger Wochenmarkt',
+    'Einrichtung einer Realschule in Grötzingen',
+    'Schulhof der Drais-Realschule',
+    'Sanierung Grund- und Hauptschule Beiertheim',
+    'Fortbestand ev. Gemeindezentrum Wolfartsweier',
+    'Skulptur für Feld 6 auf dem Friedhof',
+    'Alter Schlachthof: Ausbau Halle 1',
+  ])
+    expect(names(title)).toEqual([]);
+  expect(names('Realschule Rüppurr')).toEqual(['Realschule Rüppurr']);
+  expect(names('Grund- und Hauptschule Daxlanden')).toEqual(['Grund- und Hauptschule Daxlanden']);
+  expect(names('Wochenmarkt Durlach')).toEqual(['Wochenmarkt Durlach']);
+  expect(names('Haus R von Vidia')).toEqual(['Haus R']);
+});

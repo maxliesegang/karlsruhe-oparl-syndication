@@ -12,7 +12,7 @@ import {
 } from './paper-location-candidates.js';
 import { LocationGazetteer } from './location-gazetteer.js';
 
-export const LOCATION_EXTRACTION_VERSION = 8;
+export const LOCATION_EXTRACTION_VERSION = 9;
 export const LOCATION_QUOTE_PREFIX = 150;
 export interface LocationAttachment {
   file: OParlFile;

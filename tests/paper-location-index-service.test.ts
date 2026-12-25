@@ -337,6 +337,24 @@ describe('paper location index', () => {
     expect(judge.judge.mock.calls[0][0].candidates.map(({ id }) => id)).toEqual(['O1', 'O2']);
   });
 
+  it('does not publish a station for a judged place that only shares its name', async () => {
+    const stations = {
+      ...gazetteer,
+      places: [{ ...gazetteer.places[1], name: 'Karlsruhe West', kind: 'transit' as const }],
+    };
+    addPaper('1', 'Sanierung', '2026-07-01', 'Sanierung der Deponie Karlsruhe West.');
+    addPaper('2', 'Umbau', '2026-07-01', 'Umbau der Haltestelle Karlsruhe West.');
+    const sources = buildPaperLocationSources(stations);
+    const judgments = await updatePaperLocationJudgments(sources, {
+      ...options,
+      judge: fakeJudge({ 'Karlsruhe West': 'affected' }),
+    });
+    expect(judgments.size).toBe(2);
+    expect(Object.keys(buildPaperLocationIndex(sources, judgments, stations).index.papers)).toEqual(
+      ['2'],
+    );
+  });
+
   it('sends no paper whose places all come from its title, and publishes them from the title', async () => {
     addPaper('4', 'Brandschutz im Konzerthaus', '2026-07-01', 'Keine Ortsangabe im Text.');
     const sources = buildPaperLocationSources(gazetteer);
