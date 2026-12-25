@@ -17,7 +17,7 @@ import {
 import { PaperRelationIndex } from '../paper-relation-contract.js';
 import { buildPaperRelationIndex } from '../services/paper-relation-index-service.js';
 import {
-  PAPER_SIMILARITY_INDEX_VERSION,
+  PAPER_SIMILARITY_SCORING_VERSION,
   PAPER_SIMILARITY_MINIMUM_SCORE,
   PAPER_SIMILARITY_MAXIMUM_NEIGHBOR_COUNT,
 } from '../services/paper-similarity-index-service.js';
@@ -278,7 +278,7 @@ async function main(): Promise<void> {
   }));
   const snapshot: Snapshot = {
     version: 1,
-    scoringVersion: PAPER_SIMILARITY_INDEX_VERSION,
+    scoringVersion: PAPER_SIMILARITY_SCORING_VERSION,
     corpusHash,
     paperCount: papers.length,
     queries: scoreReviewQueries(

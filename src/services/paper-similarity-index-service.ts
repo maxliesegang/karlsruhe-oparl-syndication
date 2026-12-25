@@ -5,14 +5,23 @@ import { stores } from '../store/index.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { createPaperSimilarityPolicy } from '../paper-similarity-policy.js';
 import { PaperRelationIndex } from '../paper-relation-contract.js';
-
-export const PAPER_SIMILARITY_INDEX_FILE_NAME = 'paper-similar.json';
-
-/** Bump on any shape **or scoring** change, so a viewer can detect an index it does not understand. */
-export const PAPER_SIMILARITY_INDEX_VERSION = 4 as const;
+import {
+  assertPaperSimilarityIndex,
+  buildPaperSimilaritySchema,
+  PAPER_SIMILARITY_INDEX_FILE_NAME,
+  PAPER_SIMILARITY_INDEX_VERSION,
+  PAPER_SIMILARITY_SCHEMA_FILE_NAME,
+  PaperSimilarityIndex,
+} from '../paper-similarity-contract.js';
 
 /**
- * Five since version 4 (2026-11-04). Ranks 4–5 are less precise than 1–3 on the
+ * Counts scoring and selection changes, so `npm run compare:similarity` can say what it
+ * compared. Not published; the format has its own version.
+ */
+export const PAPER_SIMILARITY_SCORING_VERSION = 4;
+
+/**
+ * Five since scoring version 4 (2026-11-04). Ranks 4–5 are less precise than 1–3 on the
  * development sample (22/26 useful vs 47/48), and no score floor separates their
  * misses, so the same guards apply to every slot. See similarity-top-five-review.md.
  */
@@ -23,26 +32,6 @@ export const PAPER_SIMILARITY_MAXIMUM_NEIGHBOR_COUNT = 5;
  * and family diversity. A high cosine alone is not a relevance decision.
  */
 export const PAPER_SIMILARITY_MINIMUM_SCORE = 0.1;
-
-/**
- * Published as `docs/paper-similar.json`.
- *
- * Shape: `{ version, papers: { "<recordId>": ["<similarRecordId>", …] } }`, best first,
- * keyed by record basename like the other indexes. Papers explicitly related in
- * `paper-relations.json` are left out of each other's list: that index already
- * names them, with a reason, and "ähnlich" must not repeat a stronger statement.
- * Lists are directed, may contain fewer than five ids, and omit papers with no
- * eligible recommendation. Version 3 adds precision guards and family diversity;
- * version 4 raises the maximum from three to five.
- *
- * Scores are deliberately not published. Every new paper shifts the idf of every
- * term, so a score would change in the fourth decimal on every run and the whole
- * file would churn in git even when no neighbour moved.
- */
-export interface PaperSimilarityIndex {
-  version: typeof PAPER_SIMILARITY_INDEX_VERSION;
-  papers: Record<string, string[]>;
-}
 
 /**
  * Nearest neighbours of every archived paper, with scores, keyed by record basename.
@@ -89,6 +78,11 @@ export function buildPaperSimilarityIndex(relationIndex: PaperRelationIndex): Pa
 
 /** Canonical, so an unchanged archive produces byte-identical output. */
 export async function writePaperSimilarityIndex(index: PaperSimilarityIndex): Promise<void> {
+  assertPaperSimilarityIndex(index);
+  await atomicWriteFile(
+    docsPath(PAPER_SIMILARITY_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperSimilaritySchema()),
+  );
   await atomicWriteFile(docsPath(PAPER_SIMILARITY_INDEX_FILE_NAME), canonicalStringify(index));
   logger.info(
     `Published similar papers for ${Object.keys(index.papers).length} paper(s) ` +

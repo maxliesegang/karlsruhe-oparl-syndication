@@ -28,7 +28,6 @@ import {
 } from './paper-relation-index-service.js';
 import {
   buildPaperSimilarityIndex,
-  PAPER_SIMILARITY_INDEX_FILE_NAME,
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
 import { preparePaperSummaries } from './paper-summary-service.js';
@@ -53,6 +52,10 @@ import {
   PAPER_RELATION_INDEX_FILE_NAME,
   PAPER_RELATION_SCHEMA_FILE_NAME,
 } from '../paper-relation-contract.js';
+import {
+  PAPER_SIMILARITY_INDEX_FILE_NAME,
+  PAPER_SIMILARITY_SCHEMA_FILE_NAME,
+} from '../paper-similarity-contract.js';
 import {
   PAPER_DISTRICT_INDEX_FILE_NAME,
   PAPER_DISTRICT_SCHEMA_FILE_NAME,
@@ -307,6 +310,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_RELATION_INDEX_FILE_NAME,
         PAPER_RELATION_SCHEMA_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
+        PAPER_SIMILARITY_SCHEMA_FILE_NAME,
         PAPER_LOCATION_INDEX_FILE_NAME,
         PLACE_GEOMETRY_FILE_NAME,
         ...LOCATION_SCHEMA_FILES,

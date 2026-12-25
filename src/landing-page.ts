@@ -132,6 +132,10 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
     description: 'JSON Schema für die Verbindungen zwischen Vorlagen (Draft 2020-12).',
   },
   {
+    path: 'schemas/paper-similar.schema.json',
+    description: 'JSON Schema für die ähnlichen Vorlagen (Draft 2020-12).',
+  },
+  {
     path: 'schemas/paper-votes.schema.json',
     description: 'JSON Schema für die Abstimmungsergebnisse (Draft 2020-12).',
   },

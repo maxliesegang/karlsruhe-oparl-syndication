@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "papers": {
+      "additionalProperties": {
+        "description": "Similar papers, strongest first. The length may change; take as many as you need.",
+        "items": {
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "description": "Similar papers by paper; keys and values are basenames of papers/<id>.json. Selected automatically by text similarity, not confirmed links. A list may name a paper whose own list does not name it back. Papers linked in paper-relations.json are left out of each other's list. Papers without a recommendation are absent.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 4,
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "papers"
+  ],
+  "title": "Similar Karlsruhe city council papers",
+  "type": "object"
+}

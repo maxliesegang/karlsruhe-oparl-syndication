@@ -31,7 +31,7 @@ const mocks = vi.hoisted(() => ({
   createPaperSubmitterResolver: vi.fn().mockReturnValue(() => []),
   buildPaperRelationIndex: vi.fn().mockReturnValue({ version: 1, papers: {} }),
   writePaperRelationIndex: vi.fn(),
-  buildPaperSimilarityIndex: vi.fn().mockReturnValue({ version: 3, papers: {} }),
+  buildPaperSimilarityIndex: vi.fn().mockReturnValue({ version: 4, papers: {} }),
   writePaperSimilarityIndex: vi.fn(),
   readLocationGazetteer: vi.fn().mockResolvedValue({ version: 3, sources: {}, places: [] }),
   buildPaperLocationSources: vi.fn().mockReturnValue([]),
@@ -115,7 +115,6 @@ vi.mock('../src/services/paper-relation-index-service.js', () => ({
 }));
 
 vi.mock('../src/services/paper-similarity-index-service.js', () => ({
-  PAPER_SIMILARITY_INDEX_FILE_NAME: 'paper-similar.json',
   buildPaperSimilarityIndex: mocks.buildPaperSimilarityIndex,
   writePaperSimilarityIndex: mocks.writePaperSimilarityIndex,
 }));
@@ -242,6 +241,7 @@ describe('generation service cache handling', () => {
     expect(manifest.artifacts).toContain('paper-relations.json');
     expect(manifest.artifacts).toContain('schemas/paper-relations.schema.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
+    expect(manifest.artifacts).toContain('schemas/paper-similar.schema.json');
     expect(manifest.artifacts).toContain('paper-stadtteile.json');
     expect(manifest.artifacts).toContain('schemas/paper-stadtteile.schema.json');
     expect(manifest.artifacts).toContain('stadtteile.geojson');
