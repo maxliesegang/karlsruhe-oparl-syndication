@@ -6,52 +6,17 @@ import {
   listFactions,
   PaperSubmitterResolver,
 } from '../paper-submitters.js';
+import {
+  assertPaperSubmitterIndex,
+  buildPaperSubmitterSchema,
+  PAPER_SUBMITTER_INDEX_FILE_NAME,
+  PAPER_SUBMITTER_INDEX_VERSION,
+  PAPER_SUBMITTER_SCHEMA_FILE_NAME,
+  PaperSubmitterIndex,
+} from '../paper-submitter-contract.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { stores } from '../store/index.js';
 import { Paper } from '../types/index.js';
-
-export const PAPER_SUBMITTER_INDEX_FILE_NAME = 'paper-submitters.json';
-
-/**
- * Bump when the shape changes so a consuming viewer can detect an index it does
- * not understand instead of silently reading missing fields.
- */
-export const PAPER_SUBMITTER_INDEX_VERSION = 3 as const;
-
-/**
- * Published as `docs/paper-submitters.json`.
- *
- * Keyed by the paper's record basename — the same `<recordId>` used for
- * `docs/papers/<recordId>.json` — so a viewer that already reads those files can
- * look a paper up directly by filename. The key is guaranteed to exist and to be
- * unique (`recordBasename` rejects collisions).
- *
- * The value is the bare faction-id array. Version 2 also carried the paper's `id`
- * URL and `reference` for consumers joining on those, which was dropped: both are
- * already in `docs/papers/<recordId>.json`, which a viewer must read anyway for the
- * title and date, so duplicating them here only created a second copy that can go
- * stale (a paper's `reference` does change — `paper-district-index-service` handles it).
- * It also cut the published file from ~810 KB to ~185 KB.
- *
- * Do not key this on `paper.reference` the way `paper-stadtteile.json` does:
- * references are **not unique**. In the current archive `2019/1012` belongs to both
- * `papers/ag/394` and `papers/vo/38195`, so a reference-keyed entry silently
- * overwrites the other paper's attribution.
- *
- * Papers with no detected submitter are omitted rather than stored as an empty
- * array: absent and "none found" are the same statement here, and omitting them
- * keeps the file to the ~4.3k papers that carry an attribution.
- */
-export interface PaperSubmitterIndex {
-  version: typeof PAPER_SUBMITTER_INDEX_VERSION;
-  /**
-   * Faction id to display name. The API models no faction entity, so these ids are
-   * ours; publishing the registry lets a viewer join on the stable id and render
-   * the name from one place instead of hard-coding either.
-   */
-  factions: Record<FactionId, string>;
-  papers: Record<string, FactionId[]>;
-}
 
 /**
  * Rebuilt in full every run rather than incrementally like the Stadtteil index.
@@ -91,6 +56,11 @@ export function buildPaperSubmitterIndex(): PaperSubmitterIndex {
  * output and git dedupes the blob instead of committing a diff every run.
  */
 export async function writePaperSubmitterIndex(index: PaperSubmitterIndex): Promise<void> {
+  assertPaperSubmitterIndex(index);
+  await atomicWriteFile(
+    docsPath(PAPER_SUBMITTER_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperSubmitterSchema()),
+  );
   await atomicWriteFile(docsPath(PAPER_SUBMITTER_INDEX_FILE_NAME), canonicalStringify(index));
   logger.info(
     `Published submitter index for ${Object.keys(index.papers).length} paper(s) ` +

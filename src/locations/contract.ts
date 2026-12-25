@@ -1,5 +1,6 @@
 import { checkedUnits, unitSchema } from './spatial.js';
 import { z } from 'zod';
+import { buildJsonSchema, recordIdSchema as recordId } from '../published-schema.js';
 
 export const PAPER_LOCATION_INDEX_FILE_NAME = 'paper-orte.json';
 export const PLACE_GEOMETRY_FILE_NAME = 'orte.geojson';
@@ -10,7 +11,6 @@ export const LOCATION_SCHEMA_FILES = [
 ] as const;
 
 const text = z.string().min(1);
-const recordId = z.string().regex(/^[A-Za-z0-9._-]+$/);
 const metadata = {
   version: z.literal(PAPER_LOCATION_INDEX_VERSION),
   license: text,
@@ -92,9 +92,7 @@ export interface PaperLocationArtifacts {
 }
 
 export function locationSchemas() {
-  return [indexSchema, geometrySchema].map((schema) =>
-    z.toJSONSchema(schema, { target: 'draft-2020-12', io: 'input' }),
-  );
+  return [indexSchema, geometrySchema].map(buildJsonSchema);
 }
 
 /** Cross-file constraints JSON Schema cannot express. Validate before any write. */

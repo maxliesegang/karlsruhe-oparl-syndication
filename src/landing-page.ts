@@ -108,6 +108,10 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
       'ist die Nummer am Ende der Datei-ID, wie sie unter auxiliaryFile in papers/ steht.',
   },
   {
+    path: 'schemas/paper-submitters.schema.json',
+    description: 'JSON Schema für die antragstellenden Fraktionen (Draft 2020-12).',
+  },
+  {
     path: 'schemas/paper-votes.schema.json',
     description: 'JSON Schema für die Abstimmungsergebnisse (Draft 2020-12).',
   },

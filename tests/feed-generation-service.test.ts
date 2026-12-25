@@ -99,7 +99,6 @@ vi.mock('../src/services/paper-district-index-service.js', () => ({
 }));
 
 vi.mock('../src/services/paper-submitter-index-service.js', () => ({
-  PAPER_SUBMITTER_INDEX_FILE_NAME: 'paper-submitters.json',
   buildPaperSubmitterIndex: mocks.buildPaperSubmitterIndex,
   writePaperSubmitterIndex: mocks.writePaperSubmitterIndex,
   createPaperSubmitterResolver: mocks.createPaperSubmitterResolver,
@@ -238,6 +237,8 @@ describe('generation service cache handling', () => {
     const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
     expect(manifest.artifacts).toContain('paper-relations.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
+    expect(manifest.artifacts).toContain('paper-submitters.json');
+    expect(manifest.artifacts).toContain('schemas/paper-submitters.schema.json');
     expect(manifest.artifacts).toContain('paper-votes.json');
     expect(manifest.artifacts).toContain('schemas/paper-votes.schema.json');
   });

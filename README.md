@@ -221,7 +221,7 @@ remaining gaps are mostly papers whose PDFs have not been extracted yet.
 
 Results are published two ways:
 
-- `docs/paper-submitters.json` — `{ version, factions: { "<factionId>": "<display name>" }, papers: { "<recordId>": ["<factionId>"] } }`, keyed by the same `<recordId>` as `docs/papers/<recordId>.json`, which is where the paper's OParl id, reference, title and date come from. Papers with no detected submitter are omitted; `factions` always lists the full registry so a filter UI stays stable.
+- `docs/paper-submitters.json` — `{ version, factions: { "<factionId>": "<display name>" }, papers: { "<recordId>": ["<factionId>"] } }`, keyed by the same `<recordId>` as `docs/papers/<recordId>.json`, which is where the paper's OParl id, reference, title and date come from. Papers with no detected submitter are omitted; `factions` always lists the full registry so a filter UI stays stable. [JSON Schema](docs/schemas/paper-submitters.schema.json).
 - An Atom `<category scheme="https://github.com/karlsruhe-oparl-syndication/schema/submitter">` per faction, with `term` set to the stable faction id and `label` to the display name, plus an "Antragstellende Fraktion(en)" line in the entry body.
 
 Faction ids (`gruene`, `cdu`, `die-linke`, …) are this project's own, since there is no OParl id to

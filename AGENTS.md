@@ -237,6 +237,7 @@ v7 also fixes the lede. Every v6 summary opened with a reworded entry title (“
 
 ### `docs/paper-submitters.json` (viewer contract)
 
+- Format, types and the published `schemas/paper-submitters.schema.json` come from `src/paper-submitter-contract.ts`; `assertPaperSubmitterIndex` checks every write and, unlike the votes, a violation fails the run, because only a bug here can cause one. The viewer's build stops at an unknown `version`, so teach it a new one first. Reuse `src/published-schema.ts` for further schemas.
 - Written by `src/services/paper-submitter-index-service.ts`. Shape: `{ version, factions: { "<factionId>": "<display name>" }, papers: { "<recordId>": ["<factionId>"] } }`.
 - `factions` publishes the **full** registry, not only the factions seen this run, so a viewer's filter list stays stable when a faction files nothing. Every id in a `papers` value resolves against it.
 - **Keyed by the paper's record basename** — the same `<recordId>` as `docs/papers/<recordId>.json` — so a viewer can look a paper up by the filename it already reads. `recordBasename` guarantees that key exists and is unique.

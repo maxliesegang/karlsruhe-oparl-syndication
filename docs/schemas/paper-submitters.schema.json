@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "factions": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "description": "Every known faction, stable id to display name, also those without a paper.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "papers": {
+      "additionalProperties": {
+        "items": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "description": "Submitting factions by paper, keyed by the basename of papers/<id>.json. Papers without a detected submitter are absent.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 3,
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "factions",
+    "papers"
+  ],
+  "title": "Submitting factions of Karlsruhe city council papers",
+  "type": "object"
+}

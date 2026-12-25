@@ -19,8 +19,6 @@ import { buildAgendaItemRecords } from './agenda-item-record-service.js';
 import {
   buildPaperSubmitterIndex,
   createPaperSubmitterResolver,
-  PAPER_SUBMITTER_INDEX_FILE_NAME,
-  PaperSubmitterIndex,
   writePaperSubmitterIndex,
 } from './paper-submitter-index-service.js';
 import {
@@ -46,6 +44,11 @@ import {
   writePaperLocationIndex,
 } from './paper-location-index-service.js';
 import { preparePaperLocationJudgments } from './paper-location-judgment-service.js';
+import {
+  PAPER_SUBMITTER_INDEX_FILE_NAME,
+  PAPER_SUBMITTER_SCHEMA_FILE_NAME,
+  PaperSubmitterIndex,
+} from '../paper-submitter-contract.js';
 import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
 import { updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
@@ -281,6 +284,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         'file-contents/',
         PAPER_DISTRICT_INDEX_FILE_NAME,
         PAPER_SUBMITTER_INDEX_FILE_NAME,
+        PAPER_SUBMITTER_SCHEMA_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
         PAPER_LOCATION_INDEX_FILE_NAME,

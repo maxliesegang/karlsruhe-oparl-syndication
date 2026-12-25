@@ -14,9 +14,9 @@ vi.mock('fs/promises', () => ({ default: fsMocks }));
 import {
   buildPaperSubmitterIndex,
   createPaperSubmitterResolver,
-  PAPER_SUBMITTER_INDEX_FILE_NAME,
   writePaperSubmitterIndex,
 } from '../src/services/paper-submitter-index-service.js';
+import { PAPER_SUBMITTER_INDEX_FILE_NAME } from '../src/paper-submitter-contract.js';
 import { stores } from '../src/store/index.js';
 import type { FileContent } from '../src/types/file-content.js';
 import type { Paper } from '../src/types/index.js';
@@ -134,7 +134,8 @@ describe('paper submitter index', () => {
     await writePaperSubmitterIndex(index);
     await writePaperSubmitterIndex(index);
 
-    const [first, second] = fsMocks.writeFile.mock.calls.map((call) => call[1] as string);
+    // Each write publishes the schema first, then the index.
+    const [, first, , second] = fsMocks.writeFile.mock.calls.map((call) => call[1] as string);
     expect(first).toBe(second);
     expect(first.endsWith('\n')).toBe(true);
     expect(JSON.parse(first)).toEqual(index);
@@ -142,6 +143,6 @@ describe('paper submitter index', () => {
     // unchanged archive byte-identical run over run.
     const keys = Object.keys(JSON.parse(first));
     expect(keys).toEqual([...keys].sort());
-    expect(fsMocks.rename.mock.calls[0][1]).toContain(PAPER_SUBMITTER_INDEX_FILE_NAME);
+    expect(fsMocks.rename.mock.calls[1][1]).toContain(PAPER_SUBMITTER_INDEX_FILE_NAME);
   });
 });

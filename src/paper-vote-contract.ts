@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { buildJsonSchema, slugIdSchema } from './published-schema.js';
 
 export const PAPER_VOTE_INDEX_FILE_NAME = 'paper-votes.json';
 export const PAPER_VOTE_SCHEMA_FILE_NAME = 'schemas/paper-votes.schema.json';
@@ -8,7 +9,7 @@ export const PAPER_VOTE_INDEX_VERSION = 1 as const;
 
 const fileId = z.string().regex(/^\d+$/);
 // Any well-formed id: a new group is an addition, not a change of shape.
-const groupId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const groupId = slugIdSchema;
 const choice = z.enum(['ja', 'nein', 'enthaltung', 'keine']);
 const count = z.int().positive().optional();
 const counts = z
@@ -54,7 +55,7 @@ export const paperVoteIndexSchema = z
 export type PaperVoteIndex = z.infer<typeof paperVoteIndexSchema>;
 
 export function buildPaperVoteSchema() {
-  return z.toJSONSchema(paperVoteIndexSchema, { target: 'draft-2020-12', io: 'input' });
+  return buildJsonSchema(paperVoteIndexSchema);
 }
 
 /** Schema plus the rules JSON Schema cannot express. Throws; call before writing. */
