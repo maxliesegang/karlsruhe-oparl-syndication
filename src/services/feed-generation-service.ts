@@ -55,6 +55,10 @@ import {
   PAPER_DISTRICT_SCHEMA_FILE_NAME,
   PaperDistrictIndex,
 } from '../paper-district-contract.js';
+import {
+  DISTRICT_BOUNDARY_FILE_NAME,
+  DISTRICT_BOUNDARY_SCHEMA_FILE_NAME,
+} from '../district-boundary-contract.js';
 import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
 import { updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
@@ -290,6 +294,8 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         'file-contents/',
         PAPER_DISTRICT_INDEX_FILE_NAME,
         PAPER_DISTRICT_SCHEMA_FILE_NAME,
+        DISTRICT_BOUNDARY_FILE_NAME,
+        DISTRICT_BOUNDARY_SCHEMA_FILE_NAME,
         PAPER_SUBMITTER_INDEX_FILE_NAME,
         PAPER_SUBMITTER_SCHEMA_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,

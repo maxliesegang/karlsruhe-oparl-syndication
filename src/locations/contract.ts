@@ -63,14 +63,17 @@ const position = z
   .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
   .meta({ minItems: 2, maxItems: 2 });
 const line = z.array(position).min(2);
-const polygon = z.array(z.array(position).min(4)).min(1);
+export const polygonCoordinatesSchema = z.array(z.array(position).min(4)).min(1);
 const simpleGeometry = z.discriminatedUnion('type', [
   z.object({ type: z.literal('MultiPoint'), coordinates: z.array(position).min(1) }),
   z.object({ type: z.literal('Point'), coordinates: position }),
   z.object({ type: z.literal('LineString'), coordinates: line }),
   z.object({ type: z.literal('MultiLineString'), coordinates: z.array(line).min(1) }),
-  z.object({ type: z.literal('Polygon'), coordinates: polygon }),
-  z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) }),
+  z.object({ type: z.literal('Polygon'), coordinates: polygonCoordinatesSchema }),
+  z.object({
+    type: z.literal('MultiPolygon'),
+    coordinates: z.array(polygonCoordinatesSchema).min(1),
+  }),
 ]);
 const geometry = z.union([
   simpleGeometry,

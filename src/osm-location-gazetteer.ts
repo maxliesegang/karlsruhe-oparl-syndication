@@ -7,7 +7,7 @@ export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 export const LOCATION_GAZETTEER_VERSION = 3;
 
 /** The Stadtkreis, not the Landkreis of the same name. */
-const CITY_AREA =
+export const CITY_AREA =
   'area["boundary"="administrative"]["name"="Karlsruhe"]["admin_level"="6"]->.city;';
 
 /**

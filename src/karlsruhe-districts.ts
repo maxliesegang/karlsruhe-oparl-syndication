@@ -53,6 +53,9 @@ const KARLSRUHE_DISTRICTS = [
 
 export type KarlsruheDistrict = (typeof KARLSRUHE_DISTRICTS)[number];
 
+/** Our collective name for papers that do not say which half; not an official Stadtteil. */
+export const SYNTHETIC_DISTRICT: KarlsruheDistrict = 'Innenstadt';
+
 /** OParl file labels are inconsistent, especially in older records. Recognise the
  * document kind anywhere in the label while excluding explicit supporting kinds. */
 export function isSubstantiveDocumentName(name: string): boolean {
@@ -342,7 +345,7 @@ export function classifyPaperSources(input: {
 }): DistrictClassification {
   const structural = [...(input.structural ?? [])];
   const anchor = classifyPaperDistricts({ title: input.title });
-  const hasSpecificAnchor = anchor.primary.some((district) => district !== 'Innenstadt');
+  const hasSpecificAnchor = anchor.primary.some((district) => district !== SYNTHETIC_DISTRICT);
   const substantive: string[] = [];
   const supporting: string[] = [];
   const newHours: string[] = [];

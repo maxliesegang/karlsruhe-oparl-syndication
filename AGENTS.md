@@ -81,6 +81,14 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
 - `paper-stadtteile-meta.json` is **gone**. It existed only to remember which `reference` a paper last had; a basename never changes. The first run after the cutover unlinks it.
 - `feed-generation-service.ts` passes the index `updatePaperDistrictIndex` returned straight into `createPaperDistrictResolver`, so the published file and the feed categories cannot drift. Keep that wiring — a re-read of the file would reintroduce the drift.
 
+### `docs/stadtteile.geojson` (district boundaries)
+
+- The 27 official Stadtteile from OpenStreetMap, `id` = official Stadtteilnummer, `properties.name` = the name used in `paper-stadtteile.json`. `Innenstadt` (`SYNTHETIC_DISTRICT`) has no boundary. Format and schema: `src/district-boundary-contract.ts`.
+- Refreshed only by `npm run districts:boundaries` (**network**; `--source` rebuilds offline); generation just lists the file. The build fails if a name differs from the registry or a ring does not close.
+- Measured 2026-12-25: every one of the gazetteer's addresses lies in exactly one Stadtteil; of 48,964 points only 23 lie in none, mostly water and places at or beyond the city limits.
+- **Licence: ODbL**, like the gazetteer. All 27 relations name `nobbi.com/…/Karlsruhe Stadtteile.kmz` as their `source`; where that file got them is unknown.
+- **Not used for classification yet.** When it is, count only places judged `affected`, and only points: a street can cross several Stadtteile. Keep that evidence apart from `primary`/`mentioned`.
+
 ## LLM Paper Summaries
 
 - **One workflow, one job, one writer (`daily_generation.yml`).** Every 4 h at :17 it runs fetch → enrich → LLM → render → commit; it is the only workflow that writes to `main`, so runs queue rather than race. Decided 2026-11-04 after measuring: scheduled runs took 2–9 min *including* summaries, so isolating the LLM work in a second workflow (built and rejected: `workflow_run` plus a dispatch back to the feed, a loop guard and two writers rebasing on `main`) bought protection from a 6 h ceiling no run came near. Summaries are fail-open anyway — an outage costs time, never the feed. The cron moved from 02:00/14:00 to `17 */4` because GitHub started the full-hour crons 6–8 h late.
@@ -357,6 +365,7 @@ Which streets, addresses and facilities a paper is about, with geometry, for a m
 - `npm run serve` — static server for `docs/` on port 8080.
 - `npm run audit:similarity` — offline TF-IDF similarity evaluation against `paper-relations` (see Paper Relations). No network, no writes, ~20 s.
 - `npm run locations:gazetteer [-- --source <file>]` — **network**: refresh `data/location-gazetteer.json.gz` from Overpass (~3 min). `--source` saves the raw answer, or rebuilds from a saved one offline. Never run by generation. See Paper Locations.
+- `npm run districts:boundaries [-- --source <file>]` — **network**: refresh `docs/stadtteile.geojson` from Overpass (seconds). Never run by generation.
 - `npm run audit:locations [-- --write-review [--force]] [--judge <n>]` — offline statistics for the location index, the top matched places (where a generic name shows up first), and precision from the labelled `src/spike/fixtures/location-review.md`. `--judge` spends LLM budget; with `--write-review` it judges the review sample itself.
 - `npm run review:similarity [-- --write [--force]]` — write the hand-review sample for the "ähnlich" index, or report precision from its labels. Offline.
 - `npm run spike:digests` — **parked spike**, not part of the pipeline; see `src/spike/README.md`. Writes to `spike-output/` (gitignored) and never to `docs/`. Use `--dry-run` to inspect selection and coverage without spending anything.

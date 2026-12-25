@@ -19,6 +19,7 @@
     "migrate:host": "tsx src/migrate-oparl-host.ts",
     "spike:digests": "tsx src/spike/run-digests.ts",
     "locations:gazetteer": "node --import tsx src/fetch-location-gazetteer.ts",
+    "districts:boundaries": "node --import tsx src/fetch-district-boundaries.ts",
     "audit:districts": "node --import tsx src/spike/audit-district-classifier.ts",
     "audit:locations": "node --import tsx src/spike/audit-paper-locations.ts",
     "audit:similarity": "node --import tsx src/spike/evaluate-paper-similarity.ts",

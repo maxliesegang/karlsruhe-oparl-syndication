@@ -108,6 +108,17 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
       'ist die Nummer am Ende der Datei-ID, wie sie unter auxiliaryFile in papers/ steht.',
   },
   {
+    path: 'stadtteile.geojson',
+    description:
+      'Grenzen der 27 amtlichen Stadtteile als GeoJSON, mit Stadtteilnummer als feature.id. ' +
+      'Der Name verbindet sie mit paper-stadtteile.json; der Sammelname „Innenstadt“ hat keine ' +
+      'eigene Fläche. © OpenStreetMap contributors, ODbL.',
+  },
+  {
+    path: 'schemas/stadtteile.schema.json',
+    description: 'JSON Schema für die Stadtteilgrenzen (Draft 2020-12).',
+  },
+  {
     path: 'schemas/paper-stadtteile.schema.json',
     description: 'JSON Schema für die erkannten Stadtteile (Draft 2020-12).',
   },

@@ -238,6 +238,8 @@ describe('generation service cache handling', () => {
     expect(manifest.artifacts).toContain('paper-similar.json');
     expect(manifest.artifacts).toContain('paper-stadtteile.json');
     expect(manifest.artifacts).toContain('schemas/paper-stadtteile.schema.json');
+    expect(manifest.artifacts).toContain('stadtteile.geojson');
+    expect(manifest.artifacts).toContain('schemas/stadtteile.schema.json');
     expect(manifest.artifacts).toContain('paper-submitters.json');
     expect(manifest.artifacts).toContain('schemas/paper-submitters.schema.json');
     expect(manifest.artifacts).toContain('paper-votes.json');
