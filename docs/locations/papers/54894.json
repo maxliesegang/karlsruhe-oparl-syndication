@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-25T18:55:02.665Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54894",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "place|osm:poi:node/12458900144|": "none",
+    "place|osm:poi:way/8023823|": "affected",
+    "place|osm:street:way/25519038|": "affected",
+    "place|osm:street:way/4404560|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "d82c90fc4d6b017b10355bc7b3a31f48b1a818020ed845ca39e0e255dd475e36",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/8023823|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/25519038|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4404560|"
+      ]
+    }
+  ]
+}

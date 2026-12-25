@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-25T18:55:02.665Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54579",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "address|osm:address:node/348003957:79a|": "affected",
+    "address|osm:address:node/5179425690:12|": "context",
+    "address|osm:address:relation/21142819:10-14|": "affected",
+    "address|osm:address:way/100485280:45|": "affected",
+    "address|osm:address:way/114806479:10|": "affected",
+    "junction|osm:street:way/3431428|": "affected",
+    "junction|osm:street:way/4307794|": "affected",
+    "place|osm:poi:node/12486337679|": "affected",
+    "place|osm:poi:node/6184811863|": "context",
+    "place|osm:poi:node/8075611589|": "none",
+    "place|osm:poi:relation/19664175|": "context",
+    "place|osm:poi:way/123252481|": "affected",
+    "place|osm:poi:way/241007325|": "context",
+    "place|osm:poi:way/4050982|": "affected",
+    "place|osm:poi:way/777277359|": "affected",
+    "place|osm:poi:way/98307696|": "affected",
+    "place|osm:street:way/4307794|": "context"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "180468511e14a4abd2c91c82b304b8e8ba1f710a5ba06504a5331ce72e8f44e0",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:node/348003957:79a|",
+        "place|osm:poi:way/777277359|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:relation/21142819:10-14|",
+        "place|osm:poi:way/98307696|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:way/100485280:45|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:way/114806479:10|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "junction|osm:street:way/3431428|",
+        "junction|osm:street:way/4307794|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/12486337679|",
+        "place|osm:poi:way/123252481|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/4050982|"
+      ]
+    }
+  ]
+}

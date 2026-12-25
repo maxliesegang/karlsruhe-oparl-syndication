@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-25T18:55:02.665Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54707",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "place|osm:poi:node/3770510514|": "context",
+    "place|osm:poi:node/8075611589|": "context",
+    "place|osm:poi:relation/6046598|": "context",
+    "place|osm:street:way/153653342|": "context",
+    "place|osm:street:way/3428811|": "context",
+    "place|osm:street:way/3454808|": "affected",
+    "place|osm:street:way/3533017|": "context",
+    "place|osm:street:way/3533996|": "affected",
+    "place|osm:street:way/3577476|": "context",
+    "place|osm:street:way/36966883|": "affected",
+    "place|osm:street:way/4059030|": "context",
+    "place|osm:street:way/4208872|": "affected",
+    "place|osm:street:way/4208877|": "affected",
+    "place|osm:street:way/4257478|": "context",
+    "place|osm:street:way/4404144|": "context",
+    "place|osm:street:way/5008450|": "affected",
+    "place|osm:street:way/59747990|": "context"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "f64b3cecbf2efb9a823718947701f9a322807f1afacfbf1e70bd5d7fffed8d46",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [
+        "place|osm:street:way/4059030|"
+      ],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/3454808|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [
+        "place|osm:poi:node/3770510514|",
+        "place|osm:poi:relation/6046598|"
+      ],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/36966883|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/3533996|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4208872|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4208877|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/5008450|"
+      ]
+    }
+  ]
+}
