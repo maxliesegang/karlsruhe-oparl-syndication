@@ -73,10 +73,11 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
 
 ### `docs/paper-stadtteile.json` (viewer contract)
 
-- Shape: `{ version, classifierVersion, districts: ["<district>"], papers: { "<recordId>": { primary?: [...], mentioned?: [...] } } }`.
+- Shape: `{ version, classifierVersion, districts: ["<district>"], papers: { "<recordId>": { primary?: [...], mentioned?: [...], located?: [...] } } }`, plus `locatedSource` (licence and attribution of the map data behind `located`).
 - **Keyed by the paper's record basename** — the same `<recordId>` as `docs/papers/<recordId>.json`, matching `paper-submitters.json`. Version 1 keyed on `paper.reference`, which is not unique, so one paper of every colliding pair silently overwrote the other.
 - `districts` publishes the **full** registry, not only what was seen this run, so a viewer's filter list stays stable.
-- Empty `primary`/`mentioned` keys are omitted; a paper with neither is left out entirely.
+- Empty keys are omitted; a paper with none is left out entirely.
+- **`located` is map evidence, separate from the text evidence.** `addLocatedDistricts` puts the affected addresses and facilities of the same run's `paper-orte.json` into the boundaries of `stadtteile.geojson` (`src/district-locator.ts`). It may repeat a district from `primary` or `mentioned`, never contains `Innenstadt`, is rebuilt in full every run (no classifier bump), and **does not reach the feeds**. Left out: streets, which can cross several Stadtteile, and areas with only a `representative` point (`Alter Flugplatz`). Known limits: places wrongly matched in `paper-orte.json` carry over; institutions named for corporate matters (Klinikum contracts, lay judges for a court) count too; the Schillerschule lies in the Oststadt here but in the Südstadt in the city's own table.
 - Format, types and `schemas/paper-stadtteile.schema.json` come from `src/paper-district-contract.ts`; `assertPaperDistrictIndex` checks every write. `version` counts the shape only: bump it on incompatible changes, viewer first. **Bump `PAPER_DISTRICT_CLASSIFIER_VERSION` on any classifier rule or registry change**; it is published as `classifierVersion`, and a mismatch triggers a full rebuild rather than a merge. Until version 5 one number did both.
 - `paper-stadtteile-meta.json` is **gone**. It existed only to remember which `reference` a paper last had; a basename never changes. The first run after the cutover unlinks it.
 - `feed-generation-service.ts` passes the index `updatePaperDistrictIndex` returned straight into `createPaperDistrictResolver`, so the published file and the feed categories cannot drift. Keep that wiring — a re-read of the file would reintroduce the drift.
@@ -87,7 +88,7 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
 - Refreshed only by `npm run districts:boundaries` (**network**; `--source` rebuilds offline); generation just lists the file. The build fails if a name differs from the registry or a ring does not close.
 - Measured 2026-12-25: every one of the gazetteer's addresses lies in exactly one Stadtteil; of 48,964 points only 23 lie in none, mostly water and places at or beyond the city limits.
 - **Licence: ODbL**, like the gazetteer. All 27 relations name `nobbi.com/…/Karlsruhe Stadtteile.kmz` as their `source`; where that file got them is unknown.
-- **Not used for classification yet.** When it is, count only places judged `affected`, and only points: a street can cross several Stadtteile. Keep that evidence apart from `primary`/`mentioned`.
+- Used for `located` in `paper-stadtteile.json`, not for `primary`/`mentioned`.
 
 ## LLM Paper Summaries
 

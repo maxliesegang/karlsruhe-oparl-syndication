@@ -26,6 +26,10 @@ export const paperDistrictIndexSchema = z
       .int()
       .positive()
       .describe('Version of the detection rules. A change needs no new parser.'),
+    locatedSource: z
+      .object({ license: z.string().min(1), attribution: z.string().min(1) })
+      .optional()
+      .describe('Licence of the map data behind `located`. Show it wherever `located` is used.'),
     districts: districtNames.describe('Every known district, also those without a paper.'),
     papers: z
       .record(
@@ -34,6 +38,12 @@ export const paperDistrictIndexSchema = z
           .object({
             primary: districtNames.optional().describe('The paper is about these districts.'),
             mentioned: districtNames.optional().describe('Named in passing only.'),
+            located: districtNames
+              .optional()
+              .describe(
+                'An address or facility the paper affects lies in these districts. Independent ' +
+                  'of the other two lists, so a district can occur here and there.',
+              ),
           })
           .meta({ minProperties: 1 }),
       )
@@ -46,14 +56,19 @@ export const paperDistrictIndexSchema = z
 
 /**
  * Districts detected for one paper, split by how strong the evidence is.
- * Both keys are omitted when empty, and a paper with neither is left out of the
- * index entirely.
+ * Keys are omitted when empty, and a paper with none is left out of the index
+ * entirely.
  */
 export interface PaperDistrictEntry {
   /** The paper is about these; drives the district feeds and Atom categories. */
   primary?: KarlsruheDistrict[];
   /** Named in passing only. Published so a viewer can offer a wider search. */
   mentioned?: KarlsruheDistrict[];
+  /**
+   * Where the affected addresses and facilities of `paper-orte.json` lie. Evidence from
+   * the map, not from the text, and not used by the feeds.
+   */
+  located?: KarlsruheDistrict[];
 }
 
 /**
@@ -85,11 +100,18 @@ export function assertPaperDistrictIndex(index: PaperDistrictIndex): void {
   paperDistrictIndexSchema.parse(index);
   const known = new Set<string>(index.districts);
   if (known.size !== index.districts.length) throw new Error('A district is registered twice');
-  for (const [id, { primary = [], mentioned = [] }] of Object.entries(index.papers)) {
+  for (const [id, { primary = [], mentioned = [], located = [] }] of Object.entries(index.papers)) {
     const names = [...primary, ...mentioned];
-    if (names.length === 0) throw new Error(`Paper ${id} has an entry without a district`);
+    if (names.length + located.length === 0)
+      throw new Error(`Paper ${id} has an entry without a district`);
     if (new Set(names).size !== names.length) throw new Error(`Paper ${id} names a district twice`);
-    const unknown = names.find((name) => !known.has(name));
+    if (new Set(located).size !== located.length) {
+      throw new Error(`Paper ${id} is located in a district twice`);
+    }
+    if (located.length > 0 && !index.locatedSource) {
+      throw new Error(`Paper ${id} is located without a licence for the map data`);
+    }
+    const unknown = [...names, ...located].find((name) => !known.has(name));
     if (unknown) {
       throw new Error(
         `Paper ${id} names the unknown district ${unknown}; ` +

@@ -52,8 +52,9 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
     path: 'paper-stadtteile.json',
     description:
       'Erkannte Stadtteile je Vorlage, getrennt nach "primary" (Vorlage handelt davon, ' +
-      'speist die Stadtteil-Feeds) und "mentioned" (nur beiläufig genannt). Schlüssel ist ' +
-      'der Dateiname unter papers/.',
+      'speist die Stadtteil-Feeds), "mentioned" (nur beiläufig genannt) und "located" ' +
+      '(eine betroffene Adresse oder Einrichtung liegt dort, nach Kartendaten von ' +
+      '© OpenStreetMap-Mitwirkenden, ODbL). Schlüssel ist der Dateiname unter papers/.',
   },
   {
     path: 'paper-relations.json',

@@ -14,7 +14,11 @@ const index: PaperDistrictIndex = {
   version: 5,
   classifierVersion: 5,
   districts: listDistricts(),
-  papers: { '99': { primary: ['Durlach'], mentioned: ['Neureut'] } },
+  locatedSource: { license: 'ODbL-1.0', attribution: '© OpenStreetMap contributors' },
+  papers: {
+    '99': { primary: ['Durlach'], mentioned: ['Neureut'], located: ['Durlach'] },
+    '100': { located: ['Oststadt'] },
+  },
 };
 
 describe('paper district contract', () => {
@@ -46,6 +50,15 @@ describe('paper district contract', () => {
     expect(() =>
       assertPaperDistrictIndex(withEntry({ primary: ['Durlach'], mentioned: ['Durlach'] })),
     ).toThrow(/twice/);
+    expect(() => assertPaperDistrictIndex(withEntry({ located: ['Atlantis'] }))).toThrow(
+      /unknown district Atlantis/,
+    );
+    expect(() =>
+      assertPaperDistrictIndex({
+        ...withEntry({ located: ['Durlach'] }),
+        locatedSource: undefined,
+      }),
+    ).toThrow(/licence/);
   });
 
   it('matches the committed schema', async () => {

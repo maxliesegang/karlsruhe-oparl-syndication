@@ -17,10 +17,38 @@
       "type": "array",
       "uniqueItems": true
     },
+    "locatedSource": {
+      "description": "Licence of the map data behind `located`. Show it wherever `located` is used.",
+      "properties": {
+        "attribution": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "license": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "license",
+        "attribution"
+      ],
+      "type": "object"
+    },
     "papers": {
       "additionalProperties": {
         "minProperties": 1,
         "properties": {
+          "located": {
+            "description": "An address or facility the paper affects lies in these districts. Independent of the other two lists, so a district can occur here and there.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
           "mentioned": {
             "description": "Named in passing only.",
             "items": {

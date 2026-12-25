@@ -23,6 +23,9 @@ const mocks = vi.hoisted(() => ({
   updateMeetingDigests: vi.fn().mockResolvedValue([]),
   writeMeetingDigestFeed: vi.fn().mockResolvedValue({ items: [] }),
   createPaperDistrictResolver: vi.fn().mockReturnValue(() => []),
+  addLocatedDistricts: vi.fn().mockReturnValue({ located: true }),
+  readDistrictBoundaries: vi.fn().mockResolvedValue({ features: [] }),
+  writePaperDistrictIndex: vi.fn(),
   buildPaperSubmitterIndex: vi.fn().mockReturnValue({ version: 1, papers: {} }),
   writePaperSubmitterIndex: vi.fn(),
   createPaperSubmitterResolver: vi.fn().mockReturnValue(() => []),
@@ -95,6 +98,9 @@ vi.mock('../src/landing-page.js', () => ({
 vi.mock('../src/services/paper-district-index-service.js', () => ({
   updatePaperDistrictIndex: mocks.updatePaperDistrictIndex,
   createPaperDistrictResolver: mocks.createPaperDistrictResolver,
+  addLocatedDistricts: mocks.addLocatedDistricts,
+  readDistrictBoundaries: mocks.readDistrictBoundaries,
+  writePaperDistrictIndex: mocks.writePaperDistrictIndex,
 }));
 
 vi.mock('../src/services/paper-submitter-index-service.js', () => ({
@@ -259,6 +265,15 @@ describe('generation service cache handling', () => {
     expect(mocks.buildPaperLocationIndex).toHaveBeenCalledWith(sources, judgments, gazetteer);
     expect(mocks.writePaperLocationIndex).toHaveBeenCalledWith(
       mocks.buildPaperLocationIndex.mock.results[0].value,
+    );
+    // The Stadtteile by location come from the very places published above.
+    expect(mocks.addLocatedDistricts).toHaveBeenCalledWith(
+      await mocks.updatePaperDistrictIndex.mock.results[0].value,
+      mocks.buildPaperLocationIndex.mock.results[0].value,
+      await mocks.readDistrictBoundaries.mock.results[0].value,
+    );
+    expect(mocks.writePaperDistrictIndex).toHaveBeenCalledWith(
+      mocks.addLocatedDistricts.mock.results[0].value,
     );
     const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
     expect(manifest.artifacts).toEqual(

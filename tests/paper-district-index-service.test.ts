@@ -231,18 +231,35 @@ describe('paper district index', () => {
   });
 
   it('rebuilds in full after a classifier change, though the shape is the same', async () => {
-    fsMocks.readFile.mockResolvedValue(JSON.stringify({
-      version: PAPER_DISTRICT_INDEX_VERSION,
-      classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION - 1,
-      districts: ['Durlach'],
-      papers: { '99': { primary: ['Durlach'] } },
-    }));
+    fsMocks.readFile.mockResolvedValue(
+      JSON.stringify({
+        version: PAPER_DISTRICT_INDEX_VERSION,
+        classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION - 1,
+        districts: ['Durlach'],
+        papers: { '99': { primary: ['Durlach'] } },
+      }),
+    );
     stores.papers.add(buildPaper({ name: 'Spielplatz Neureut', auxiliaryFile: [] }));
     stores.papers.drainUpdatedPaperIds();
 
     const index = await updatePaperDistrictIndex();
 
     expect(index.papers).toEqual({ '99': { primary: ['Neureut'] } });
+  });
+
+  it('drops the stored location evidence, which the location step rebuilds', async () => {
+    stores.papers.add(buildPaper({ name: 'Neubau Turnhalle Hagsfeld' }));
+    stores.papers.drainUpdatedPaperIds();
+    const papers = { '99': { primary: ['Hagsfeld'], located: ['Durlach'] } };
+    fsMocks.readFile.mockResolvedValue(
+      JSON.stringify({
+        version: PAPER_DISTRICT_INDEX_VERSION,
+        classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION,
+        papers,
+      }),
+    );
+
+    expect((await updatePaperDistrictIndex()).papers).toEqual({ '99': { primary: ['Hagsfeld'] } });
   });
 
   it('removes the superseded reference-tracking file after writing', async () => {

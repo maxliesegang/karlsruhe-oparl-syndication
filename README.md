@@ -54,7 +54,7 @@ Use both files from one repository revision. Contract **v4** replaces the develo
 | [paper-orte.json](docs/paper-orte.json) | Paper links, excerpts, place descriptions and coverage for every paper | [Index schema](docs/schemas/paper-orte.schema.json) |
 | [orte.geojson](docs/orte.geojson) | One Feature per published place, with the same name, kind and precision in `properties` | [FeatureCollection schema](docs/schemas/orte.schema.json) |
 
-[stadtteile.geojson](docs/stadtteile.geojson) holds the boundaries of the 27 official Stadtteile ([schema](docs/schemas/stadtteile.schema.json)), with the official number as `Feature.id`. `properties.name` joins to `paper-stadtteile.json`; the collective name `Innenstadt` has no boundary. Same OpenStreetMap attribution and licence as below.
+[stadtteile.geojson](docs/stadtteile.geojson) holds the boundaries of the 27 official Stadtteile ([schema](docs/schemas/stadtteile.schema.json)), with the official number as `Feature.id`. `properties.name` joins to `paper-stadtteile.json`; the collective name `Innenstadt` has no boundary. The optional `located` list there names the Stadtteile in which a paper's affected addresses and facilities lie, independent of the text-based `primary` and `mentioned`. Same OpenStreetMap attribution and licence as below.
 
 For a list, load only the index. Use the basename of `papers/<id>.json` as the key. An absent `papers[id]` means no published links. To draw a map, join each link's `place` to `Feature.id`. Place IDs are opaque and can change when the catalogue is refreshed. Build a reverse index locally if needed.
 

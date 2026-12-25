@@ -26,6 +26,13 @@ import {
   PaperDistrictEntry,
   PaperDistrictIndex,
 } from '../paper-district-contract.js';
+import {
+  assertDistrictBoundaries,
+  DISTRICT_BOUNDARY_FILE_NAME,
+  DistrictBoundaries,
+} from '../district-boundary-contract.js';
+import { createDistrictLocator } from '../district-locator.js';
+import type { PaperLocationArtifacts } from '../locations/contract.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { logger } from '../logger.js';
 
@@ -82,6 +89,47 @@ export async function updatePaperDistrictIndex(): Promise<PaperDistrictIndex> {
   return index;
 }
 
+/** Refreshed only by `npm run districts:boundaries`; a run without the file is broken. */
+export async function readDistrictBoundaries(): Promise<DistrictBoundaries> {
+  const boundaries = await readJsonFromDocs<DistrictBoundaries>(DISTRICT_BOUNDARY_FILE_NAME);
+  if (!boundaries) throw new Error(`${DISTRICT_BOUNDARY_FILE_NAME} is missing`);
+  assertDistrictBoundaries(boundaries);
+  return boundaries;
+}
+
+/**
+ * Adds the Stadtteile in which a paper's published addresses and facilities lie. Takes
+ * the location artifacts of the same run, so both files agree. Streets are left out
+ * because they can cross several Stadtteile, and so are areas known only by one
+ * representative point (`Alter Flugplatz`). Rebuilt in full; `index` is not modified.
+ */
+export function addLocatedDistricts(
+  index: PaperDistrictIndex,
+  { index: locations, geometry }: PaperLocationArtifacts,
+  boundaries: DistrictBoundaries,
+): PaperDistrictIndex {
+  const locate = createDistrictLocator(boundaries);
+  const districtByPlace = new Map<string, KarlsruheDistrict>();
+  for (const { id, properties, geometry: shape } of geometry.features) {
+    if (shape.type !== 'Point' || !['address', 'site'].includes(properties.precision)) continue;
+    const district = locate(shape.coordinates);
+    if (district) districtByPlace.set(id, district);
+  }
+
+  const papers = { ...index.papers };
+  for (const [id, entries] of Object.entries(locations.papers)) {
+    const found = new Set(entries.map(({ place }) => districtByPlace.get(place)));
+    // Registry order, like the other lists.
+    const located = index.districts.filter((district) => found.has(district));
+    if (located.length > 0) papers[id] = { ...papers[id], located };
+  }
+  return {
+    ...index,
+    locatedSource: { license: boundaries.license, attribution: boundaries.attribution },
+    papers,
+  };
+}
+
 /**
  * Written with `canonicalStringify` so an unchanged archive produces byte-identical
  * output. The previous plain `JSON.stringify` preserved insertion order, which made
@@ -121,7 +169,14 @@ async function loadIndexState(): Promise<{
     return { papers: {}, requiresFullRebuild: true };
   }
 
-  return { papers: stored.papers, requiresFullRebuild: false };
+  // `located` belongs to the location step, which rebuilds it from scratch every run.
+  const papers: Record<string, PaperDistrictEntry> = {};
+  for (const [id, { primary, mentioned }] of Object.entries(stored.papers)) {
+    if (primary || mentioned) {
+      papers[id] = { ...(primary && { primary }), ...(mentioned && { mentioned }) };
+    }
+  }
+  return { papers, requiresFullRebuild: false };
 }
 
 /**

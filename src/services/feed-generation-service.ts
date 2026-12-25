@@ -5,8 +5,11 @@ import { LANDING_PAGE_FILE_NAME, writeLandingPage } from '../landing-page.js';
 import { synchronizeMeetings, synchronizeOrganizations, synchronizePapers } from '../api/index.js';
 import { config } from '../config.js';
 import {
+  addLocatedDistricts,
   createPaperDistrictResolver,
+  readDistrictBoundaries,
   updatePaperDistrictIndex,
+  writePaperDistrictIndex,
 } from './paper-district-index-service.js';
 import { createLlmDeadline, LlmRunBudget } from '../llm-budget.js';
 import { fetchOpenCodeUsage } from './llm/opencode-usage.js';
@@ -251,8 +254,11 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
     submitterIndex,
     options.generateSummaries,
   );
-  await writePaperLocationIndex(
-    buildPaperLocationIndex(locationSources, locationJudgments, gazetteer),
+  const locationArtifacts = buildPaperLocationIndex(locationSources, locationJudgments, gazetteer);
+  await writePaperLocationIndex(locationArtifacts);
+  // Published only: the feeds below keep using the text evidence of `districtIndex`.
+  await writePaperDistrictIndex(
+    addLocatedDistricts(districtIndex, locationArtifacts, await readDistrictBoundaries()),
   );
   await buildAndWriteFeeds(paperSummaries, districtIndex, submitterIndex, meetingDigests);
   const resolvedCount = stores.consultations.removeResolved(
