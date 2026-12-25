@@ -3,10 +3,10 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   isVoteFile,
   listVoteFiles,
-  PaperVoteIndex,
   readNewVotes,
   VoteFile,
 } from '../src/services/paper-vote-index-service.js';
+import { PaperVoteIndex } from '../src/paper-vote-contract.js';
 import { PanelReading, parsePrintedNumber } from '../src/services/vote-panel-reader.js';
 import { Paper } from '../src/types/index.js';
 
@@ -16,7 +16,7 @@ const vote: PanelReading = {
 const emptyIndex = (): PaperVoteIndex => ({
   version: 1,
   readerVersion: 1,
-  groups: {} as PaperVoteIndex['groups'],
+  groups: {},
   votes: {},
   unreadable: {},
 });

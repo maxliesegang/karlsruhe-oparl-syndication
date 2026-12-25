@@ -46,7 +46,8 @@ import {
   writePaperLocationIndex,
 } from './paper-location-index-service.js';
 import { preparePaperLocationJudgments } from './paper-location-judgment-service.js';
-import { PAPER_VOTE_INDEX_FILE_NAME, updatePaperVoteIndex } from './paper-vote-index-service.js';
+import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
+import { updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
 import { MeetingDigest, PaperLocationJudgment, PaperSummary } from '../types/index.js';
@@ -286,6 +287,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PLACE_GEOMETRY_FILE_NAME,
         ...LOCATION_SCHEMA_FILES,
         PAPER_VOTE_INDEX_FILE_NAME,
+        PAPER_VOTE_SCHEMA_FILE_NAME,
         'summaries/',
         'locations/',
         config.meetingDigestFeedFileName,

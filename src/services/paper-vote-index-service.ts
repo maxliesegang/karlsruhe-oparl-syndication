@@ -9,40 +9,24 @@ import {
   readJsonFromDocs,
 } from '../docs-files.js';
 import { logger } from '../logger.js';
+import {
+  assertPaperVoteIndex,
+  buildPaperVoteSchema,
+  PAPER_VOTE_INDEX_FILE_NAME,
+  PAPER_VOTE_INDEX_VERSION,
+  PAPER_VOTE_SCHEMA_FILE_NAME,
+  PaperVoteIndex,
+} from '../paper-vote-contract.js';
 import { stores } from '../store/index.js';
 import { OParlFile, Paper } from '../types/index.js';
-import { listVoteGroups, VoteGroupId } from '../vote-panel-labels.js';
-import { PanelReading, PanelVote, UnreadableReason, VotePanelReader } from './vote-panel-reader.js';
-
-export const PAPER_VOTE_INDEX_FILE_NAME = 'paper-votes.json';
-
-/** Bump when the shape changes, so a viewer can detect an index it does not understand. */
-export const PAPER_VOTE_INDEX_VERSION = 1 as const;
+import { listVoteGroups } from '../vote-panel-labels.js';
+import { PanelReading, VotePanelReader } from './vote-panel-reader.js';
 
 /**
  * Bump after teaching the reader another panel design: files it could not read are
  * then tried again. Votes already read stay, they matched the printed totals.
  */
 export const VOTE_READER_VERSION = 1;
-
-/**
- * Published as `docs/paper-votes.json`, and also this step's memory of what it has
- * already read.
- *
- * Keyed by the numeric id at the end of the OParl file id, not by paper: a paper can
- * carry one roll call per point voted on, told apart only by the file's name.
- *
- * The panel shows every member by name. The index deliberately holds counts only.
- */
-export interface PaperVoteIndex {
-  version: typeof PAPER_VOTE_INDEX_VERSION;
-  readerVersion: number;
-  /** Group id to display name. Joint groups such as "FW/FÜR" have an id of their own. */
-  groups: Record<VoteGroupId, string>;
-  votes: Record<string, PanelVote>;
-  /** Files without a usable result, so that they are not downloaded in every run. */
-  unreadable: Record<string, UnreadableReason>;
-}
 
 export interface VoteFile {
   id: string;
@@ -75,9 +59,7 @@ function createEmptyIndex(): PaperVoteIndex {
   return {
     version: PAPER_VOTE_INDEX_VERSION,
     readerVersion: VOTE_READER_VERSION,
-    groups: Object.fromEntries(
-      listVoteGroups().map((group) => [group.id, group.name]),
-    ) as PaperVoteIndex['groups'],
+    groups: Object.fromEntries(listVoteGroups().map((group) => [group.id, group.name])),
     votes: {},
     unreadable: {},
   };
@@ -167,6 +149,11 @@ export async function updatePaperVoteIndex(): Promise<void> {
     }
   }
 
+  assertPaperVoteIndex(index);
+  await atomicWriteFile(
+    docsPath(PAPER_VOTE_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperVoteSchema()),
+  );
   await atomicWriteFile(docsPath(PAPER_VOTE_INDEX_FILE_NAME), canonicalStringify(index));
   logger.info(
     `Published ${Object.keys(index.votes).length} roll call(s) to ${PAPER_VOTE_INDEX_FILE_NAME}`,

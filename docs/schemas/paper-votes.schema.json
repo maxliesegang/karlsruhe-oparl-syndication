@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "groups": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "description": "Group id to display name.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "readerVersion": {
+      "description": "Version of the picture reader, not of this format.",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "unreadable": {
+      "additionalProperties": {
+        "enum": [
+          "no-panel",
+          "no-printed-totals",
+          "totals-differ"
+        ],
+        "type": "string"
+      },
+      "description": "Files without a usable result, with the reason.",
+      "propertyNames": {
+        "pattern": "^\\d+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 1,
+      "type": "number"
+    },
+    "votes": {
+      "additionalProperties": {
+        "properties": {
+          "groups": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "description": "Votes per choice. Choices nobody made are absent; \"keine\" means did not vote.",
+              "properties": {
+                "enthaltung": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "type": "integer"
+                },
+                "ja": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "type": "integer"
+                },
+                "keine": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "type": "integer"
+                },
+                "nein": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "description": "Votes per group without the mayor. Absent when a label was unreadable.",
+            "propertyNames": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "mayor": {
+            "description": "How the mayor voted.",
+            "enum": [
+              "ja",
+              "nein",
+              "enthaltung",
+              "keine"
+            ],
+            "type": "string"
+          },
+          "total": {
+            "additionalProperties": false,
+            "description": "Votes per choice, the mayor included.",
+            "properties": {
+              "enthaltung": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "ja": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "keine": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "nein": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "total",
+          "mayor"
+        ],
+        "type": "object"
+      },
+      "description": "Keyed by the number at the end of the OParl file id, not by paper.",
+      "propertyNames": {
+        "pattern": "^\\d+$",
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "readerVersion",
+    "groups",
+    "votes",
+    "unreadable"
+  ],
+  "title": "Roll calls of the Karlsruhe city council",
+  "type": "object"
+}

@@ -76,7 +76,6 @@ vi.mock('../src/services/meeting-digest-service.js', () => ({
 }));
 
 vi.mock('../src/services/paper-vote-index-service.js', () => ({
-  PAPER_VOTE_INDEX_FILE_NAME: 'paper-votes.json',
   updatePaperVoteIndex: mocks.updatePaperVoteIndex,
 }));
 
@@ -239,6 +238,8 @@ describe('generation service cache handling', () => {
     const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
     expect(manifest.artifacts).toContain('paper-relations.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
+    expect(manifest.artifacts).toContain('paper-votes.json');
+    expect(manifest.artifacts).toContain('schemas/paper-votes.schema.json');
   });
 
   it('publishes places from the one extraction the judgments saw, and judges nothing without summaries', async () => {
