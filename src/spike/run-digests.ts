@@ -24,10 +24,7 @@ import { config } from '../config.js';
 import { slugifyFeedSegment } from '../filtered-feed-contract.js';
 import { canonicalStringify, docsPath, recordBasename } from '../docs-files.js';
 import { logger } from '../logger.js';
-import {
-  PAPER_DISTRICT_INDEX_FILE_NAME,
-  PaperDistrictIndex,
-} from '../services/paper-district-index-service.js';
+import { PAPER_DISTRICT_INDEX_FILE_NAME, PaperDistrictIndex } from '../paper-district-contract.js';
 import { stores } from '../store/index.js';
 import { Paper, PaperSummary } from '../types/index.js';
 import { findUngroundedNumericLiterals } from '../services/llm/summary-grounding.js';

@@ -13,11 +13,14 @@ vi.mock('fs/promises', () => ({ default: fsMocks }));
 
 import {
   createPaperDistrictResolver,
+  updatePaperDistrictIndex,
+} from '../src/services/paper-district-index-service.js';
+import {
+  PAPER_DISTRICT_CLASSIFIER_VERSION,
   PAPER_DISTRICT_INDEX_FILE_NAME,
   PAPER_DISTRICT_INDEX_VERSION,
   PaperDistrictIndex,
-  updatePaperDistrictIndex,
-} from '../src/services/paper-district-index-service.js';
+} from '../src/paper-district-contract.js';
 import { stores } from '../src/store/index.js';
 import type { FileContent } from '../src/types/file-content.js';
 import type { Organization, Paper } from '../src/types/index.js';
@@ -203,6 +206,7 @@ describe('paper district index', () => {
     fsMocks.readFile.mockResolvedValue(
       JSON.stringify({
         version: PAPER_DISTRICT_INDEX_VERSION,
+        classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION,
         districts: [],
         papers: { '99': { primary: ['Durlach'] }, gone: { primary: ['Neureut'] } },
       }),
@@ -226,9 +230,10 @@ describe('paper district index', () => {
     expect(index.papers).toEqual({ '99': { primary: ['Neureut'] } });
   });
 
-  it('rebuilds version 2 entries after a semantic classifier change', async () => {
+  it('rebuilds in full after a classifier change, though the shape is the same', async () => {
     fsMocks.readFile.mockResolvedValue(JSON.stringify({
-      version: 2,
+      version: PAPER_DISTRICT_INDEX_VERSION,
+      classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION - 1,
       districts: ['Durlach'],
       papers: { '99': { primary: ['Durlach'] } },
     }));
@@ -262,7 +267,7 @@ describe('paper district index', () => {
     expect(first.endsWith('\n')).toBe(true);
     const keys = Object.keys(JSON.parse(first));
     expect(keys).toEqual([...keys].sort());
-    expect(fsMocks.rename.mock.calls[0][1]).toContain(PAPER_DISTRICT_INDEX_FILE_NAME);
+    expect(fsMocks.rename.mock.calls.at(-1)?.[1]).toContain(PAPER_DISTRICT_INDEX_FILE_NAME);
     expect(writtenIndex().papers).toEqual({ '99': { primary: ['Durlach'] } });
   });
 

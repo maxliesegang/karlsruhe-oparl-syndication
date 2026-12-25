@@ -6,8 +6,6 @@ import { synchronizeMeetings, synchronizeOrganizations, synchronizePapers } from
 import { config } from '../config.js';
 import {
   createPaperDistrictResolver,
-  PAPER_DISTRICT_INDEX_FILE_NAME,
-  PaperDistrictIndex,
   updatePaperDistrictIndex,
 } from './paper-district-index-service.js';
 import { createLlmDeadline, LlmRunBudget } from '../llm-budget.js';
@@ -52,6 +50,11 @@ import {
   PAPER_RELATION_INDEX_FILE_NAME,
   PAPER_RELATION_SCHEMA_FILE_NAME,
 } from '../paper-relation-contract.js';
+import {
+  PAPER_DISTRICT_INDEX_FILE_NAME,
+  PAPER_DISTRICT_SCHEMA_FILE_NAME,
+  PaperDistrictIndex,
+} from '../paper-district-contract.js';
 import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
 import { updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
@@ -286,6 +289,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         'organizations.json',
         'file-contents/',
         PAPER_DISTRICT_INDEX_FILE_NAME,
+        PAPER_DISTRICT_SCHEMA_FILE_NAME,
         PAPER_SUBMITTER_INDEX_FILE_NAME,
         PAPER_SUBMITTER_SCHEMA_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,

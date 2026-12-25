@@ -10,7 +10,7 @@
 import { createHash } from 'node:crypto';
 import { slugifyFeedSegment } from '../filtered-feed-contract.js';
 import { canonicalStringify, recordBasename } from '../docs-files.js';
-import { PaperDistrictIndex } from '../services/paper-district-index-service.js';
+import { PaperDistrictIndex } from '../paper-district-contract.js';
 import { stores } from '../store/index.js';
 import { Meeting, Paper, PaperSummary } from '../types/index.js';
 import { DigestTarget, MeetingDigestLead } from './digest-types.js';

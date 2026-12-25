@@ -73,11 +73,11 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
 
 ### `docs/paper-stadtteile.json` (viewer contract)
 
-- Shape: `{ version, districts: ["<district>"], papers: { "<recordId>": { primary?: [...], mentioned?: [...] } } }`.
+- Shape: `{ version, classifierVersion, districts: ["<district>"], papers: { "<recordId>": { primary?: [...], mentioned?: [...] } } }`.
 - **Keyed by the paper's record basename** — the same `<recordId>` as `docs/papers/<recordId>.json`, matching `paper-submitters.json`. Version 1 keyed on `paper.reference`, which is not unique, so one paper of every colliding pair silently overwrote the other.
 - `districts` publishes the **full** registry, not only what was seen this run, so a viewer's filter list stays stable.
 - Empty `primary`/`mentioned` keys are omitted; a paper with neither is left out entirely.
-- Bump `PAPER_DISTRICT_INDEX_VERSION` on any shape **or classifier rule** change — an unrecognised version triggers a full rebuild rather than a merge. Version 5 has the same JSON shape as version 2 but forces the corrected source-priority reclassification.
+- Format, types and `schemas/paper-stadtteile.schema.json` come from `src/paper-district-contract.ts`; `assertPaperDistrictIndex` checks every write. `version` counts the shape only: bump it on incompatible changes, viewer first. **Bump `PAPER_DISTRICT_CLASSIFIER_VERSION` on any classifier rule or registry change**; it is published as `classifierVersion`, and a mismatch triggers a full rebuild rather than a merge. Until version 5 one number did both.
 - `paper-stadtteile-meta.json` is **gone**. It existed only to remember which `reference` a paper last had; a basename never changes. The first run after the cutover unlinks it.
 - `feed-generation-service.ts` passes the index `updatePaperDistrictIndex` returned straight into `createPaperDistrictResolver`, so the published file and the feed categories cannot drift. Keep that wiring — a re-read of the file would reintroduce the drift.
 

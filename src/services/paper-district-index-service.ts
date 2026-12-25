@@ -16,61 +16,25 @@ import {
   readJsonFromDocs,
   recordBasename,
 } from '../docs-files.js';
+import {
+  assertPaperDistrictIndex,
+  buildPaperDistrictSchema,
+  PAPER_DISTRICT_CLASSIFIER_VERSION,
+  PAPER_DISTRICT_INDEX_FILE_NAME,
+  PAPER_DISTRICT_INDEX_VERSION,
+  PAPER_DISTRICT_SCHEMA_FILE_NAME,
+  PaperDistrictEntry,
+  PaperDistrictIndex,
+} from '../paper-district-contract.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { logger } from '../logger.js';
-
-export const PAPER_DISTRICT_INDEX_FILE_NAME = 'paper-stadtteile.json';
-
-/**
- * Version 1 was an unversioned `{ "<reference>": ["<district>"] }` map. Bump on any
- * shape change so a viewer can detect an index it does not understand; a version
- * this build does not recognise triggers a full rebuild rather than a merge.
- */
-// Version 5 also treats a proposed new-hours annex as evidence of affected
-// station locations. Earlier versions can contain stale matches after either
-// source-priority correction, so a version change forces a full reclassification.
-// A semantic rule change needs a rebuild even when the JSON shape stays the same.
-export const PAPER_DISTRICT_INDEX_VERSION = 5 as const;
-
-/**
- * Districts detected for one paper, split by how strong the evidence is.
- * Both keys are omitted when empty, and a paper with neither is left out of the
- * index entirely.
- */
-export interface PaperDistrictEntry {
-  /** The paper is about these; drives the district feeds and Atom categories. */
-  primary?: KarlsruheDistrict[];
-  /** Named in passing only. Published so a viewer can offer a wider search. */
-  mentioned?: KarlsruheDistrict[];
-}
-
-/**
- * Published as `docs/paper-stadtteile.json`.
- *
- * Keyed by the paper's record basename — the same `<recordId>` as
- * `docs/papers/<recordId>.json` — so a viewer looks a paper up by the filename it
- * already reads. Version 1 keyed on `paper.reference`, which is **not unique**
- * (`2019/1012` belongs to both `papers/ag/394` and `papers/vo/38195`), so one of
- * every colliding pair silently overwrote the other. Reference keying also needed a
- * second `paper-stadtteile-meta.json` file to track which reference a paper last
- * had; a basename never changes, so that file is gone.
- */
-export interface PaperDistrictIndex {
-  version: typeof PAPER_DISTRICT_INDEX_VERSION;
-  /**
-   * The full district registry, not just the ones seen this run, so a viewer's
-   * filter list stays stable when a district has no current papers.
-   */
-  districts: KarlsruheDistrict[];
-  papers: Record<string, PaperDistrictEntry>;
-}
 
 /** Superseded by basename keying; removed on the first run after the cutover. */
 const LEGACY_REFERENCE_INDEX_FILE_NAME = 'paper-stadtteile-meta.json';
 
 /**
  * Updates Stadtteil matches for papers whose record or attachment text changed,
- * and rebuilds in full when the stored index predates the current shape.
+ * and rebuilds in full when the stored index predates the current shape or rules.
  */
 export async function updatePaperDistrictIndex(): Promise<PaperDistrictIndex> {
   logger.info('Analyzing papers for Stadtteil mentions...');
@@ -100,6 +64,7 @@ export async function updatePaperDistrictIndex(): Promise<PaperDistrictIndex> {
 
   const index: PaperDistrictIndex = {
     version: PAPER_DISTRICT_INDEX_VERSION,
+    classifierVersion: PAPER_DISTRICT_CLASSIFIER_VERSION,
     districts: listDistricts(),
     papers,
   };
@@ -123,6 +88,11 @@ export async function updatePaperDistrictIndex(): Promise<PaperDistrictIndex> {
  * the file's key order depend on the order papers happened to be analyzed in.
  */
 export async function writePaperDistrictIndex(index: PaperDistrictIndex): Promise<void> {
+  assertPaperDistrictIndex(index);
+  await atomicWriteFile(
+    docsPath(PAPER_DISTRICT_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperDistrictSchema()),
+  );
   await atomicWriteFile(docsPath(PAPER_DISTRICT_INDEX_FILE_NAME), canonicalStringify(index));
   await removeLegacyReferenceIndex();
 }
@@ -142,7 +112,11 @@ async function loadIndexState(): Promise<{
     PAPER_DISTRICT_INDEX_FILE_NAME,
   );
 
-  if (!stored || stored.version !== PAPER_DISTRICT_INDEX_VERSION || !stored.papers) {
+  if (
+    stored?.version !== PAPER_DISTRICT_INDEX_VERSION ||
+    stored.classifierVersion !== PAPER_DISTRICT_CLASSIFIER_VERSION ||
+    !stored.papers
+  ) {
     logger.info('Stadtteil index missing or outdated. Rebuilding all paper matches.');
     return { papers: {}, requiresFullRebuild: true };
   }

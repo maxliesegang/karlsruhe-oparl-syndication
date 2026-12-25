@@ -93,7 +93,6 @@ vi.mock('../src/landing-page.js', () => ({
 }));
 
 vi.mock('../src/services/paper-district-index-service.js', () => ({
-  PAPER_DISTRICT_INDEX_FILE_NAME: 'paper-stadtteile.json',
   updatePaperDistrictIndex: mocks.updatePaperDistrictIndex,
   createPaperDistrictResolver: mocks.createPaperDistrictResolver,
 }));
@@ -237,6 +236,8 @@ describe('generation service cache handling', () => {
     expect(manifest.artifacts).toContain('paper-relations.json');
     expect(manifest.artifacts).toContain('schemas/paper-relations.schema.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
+    expect(manifest.artifacts).toContain('paper-stadtteile.json');
+    expect(manifest.artifacts).toContain('schemas/paper-stadtteile.schema.json');
     expect(manifest.artifacts).toContain('paper-submitters.json');
     expect(manifest.artifacts).toContain('schemas/paper-submitters.schema.json');
     expect(manifest.artifacts).toContain('paper-votes.json');

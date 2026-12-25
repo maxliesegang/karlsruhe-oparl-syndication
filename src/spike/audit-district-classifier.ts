@@ -8,7 +8,7 @@ import {
   KarlsruheDistrict,
   listDistricts,
 } from '../karlsruhe-districts.js';
-import { PaperDistrictIndex } from '../services/paper-district-index-service.js';
+import { PaperDistrictIndex } from '../paper-district-contract.js';
 import { Organization, Paper } from '../types/index.js';
 
 interface ReviewCase {

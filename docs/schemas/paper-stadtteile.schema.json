@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "classifierVersion": {
+      "description": "Version of the detection rules. A change needs no new parser.",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "districts": {
+      "description": "Every known district, also those without a paper.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "papers": {
+      "additionalProperties": {
+        "minProperties": 1,
+        "properties": {
+          "mentioned": {
+            "description": "Named in passing only.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "primary": {
+            "description": "The paper is about these districts.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "description": "Detected districts by paper, keyed by the basename of papers/<id>.json. Papers without a detected district are absent.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 5,
+      "description": "Version of this format.",
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "classifierVersion",
+    "districts",
+    "papers"
+  ],
+  "title": "Districts named in Karlsruhe city council papers",
+  "type": "object"
+}
