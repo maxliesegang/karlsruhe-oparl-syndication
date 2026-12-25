@@ -37,7 +37,7 @@ The main, committee, and Stadtteil feeds contain at most `FEED_MAX_ITEMS` entrie
 
 Every generation publishes two complementary indexes for archive viewers:
 
-- `paper-relations.json`: `{ version: 1, papers: { "<id>": { "<otherId>": ["<reason>"] } } }`. Reasons distinguish OParl parent/child links, reference families, citations (`cites` / `cited-by`) and matching titles (`same-title`). Matching titles are heuristic evidence, not a confirmed procedural history.
+- `paper-relations.json`: `{ version: 1, papers: { "<id>": { "<otherId>": ["<reason>"] } } }`. Reasons distinguish OParl parent/child links, reference families, citations (`cites` / `cited-by`) and matching titles (`same-title`). Matching titles are heuristic evidence, not a confirmed procedural history. [JSON Schema](docs/schemas/paper-relations.schema.json).
 - `paper-similar.json`: `{ version: 4, papers: { "<id>": ["<otherId>", ...] } }`. Up to five automatically selected topical recommendations, strongest first. Keys and values are the basenames of `papers/<id>.json`; read that record for the title, reference, date and authoritative source links.
 - `paper-votes.json`: `{ version: 1, readerVersion, groups: { "<groupId>": "<name>" }, votes: { "<fileId>": { total, mayor, groups? } }, unreadable: { "<fileId>": "<reason>" } }`. Roll calls of the council, read from the published pictures of the voting panel. Counts are `{ ja, nein, enthaltung, keine }`, with zeros left out; `total` includes the mayor, `groups` does not. `<fileId>` is the number at the end of the file id in `papers/<id>.json` → `auxiliaryFile`. Contains no names. [JSON Schema](docs/schemas/paper-votes.schema.json); ignore additional fields.
 

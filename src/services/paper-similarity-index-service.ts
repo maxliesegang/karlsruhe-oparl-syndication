@@ -4,7 +4,7 @@ import { buildPaperSimilarityText, findSimilarPapers, SimilarPaper } from '../pa
 import { stores } from '../store/index.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { createPaperSimilarityPolicy } from '../paper-similarity-policy.js';
-import { PaperRelationIndex } from './paper-relation-index-service.js';
+import { PaperRelationIndex } from '../paper-relation-contract.js';
 
 export const PAPER_SIMILARITY_INDEX_FILE_NAME = 'paper-similar.json';
 

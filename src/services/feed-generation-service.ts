@@ -23,7 +23,6 @@ import {
 } from './paper-submitter-index-service.js';
 import {
   buildPaperRelationIndex,
-  PAPER_RELATION_INDEX_FILE_NAME,
   writePaperRelationIndex,
 } from './paper-relation-index-service.js';
 import {
@@ -49,6 +48,10 @@ import {
   PAPER_SUBMITTER_SCHEMA_FILE_NAME,
   PaperSubmitterIndex,
 } from '../paper-submitter-contract.js';
+import {
+  PAPER_RELATION_INDEX_FILE_NAME,
+  PAPER_RELATION_SCHEMA_FILE_NAME,
+} from '../paper-relation-contract.js';
 import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
 import { updatePaperVoteIndex } from './paper-vote-index-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
@@ -286,6 +289,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_SUBMITTER_INDEX_FILE_NAME,
         PAPER_SUBMITTER_SCHEMA_FILE_NAME,
         PAPER_RELATION_INDEX_FILE_NAME,
+        PAPER_RELATION_SCHEMA_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
         PAPER_LOCATION_INDEX_FILE_NAME,
         PLACE_GEOMETRY_FILE_NAME,

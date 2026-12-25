@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "papers": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "description": "Why the two papers are linked. \"superordinated\" and \"subordinated\" say what the related paper is to this one, as OParl states it; \"cites\" and \"cited-by\" say what this paper does: it cites the related paper, or is cited by it. \"reference-family\" means a shared base reference number. \"same-title\" is a heuristic hint, not a confirmed common proceeding.",
+          "items": {
+            "enum": [
+              "superordinated",
+              "subordinated",
+              "reference-family",
+              "cites",
+              "cited-by",
+              "same-title"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "minProperties": 1,
+        "propertyNames": {
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "description": "Related papers by paper, both keyed by the basename of papers/<id>.json. Every link is listed from both sides. Papers without a relation are absent.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 1,
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "papers"
+  ],
+  "title": "Relations between Karlsruhe city council papers",
+  "type": "object"
+}

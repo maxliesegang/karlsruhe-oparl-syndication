@@ -18,8 +18,16 @@ import { OParlFile, Paper } from './types/index.js';
  *   attachments ("siehe Vorlage Nr. 2013/0262").
  * - `same-title`: an identical normalised title, chained chronologically.
  */
-export type PaperRelationKind =
-  'superordinated' | 'subordinated' | 'reference-family' | 'cites' | 'cited-by' | 'same-title';
+export const PAPER_RELATION_KINDS = [
+  'superordinated',
+  'subordinated',
+  'reference-family',
+  'cites',
+  'cited-by',
+  'same-title',
+] as const;
+
+export type PaperRelationKind = (typeof PAPER_RELATION_KINDS)[number];
 
 /** Paper id → related paper id → the reasons, sorted. */
 export type PaperRelations = Map<string, Map<string, PaperRelationKind[]>>;
@@ -79,7 +87,8 @@ export function normalizePaperTitle(name: string | undefined): string | undefine
   return title;
 }
 
-const INVERSE_KIND: Record<PaperRelationKind, PaperRelationKind> = {
+/** The same link seen from the related paper. */
+export const INVERSE_RELATION_KIND: Record<PaperRelationKind, PaperRelationKind> = {
   superordinated: 'subordinated',
   subordinated: 'superordinated',
   'reference-family': 'reference-family',
@@ -117,7 +126,7 @@ export function buildPaperRelations(
     if (fromId === toId || !paperIds.has(fromId) || !paperIds.has(toId)) return;
     for (const [sourceId, targetId, relationKind] of [
       [fromId, toId, kind],
-      [toId, fromId, INVERSE_KIND[kind]],
+      [toId, fromId, INVERSE_RELATION_KIND[kind]],
     ] as const) {
       let related = relations.get(sourceId);
       if (!related) relations.set(sourceId, (related = new Map()));

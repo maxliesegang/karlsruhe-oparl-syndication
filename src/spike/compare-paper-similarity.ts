@@ -14,10 +14,8 @@ import {
   SimilarPaper,
   tokenizeForSimilarity,
 } from '../paper-similarity.js';
-import {
-  buildPaperRelationIndex,
-  PaperRelationIndex,
-} from '../services/paper-relation-index-service.js';
+import { PaperRelationIndex } from '../paper-relation-contract.js';
+import { buildPaperRelationIndex } from '../services/paper-relation-index-service.js';
 import {
   PAPER_SIMILARITY_INDEX_VERSION,
   PAPER_SIMILARITY_MINIMUM_SCORE,

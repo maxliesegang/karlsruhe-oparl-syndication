@@ -1,27 +1,16 @@
 import { atomicWriteFile, canonicalStringify, docsPath, recordBasename } from '../docs-files.js';
 import { logger } from '../logger.js';
-import { buildPaperRelations, PaperRelationKind } from '../paper-relations.js';
+import {
+  assertPaperRelationIndex,
+  buildPaperRelationSchema,
+  PAPER_RELATION_INDEX_FILE_NAME,
+  PAPER_RELATION_INDEX_VERSION,
+  PAPER_RELATION_SCHEMA_FILE_NAME,
+  PaperRelationIndex,
+} from '../paper-relation-contract.js';
+import { buildPaperRelations } from '../paper-relations.js';
 import { buildRecordFileNameIndex } from '../store/record-files.js';
 import { stores } from '../store/index.js';
-
-export const PAPER_RELATION_INDEX_FILE_NAME = 'paper-relations.json';
-
-/** Bump on any shape **or rule** change, so a viewer can detect an index it does not understand. */
-export const PAPER_RELATION_INDEX_VERSION = 1 as const;
-
-/**
- * Published as `docs/paper-relations.json`.
- *
- * Shape: `{ version, papers: { "<recordId>": { "<relatedRecordId>": ["<kind>"] } } }`,
- * keyed on both levels by the record basename used for `docs/papers/<recordId>.json`,
- * like `paper-submitters.json`. Every relation is stored from both sides with its
- * inverse kind (`cites` ↔ `cited-by`), so a viewer looking at one paper needs no
- * reverse scan. Papers without any relation are omitted.
- */
-export interface PaperRelationIndex {
-  version: typeof PAPER_RELATION_INDEX_VERSION;
-  papers: Record<string, Record<string, PaperRelationKind[]>>;
-}
 
 /**
  * Rebuilt in full every run, like the submitter index: the citation scan runs over
@@ -51,6 +40,11 @@ export function buildPaperRelationIndex(): PaperRelationIndex {
 
 /** Canonical, so an unchanged archive produces byte-identical output. */
 export async function writePaperRelationIndex(index: PaperRelationIndex): Promise<void> {
+  assertPaperRelationIndex(index);
+  await atomicWriteFile(
+    docsPath(PAPER_RELATION_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperRelationSchema()),
+  );
   await atomicWriteFile(docsPath(PAPER_RELATION_INDEX_FILE_NAME), canonicalStringify(index));
   logger.info(
     `Published relations for ${Object.keys(index.papers).length} paper(s) ` +
