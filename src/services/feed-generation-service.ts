@@ -33,15 +33,19 @@ import {
   PAPER_SIMILARITY_INDEX_FILE_NAME,
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
-import { updatePaperSummaries } from './paper-summary-service.js';
+import { preparePaperSummaries } from './paper-summary-service.js';
+import { NO_LLM_WORK } from '../llm-work-queue.js';
+import { LOCATION_SCHEMA_FILES } from '../locations/contract.js';
 import { readLocationGazetteer } from '../location-gazetteer.js';
 import {
   buildPaperLocationIndex,
   buildPaperLocationSources,
   PAPER_LOCATION_INDEX_FILE_NAME,
+  PaperLocationSource,
+  PLACE_GEOMETRY_FILE_NAME,
   writePaperLocationIndex,
 } from './paper-location-index-service.js';
-import { updatePaperLocationJudgments } from './paper-location-judgment-service.js';
+import { preparePaperLocationJudgments } from './paper-location-judgment-service.js';
 import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
 import { MeetingDigest, PaperLocationJudgment, PaperSummary } from '../types/index.js';
@@ -214,44 +218,19 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   const relationIndex = buildPaperRelationIndex();
   await writePaperRelationIndex(relationIndex);
   await writePaperSimilarityIndex(buildPaperSimilarityIndex(relationIndex));
-  const llmBudget = createRunLlmBudget();
-  let paperSummaries = new Map<string, PaperSummary>();
-  try {
-    paperSummaries = await updatePaperSummaries(stores.meetings.getAll(), {
-      enabled: options.generateSummaries,
-      budget: llmBudget,
-    });
-  } catch (error) {
-    logger.warn('Paper summary refresh failed; continuing without LLM summaries.', error);
-  }
-  // Extracted once and shared, so the published places are exactly the candidates
-  // the model judged. Judgments are fail-open per paper; the index itself is not.
   const gazetteer = await readLocationGazetteer();
+  // Extracted once and shared, so the published places are exactly the candidates
+  // the model judged.
   const locationSources = buildPaperLocationSources(gazetteer);
-  let locationJudgments = new Map<string, PaperLocationJudgment>();
-  try {
-    locationJudgments = await updatePaperLocationJudgments(locationSources, {
-      enabled: options.generateSummaries,
-    });
-  } catch (error) {
-    logger.warn('Location judgment refresh failed; publishing title evidence only.', error);
-  }
+  const { paperSummaries, meetingDigests, locationJudgments } = await runLlmSteps(
+    locationSources,
+    districtIndex,
+    submitterIndex,
+    options.generateSummaries,
+  );
   await writePaperLocationIndex(
     buildPaperLocationIndex(locationSources, locationJudgments, gazetteer),
   );
-  // Composed from the summaries the step above certified as current, so a preview
-  // can never carry text the feed itself suppresses as stale.
-  let meetingDigests: MeetingDigest[] = [];
-  try {
-    meetingDigests = await updateMeetingDigests(stores.meetings.getAll(), paperSummaries, {
-      enabled: options.generateSummaries === false ? false : undefined,
-      budget: llmBudget,
-      resolvePaperDistricts: createPaperDistrictResolver(districtIndex),
-      resolvePaperSubmitters: createPaperSubmitterResolver(submitterIndex),
-    });
-  } catch (error) {
-    logger.warn('Meeting digest refresh failed; continuing without previews.', error);
-  }
   await buildAndWriteFeeds(paperSummaries, districtIndex, submitterIndex, meetingDigests);
   await stores.saveToDisk();
   logger.info('Saved store data to disk');
@@ -289,6 +268,8 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_RELATION_INDEX_FILE_NAME,
         PAPER_SIMILARITY_INDEX_FILE_NAME,
         PAPER_LOCATION_INDEX_FILE_NAME,
+        PLACE_GEOMETRY_FILE_NAME,
+        ...LOCATION_SCHEMA_FILES,
         'summaries/',
         'locations/',
         config.meetingDigestFeedFileName,
@@ -298,6 +279,77 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
     'generation-manifest.json',
   );
   logger.info('Published generation manifest');
+}
+
+/**
+ * Every LLM step of a run, under one budget and in two phases. First the current
+ * work of each step — papers on an agenda inside the window, then the previews of
+ * upcoming sittings, which are composed from exactly those summaries, then the
+ * places of current papers — and only then the archive backfill of the paper steps.
+ * So a slow provider or a large backfill can delay the archive, never a current
+ * entry. Each step is fail-open: a failure costs its output, never the feed.
+ */
+async function runLlmSteps(
+  locationSources: PaperLocationSource[],
+  districtIndex: PaperDistrictIndex,
+  submitterIndex: PaperSubmitterIndex,
+  generateSummaries: boolean | undefined,
+): Promise<{
+  paperSummaries: Map<string, PaperSummary>;
+  meetingDigests: MeetingDigest[];
+  locationJudgments: Map<string, PaperLocationJudgment>;
+}> {
+  const budget = createRunLlmBudget();
+  const summaries = failOpen(
+    () => preparePaperSummaries(stores.meetings.getAll(), { enabled: generateSummaries, budget }),
+    { summaries: new Map<string, PaperSummary>(), work: NO_LLM_WORK },
+    'Paper summary refresh failed; continuing without LLM summaries.',
+  );
+  await runFailOpen(summaries.work.runCurrent, 'Paper summary refresh failed.');
+
+  let meetingDigests: MeetingDigest[] = [];
+  try {
+    meetingDigests = await updateMeetingDigests(stores.meetings.getAll(), summaries.summaries, {
+      enabled: generateSummaries === false ? false : undefined,
+      budget,
+      resolvePaperDistricts: createPaperDistrictResolver(districtIndex),
+      resolvePaperSubmitters: createPaperSubmitterResolver(submitterIndex),
+    });
+  } catch (error) {
+    logger.warn('Meeting digest refresh failed; continuing without previews.', error);
+  }
+
+  const locations = failOpen(
+    () => preparePaperLocationJudgments(locationSources, { enabled: generateSummaries, budget }),
+    { judgments: new Map<string, PaperLocationJudgment>(), work: NO_LLM_WORK },
+    'Location judgment refresh failed; publishing title evidence only.',
+  );
+  await runFailOpen(locations.work.runCurrent, 'Location judgment refresh failed.');
+
+  await runFailOpen(summaries.work.runArchive, 'Paper summary backfill failed.');
+  await runFailOpen(locations.work.runArchive, 'Location judgment backfill failed.');
+  return {
+    paperSummaries: summaries.summaries,
+    meetingDigests,
+    locationJudgments: locations.judgments,
+  };
+}
+
+function failOpen<T>(prepare: () => T, fallback: T, message: string): T {
+  try {
+    return prepare();
+  } catch (error) {
+    logger.warn(message, error);
+    return fallback;
+  }
+}
+
+async function runFailOpen(run: () => Promise<void>, message: string): Promise<void> {
+  try {
+    await run();
+  } catch (error) {
+    logger.warn(message, error);
+  }
 }
 
 /**

@@ -12,7 +12,8 @@ import {
 } from './paper-location-candidates.js';
 import { LocationGazetteer } from './location-gazetteer.js';
 
-export const LOCATION_EXTRACTION_VERSION = 5;
+export const LOCATION_EXTRACTION_VERSION = 7;
+export const LOCATION_QUOTE_PREFIX = 150;
 export interface LocationAttachment {
   file: OParlFile;
   text: string;
@@ -21,7 +22,15 @@ export interface LocationAttachment {
 export interface LocationEvidence extends LocationCandidate {
   /** Match spelling after PDF dehyphenation; text/start/end retain the raw original. */
   matchedName: string;
-  source: 'title' | 'motion' | 'substantive' | 'target-list' | 'supporting';
+  /**
+   * Where the name was found. The paper's own document (`motion`, `substantive`)
+   * carries most affected places; an annex counts (`supporting`) only when the own
+   * document points into it, and is otherwise `background`: kept for audit, never
+   * sent to the model. Measured on the 2026 review sample: annexes held 85% of the
+   * candidates that were only context or wrong, and their affected places sat in
+   * annexes the own document refers to (a site list, the contract partner's address).
+   */
+  source: 'title' | 'motion' | 'substantive' | 'target-list' | 'supporting' | 'background';
   fileId?: string;
   fileName?: string;
   sourceHash: string;
@@ -39,6 +48,8 @@ export interface ExtractedPaperLocation {
   placeIds: string[];
   evidence: LocationEvidence[];
   evidenceCount: number;
+  /** Every source the place was found in, not only those of the kept `evidence`. */
+  sources: LocationEvidence['source'][];
 }
 export interface PaperLocationExtraction {
   sourceHash: string;
@@ -93,7 +104,19 @@ function prepareSourceText(text: string) {
 
 /** The motion itself (`Antrag CDU_2`, `Anfrage Grötzingen`), not the reply or an annex. */
 const MOTION_FILE_NAME =
-  /^(?:Antrag|Anfrage|Änderungsantrag|Ergänzungsantrag)\b(?!.*(?:Stellungnahme|Anlage))/i;
+  /^(?:Antrag|Anfrage|Änderungsantrag|Ergänzungsantrag|Änderungs-\/Ergänzungsantrag)\b(?!.*(?:Stellungnahme|Anlage))/i;
+
+/** An annex by its label; anything else without a recognised own-document label is unknown. */
+const ANNEX_FILE_NAME = /^(?:Anlage|Synopse|Lageplan|Planzeichnung|Präsentation)(?:\b|_)/i;
+
+/**
+ * The own document points into its annexes for content: `in der Anlage 1 genannten
+ * Belegungsvereinbarung`, `(Anlage 1)`, `Übersicht der Standorte (Anlage 3)`, `siehe
+ * Anlage`. Not the closing attachment list (`Anlagen Anlage 1: Lageplan`), which every
+ * Vorlage has, nor `PV-Anlage`.
+ */
+const ANNEX_REFERENCE =
+  /(?:in|aus|auf)\s+(?:der\s+|den\s+)?Anlage\w*\s*\d*\w?\s+(?:genannt|aufgeführt|dargestellt|aufgelistet)|\((?:\s*siehe)?\s*Anlagen?\s*\d*\w?(?:\s*(?:und|,|bis|-)\s*\d+\w?)*\s*\)|siehe\s+Anlage|Liste\s+von\s+\d+\s+Spielplätzen/iu;
 
 const LOCAL_NAMES = new Set([
   'karlsruhe',
@@ -174,7 +197,7 @@ export function classifyLocationEvidence(
       relevance: 'primary',
       reason: 'Named in an action-specific site list referenced by the substantive paper.',
     };
-  if (source === 'supporting')
+  if (source === 'supporting' || source === 'background')
     return {
       relevance: 'mentioned',
       reason: 'Supporting material without a proven affected-site role.',
@@ -211,10 +234,14 @@ export function classifyLocationEvidence(
   };
 }
 
-/** Candidates the model may judge: a resolved catalogue identity, not excluded. */
+/**
+ * Candidates the model may judge: a resolved catalogue identity, not excluded, and
+ * found somewhere other than an annex the own document never points into.
+ */
 export function isJudgeableLocation(location: ExtractedPaperLocation): boolean {
   return (
     location.relevance !== 'excluded' &&
+    location.sources.some((source) => source !== 'background') &&
     location.placeIds.length > 0 &&
     !['ambiguous', 'unresolved'].includes(location.resolution)
   );
@@ -242,11 +269,18 @@ export function createPaperLocationExtractor(gazetteer: LocationGazetteer) {
         return !reason;
       })
       .sort((a, b) => a.file.id.localeCompare(b.file.id, 'en'));
-    const substantive = eligible.filter(({ file }) => isSubstantiveDocumentName(file.name ?? ''));
-    const referencesSiteList = substantive.some(({ text }) =>
-      /(?:in|aus|auf)\s+(?:der\s+|den\s+)?Anlage\w*\s*\d*\s+(?:genannt|aufgeführt)|Liste\s+von\s+\d+\s+Spielplätzen/iu.test(
-        text,
-      ),
+    // The paper's own document. Without a recognisable label (39% of papers with
+    // text: `Offenlage_MRZ`, a bare file number), every file not labelled as an
+    // annex stands in for it, so such papers are not reduced to their title.
+    const isOwn = (file: OParlFile) =>
+      MOTION_FILE_NAME.test(file.name ?? '') || isSubstantiveDocumentName(file.name ?? '');
+    const hasOwn = eligible.some(({ file }) => isOwn(file));
+    const own = eligible.filter(({ file }) =>
+      hasOwn ? isOwn(file) : !ANNEX_FILE_NAME.test(file.name ?? ''),
+    );
+    const ownIds = new Set(own.map(({ file }) => file.id));
+    const referencesAnnex = own.some(({ text }) =>
+      ANNEX_REFERENCE.test(maskLocationBoilerplate(text)),
     );
     const sources = [
       {
@@ -258,14 +292,15 @@ export function createPaperLocationExtractor(gazetteer: LocationGazetteer) {
       ...eligible.map(({ file, text }) => ({
         source: (isMotion && MOTION_FILE_NAME.test(file.name ?? '')
           ? 'motion'
-          : isSubstantiveDocumentName(file.name ?? '')
+          : ownIds.has(file.id)
             ? 'substantive'
-            : referencesSiteList &&
-                /Rückbau|Schließung/i.test(title) &&
-                /Übersicht|Liste|Standorte/i.test(file.name ?? '') &&
-                !/Präsentation|Aktuelle/i.test(file.name ?? '')
-              ? 'target-list'
-              : 'supporting') as LocationEvidence['source'],
+            : !referencesAnnex
+              ? 'background'
+              : /Rückbau|Schließung/i.test(title) &&
+                  /Übersicht|Liste|Standorte/i.test(file.name ?? '') &&
+                  !/Präsentation|Aktuelle/i.test(file.name ?? '')
+                ? 'target-list'
+                : 'supporting') as LocationEvidence['source'],
         text: maskLocationBoilerplate(text),
         original: text,
         file,
@@ -297,7 +332,7 @@ export function createPaperLocationExtractor(gazetteer: LocationGazetteer) {
         const start = prepared.offset(candidate.start);
         const end = prepared.offset(candidate.end, true);
         const quote = source.original.slice(
-          Math.max(0, start - 150),
+          Math.max(0, start - LOCATION_QUOTE_PREFIX),
           Math.min(source.original.length, end + 180),
         );
         evidence.push({
@@ -341,6 +376,7 @@ export function createPaperLocationExtractor(gazetteer: LocationGazetteer) {
           placeIds: best.placeIds,
           evidence: items.slice(0, 3),
           evidenceCount: items.length,
+          sources: [...new Set(items.map(({ source }) => source))],
         };
       })
       .sort((a, b) => rank[a.relevance] - rank[b.relevance] || a.key.localeCompare(b.key, 'en'));

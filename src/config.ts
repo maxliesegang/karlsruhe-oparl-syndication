@@ -164,20 +164,19 @@ export const config = {
   ),
 
   // Which named places a paper actually affects (docs/paper-orte.json). Runs with the
-  // summaries (GENERATE_LLM_SUMMARIES, same key and model) and is bounded separately:
-  // worst case is locationJudgmentMaxItemsPerRun / summaryConcurrency batches at this
-  // timeout, ~80 min at the defaults, on top of the summary step's ~3.3 h against
-  // GitHub's 6 h ceiling. Requests are small, but on 2026-10-30 mimo-v2.6-pro took
-  // ~25 s per paper on one run and timed out on 6 of 50 at 120 s on the next, so
-  // the timeout matches the summaries' and the cap is lower instead.
+  // summaries (GENERATE_LLM_SUMMARIES, same key, model, fallback and request timeout)
+  // under the run's shared LLM budget, after the summaries and meeting previews:
+  // papers whose latest sitting is inside summaryWindowDays first, the archive only
+  // on spare quota. The item cap bounds what one run pays for, like the summaries'.
   locationJudgmentPromptVersion: process.env.LOCATION_JUDGMENT_PROMPT_VERSION || 'location-de-v2',
+  // Oldest prompt version whose judgments are still published; see
+  // isPublishablePromptVersion. v2 is the floor because v1 split one measure's list
+  // of sites arbitrarily between affected and context, which a map shows as wrong.
+  locationJudgmentMinimumPromptVersion:
+    process.env.LOCATION_JUDGMENT_MINIMUM_PROMPT_VERSION || 'location-de-v2',
   locationJudgmentMaxItemsPerRun: parseNonNegativeInteger(
     'LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN',
-    process.env.LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN || '40',
-  ),
-  locationJudgmentRequestTimeoutMs: parsePositiveInteger(
-    'LOCATION_JUDGMENT_REQUEST_TIMEOUT_MS',
-    process.env.LOCATION_JUDGMENT_REQUEST_TIMEOUT_MS || '240000',
+    process.env.LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN || '100',
   ),
 
   // The monthly Stadtteil/stadtweit rollup spike's model budget, separate from

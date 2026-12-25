@@ -502,6 +502,26 @@
             <p>Thematisch ähnliche Vorlagen: bis zu fünf Empfehlungen je Vorlage, nach Ähnlichkeit sortiert. Automatisch ermittelt, keine bestätigten Verknüpfungen oder Verfahrenshistorie. Schlüssel und Werte sind die Dateinamen unter papers/ ohne .json.</p>
           </li>
           <li>
+            <a href="paper-orte.json"><code>paper-orte.json</code></a>
+            <p>Orte je Vorlage (Straßen, Adressen, Einrichtungen) mit Name, Art und Fundstelle. „coverage“ zeigt den Bewertungsstand je Vorlage. &quot;basis&quot; sagt, ob ein Sprachmodell den Ort als betroffen eingestuft hat (&quot;model&quot;) oder der Titel ihn nennt (&quot;title&quot;); keine Gewähr für Vollständigkeit. Aus OpenStreetMap (© OpenStreetMap contributors, ODbL). Schlüssel ist der Dateiname unter papers/.</p>
+          </li>
+          <li>
+            <a href="orte.geojson"><code>orte.geojson</code></a>
+            <p>GeoJSON FeatureCollection mit einem Feature pro Ort aus paper-orte.json. Die Orts-ID steht in feature.id. &quot;precision&quot; in paper-orte.json sagt, wofür sie steht: Punkt einer Adresse oder Einrichtung, Linie einer Straße oder Ersatzpunkt einer Fläche. © OpenStreetMap contributors, ODbL.</p>
+          </li>
+          <li>
+            <a href="schemas/paper-orte.schema.json"><code>schemas/paper-orte.schema.json</code></a>
+            <p>JSON Schema für Ortszuordnungen und Bewertungsstand (Draft 2020-12).</p>
+          </li>
+          <li>
+            <a href="schemas/orte.schema.json"><code>schemas/orte.schema.json</code></a>
+            <p>JSON Schema für die GeoJSON-Datei mit den Orten (Draft 2020-12).</p>
+          </li>
+          <li>
+            <code>locations/papers/</code>
+            <p>Maschinelle Einstufung der Ortskandidaten je Vorlage (LLM, mit Quell-Hash): locations/papers/&lt;id&gt;.json.</p>
+          </li>
+          <li>
             <code>papers/</code>
             <p>Eine JSON-Datei je Vorlage, unverändert aus der OParl-API: papers/&lt;id&gt;.json, wobei &lt;id&gt; das letzte Segment der OParl-URL ist.</p>
           </li>

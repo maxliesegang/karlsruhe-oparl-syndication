@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-10-30T06:44:48.661Z",
+  "generatedAt": "2026-11-04T16:19:14.675Z",
   "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54238",
   "model": "mimo-v2.6-pro",
   "places": {
     "place|osm:poi:node/10170180602|": "affected",
     "place|osm:poi:node/2574283611|": "context",
-    "place|osm:poi:node/25929965|": "context",
-    "place|osm:poi:node/29847215|": "context",
+    "place|osm:poi:node/25929965|": "affected",
+    "place|osm:poi:node/29847215|": "affected",
     "place|osm:poi:relation/1331193|": "affected",
     "place|osm:poi:way/116001854|": "affected",
-    "place|osm:poi:way/118469677|": "context",
-    "place|osm:poi:way/119931062|": "context",
+    "place|osm:poi:way/118469677|": "affected",
+    "place|osm:poi:way/119931062|": "affected",
     "place|osm:poi:way/123271222|": "affected",
-    "place|osm:poi:way/160612274|": "context",
+    "place|osm:poi:way/160612274|": "affected",
     "place|osm:poi:way/163061675|": "affected",
     "place|osm:poi:way/28430782|": "affected",
-    "place|osm:poi:way/4404324|": "context",
+    "place|osm:poi:way/4404324|": "affected",
     "place|osm:poi:way/482287697|": "affected",
-    "place|osm:poi:way/540038373|": "context",
-    "place|osm:poi:way/743274098|": "context",
+    "place|osm:poi:way/540038373|": "affected",
+    "place|osm:poi:way/743274098|": "affected",
     "place|osm:poi:way/90362936|": "affected"
   },
-  "promptVersion": "location-de-v1",
+  "promptVersion": "location-de-v2",
   "provider": "opencode-go",
-  "sourceHash": "2708a8da52e8924ba77225b1913efecb818746dbc8f2a22e06f34e7ebc6d50bb"
+  "sourceHash": "3ffbd2ae8c1373b14c7b2cc6648e25a0f58ce4eeaf4d287981468e0c02ac27e7"
 }

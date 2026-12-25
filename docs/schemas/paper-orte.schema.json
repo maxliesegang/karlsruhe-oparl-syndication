@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attribution": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "classifierVersion": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "coverage": {
+      "additionalProperties": {
+        "properties": {
+          "status": {
+            "enum": [
+              "no-candidates",
+              "title-only",
+              "pending",
+              "stale",
+              "judged"
+            ],
+            "type": "string"
+          },
+          "truncated": {
+            "const": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "license": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "papers": {
+      "additionalProperties": {
+        "items": {
+          "properties": {
+            "basis": {
+              "enum": [
+                "model",
+                "title"
+              ],
+              "type": "string"
+            },
+            "file": {
+              "pattern": "^[A-Za-z0-9._-]+$",
+              "type": "string"
+            },
+            "page": {
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "type": "integer"
+            },
+            "place": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quote": {
+              "maxLength": 240,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "place",
+            "basis",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "places": {
+      "additionalProperties": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "street",
+              "square",
+              "school",
+              "place",
+              "building",
+              "park",
+              "transit",
+              "water",
+              "address"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "precision": {
+            "enum": [
+              "address",
+              "site",
+              "representative",
+              "extent"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "precision"
+        ],
+        "type": "object"
+      },
+      "propertyNames": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 4,
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "license",
+    "attribution",
+    "classifierVersion",
+    "places",
+    "papers",
+    "coverage"
+  ],
+  "type": "object"
+}

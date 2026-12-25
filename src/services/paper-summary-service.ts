@@ -11,7 +11,15 @@ import {
 } from '../types/index.js';
 import { latestValidDate } from '../dates.js';
 import { LlmRunBudget } from '../llm-budget.js';
-import { runLlmWorkQueue } from '../llm-work-queue.js';
+import {
+  classifyLlmWork,
+  compareLlmWorkPriority,
+  createLlmStepWork,
+  LlmStepWork,
+  NO_LLM_WORK,
+  PrioritizedLlmWorkItem,
+  runLlmStepWork,
+} from '../llm-work-queue.js';
 import { isPublishablePromptVersion } from '../prompt-versions.js';
 import { OpenCodePaperSummarizer } from './llm/opencode-paper-summarizer.js';
 import { PaperSummarizer } from './llm/paper-summarizer.js';
@@ -82,14 +90,7 @@ interface PublicPaperSummarySource {
   latestSittingTime: number;
 }
 
-interface SummaryCandidate extends PublicPaperSummarySource {
-  /** Latest sitting inside the window: current feed content, never paced. */
-  essential: boolean;
-  /** A summary is published already; this run would only upgrade its prompt version. */
-  upgrade: boolean;
-  /** The stored summary is hidden because its source changed. */
-  replacesHiddenSummary: boolean;
-}
+type SummaryCandidate = PublicPaperSummarySource & PrioritizedLlmWorkItem;
 
 /**
  * Refresh summaries for papers used by public agenda items and return the
@@ -101,6 +102,19 @@ export async function updatePaperSummaries(
   meetings: Meeting[],
   options: PaperSummaryUpdateOptions = {},
 ): Promise<Map<string, PaperSummary>> {
+  const { summaries, work } = preparePaperSummaries(meetings, options);
+  await runLlmStepWork(work);
+  return summaries;
+}
+
+/**
+ * The step split for the run's two phases (see `LlmStepWork`): `summaries` holds
+ * the publishable summaries now and is updated in place as `work` generates more.
+ */
+export function preparePaperSummaries(
+  meetings: Meeting[],
+  options: PaperSummaryUpdateOptions = {},
+): { summaries: Map<string, PaperSummary>; work: LlmStepWork } {
   const promptVersion = options.promptVersion ?? config.summaryPromptVersion;
   const maximumItems = options.maximumItems ?? config.summaryMaxItemsPerRun;
   const maximumInputCharacters = options.maximumInputCharacters ?? config.summaryMaxInputCharacters;
@@ -118,15 +132,15 @@ export async function updatePaperSummaries(
 
   if (!enabled) {
     logger.info(`LLM summaries disabled; using ${current.size} current cached summary(s).`);
-    return current;
+    return { summaries: current, work: NO_LLM_WORK };
   }
   if (!apiKey && !options.summarizer) {
     logger.warn('LLM summaries enabled but LLM_API_KEY is missing; skipping summary updates.');
-    return current;
+    return { summaries: current, work: NO_LLM_WORK };
   }
   if (maximumItems === 0) {
     logger.info('SUMMARY_MAX_ITEMS_PER_RUN is 0; skipping summary updates.');
-    return current;
+    return { summaries: current, work: NO_LLM_WORK };
   }
 
   const summarizer =
@@ -146,7 +160,7 @@ export async function updatePaperSummaries(
 
   if (candidates.length === 0) {
     logger.info('No paper summaries need updating.');
-    return current;
+    return { summaries: current, work: NO_LLM_WORK };
   }
 
   const essentialCount = candidates.filter(({ essential }) => essential).length;
@@ -160,7 +174,7 @@ export async function updatePaperSummaries(
   let answeredByFallback = 0;
   let keyPointCount = 0;
   let linkedKeyPointCount = 0;
-  await runLlmWorkQueue(candidates, {
+  const work = createLlmStepWork(candidates, {
     label: 'paper summary',
     concurrency,
     budget: options.budget,
@@ -203,33 +217,34 @@ export async function updatePaperSummaries(
         logger.warn(`Could not summarize paper ${paper.id}; retrying next run.`, error);
       }
     },
+    report: () => {
+      if (succeeded === 0 && failed > 0) {
+        // A summary failure is deliberately fail-open, so a provider that rejects
+        // every request (an expired key, a changed contract) otherwise shows up only
+        // as per-paper warnings and the feed keeps publishing without new summaries.
+        // The scheduled workflow greps for "attempt(s) failed this run" to fail the
+        // run after publishing; keep that phrase when rewording.
+        logger.error(
+          `All ${failed} paper summary attempt(s) failed this run; no summary was generated. ` +
+            `Check the provider configuration (${summarizer.providerName}, ${summarizer.model}).`,
+        );
+      }
+      logger.info(
+        `Paper summaries: ${succeeded} generated (${answeredByFallback} by fallback), ${failed} failed, ${current.size} current; ` +
+          `${linkedKeyPointCount} of ${keyPointCount} new key points linked to their source.`,
+      );
+      if (
+        answeredByFallback >= FALLBACK_WARNING_MINIMUM_COUNT &&
+        answeredByFallback > succeeded * FALLBACK_WARNING_SHARE
+      ) {
+        logger.warn(
+          `${answeredByFallback} of ${succeeded} paper summaries came from the fallback model, ` +
+            `not ${summarizer.model}; the primary model is failing. Re-measure it or switch LLM_MODEL.`,
+        );
+      }
+    },
   });
-
-  if (succeeded === 0 && failed > 0) {
-    // A summary failure is deliberately fail-open, so a provider that rejects
-    // every request (an expired key, a changed contract) otherwise shows up only
-    // as per-paper warnings and the feed keeps publishing without new summaries.
-    // The scheduled workflow greps for "attempt(s) failed this run" to fail the
-    // run after publishing; keep that phrase when rewording.
-    logger.error(
-      `All ${failed} paper summary attempt(s) failed this run; no summary was generated. ` +
-        `Check the provider configuration (${summarizer.providerName}, ${summarizer.model}).`,
-    );
-  }
-  logger.info(
-    `Paper summaries: ${succeeded} generated (${answeredByFallback} by fallback), ${failed} failed, ${current.size} current; ` +
-      `${linkedKeyPointCount} of ${keyPointCount} new key points linked to their source.`,
-  );
-  if (
-    answeredByFallback >= FALLBACK_WARNING_MINIMUM_COUNT &&
-    answeredByFallback > succeeded * FALLBACK_WARNING_SHARE
-  ) {
-    logger.warn(
-      `${answeredByFallback} of ${succeeded} paper summaries came from the fallback model, ` +
-        `not ${summarizer.model}; the primary model is failing. Re-measure it or switch LLM_MODEL.`,
-    );
-  }
-  return current;
+  return { summaries: current, work };
 }
 
 function collectPublicPaperSources(meetings: Meeting[]): PublicPaperSummarySource[] {
@@ -285,16 +300,8 @@ function collectPublicPaperSources(meetings: Meeting[]): PublicPaperSummarySourc
 }
 
 /**
- * Papers that need a model call, most important first. The order is the whole
- * scheduling policy, so it lives in one comparator:
- *
- * 1. latest sitting inside the window (current feed content) before the archive;
- * 2. nothing publishable before an upgrade of a text that is still shown;
- * 3. a hidden stale text before a paper that never had one;
- * 4. newest sitting, then newest source change, first.
- *
- * So the feed's current entries are covered first and spare capacity backfills the
- * archive, newest first — there is no separate backfill mode.
+ * Papers that need a model call, most important first, by the shared policy
+ * (`compareLlmWorkPriority`); ties go to the newest source change.
  */
 function selectSummaryCandidates(
   paperSources: PublicPaperSummarySource[],
@@ -310,18 +317,16 @@ function selectSummaryCandidates(
     if (isCurrent && !options.regenerate) continue;
     candidates.push({
       ...paperSource,
-      essential: paperSource.latestSittingTime >= options.windowStart,
-      upgrade: isPublished,
-      replacesHiddenSummary: !!cached && !isPublished,
+      ...classifyLlmWork({
+        latestSittingTime: paperSource.latestSittingTime,
+        windowStart: options.windowStart,
+        isPublished,
+        hasStoredOutput: !!cached,
+      }),
     });
   }
   return candidates.sort(
-    (a, b) =>
-      Number(b.essential) - Number(a.essential) ||
-      Number(a.upgrade) - Number(b.upgrade) ||
-      Number(b.replacesHiddenSummary) - Number(a.replacesHiddenSummary) ||
-      b.latestSittingTime - a.latestSittingTime ||
-      b.sourceTimestamp - a.sourceTimestamp,
+    (a, b) => compareLlmWorkPriority(a, b) || b.sourceTimestamp - a.sourceTimestamp,
   );
 }
 

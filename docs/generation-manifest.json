@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "completedAt": "2026-11-09T19:00:08.191Z",
+  "completedAt": "2026-12-25T09:49:25.445Z",
   "fullReconciliationAt": "2026-11-09T19:00:08.191Z",
   "artifacts": [
     "index.html",
@@ -19,7 +19,12 @@
     "paper-submitters.json",
     "paper-relations.json",
     "paper-similar.json",
+    "paper-orte.json",
+    "orte.geojson",
+    "schemas/paper-orte.schema.json",
+    "schemas/orte.schema.json",
     "summaries/",
+    "locations/",
     "sitzungsvorschau.xml",
     "digests/meetings/"
   ]

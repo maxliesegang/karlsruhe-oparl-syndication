@@ -73,10 +73,26 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
   {
     path: 'paper-orte.json',
     description:
-      'Orte je Vorlage (Straßen, Adressen, Einrichtungen) mit Geometrie und Fundstelle. ' +
+      'Orte je Vorlage (Straßen, Adressen, Einrichtungen) mit Name, Art und Fundstelle. „coverage“ zeigt den Bewertungsstand je Vorlage. ' +
       '"basis" sagt, ob ein Sprachmodell den Ort als betroffen eingestuft hat ("model") oder ' +
-      'der Titel ihn nennt ("title"); keine Gewähr für Vollständigkeit. Geometrie aus ' +
-      'OpenStreetMap (© OpenStreetMap contributors, ODbL). Schlüssel ist der Dateiname unter papers/.',
+      'der Titel ihn nennt ("title"); keine Gewähr für Vollständigkeit. Aus OpenStreetMap ' +
+      '(© OpenStreetMap contributors, ODbL). Schlüssel ist der Dateiname unter papers/.',
+  },
+  {
+    path: 'orte.geojson',
+    description:
+      'GeoJSON FeatureCollection mit einem Feature pro Ort aus paper-orte.json. Die Orts-ID steht in feature.id. ' +
+      '"precision" in paper-orte.json sagt, wofür sie steht: Punkt einer Adresse oder ' +
+      'Einrichtung, Linie einer Straße oder Ersatzpunkt einer Fläche. ' +
+      '© OpenStreetMap contributors, ODbL.',
+  },
+  {
+    path: 'schemas/paper-orte.schema.json',
+    description: 'JSON Schema für Ortszuordnungen und Bewertungsstand (Draft 2020-12).',
+  },
+  {
+    path: 'schemas/orte.schema.json',
+    description: 'JSON Schema für die GeoJSON-Datei mit den Orten (Draft 2020-12).',
   },
   {
     path: 'locations/papers/',

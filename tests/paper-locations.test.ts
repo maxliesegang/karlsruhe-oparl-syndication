@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import {
   createPaperLocationExtractor,
   LocationAttachment,
+  isJudgeableLocation,
   maskLocationBoilerplate,
 } from '../src/paper-locations.js';
 import { GazetteerPlace, LocationGazetteer } from '../src/location-gazetteer.js';
@@ -207,4 +208,88 @@ it("treats places in a faction's own motion text as primary, but not in the repl
     extract(paper('Beschilderung', 'Beschlussvorlage'), [attachment(text, 'Antrag')]).locations[0]
       .relevance,
   ).toBe('mentioned');
+});
+
+const file = (id: number, name: string, text: string): LocationAttachment => ({
+  file: { id: `https://ris/files/${id}`, name } as OParlFile,
+  text,
+  current: true,
+});
+const judgeableNames = (result: ReturnType<typeof extract>) =>
+  result.locations.filter(isJudgeableLocation).map(({ name }) => name);
+
+it('keeps an annex the own document never points into away from the model', () => {
+  const result = extract(paper('Vergabe Elektroinstallation'), [
+    file(1, 'Beschlussvorlage', 'Umbau der Ladeinfrastruktur in der Bismarckstraße.'),
+    file(2, 'Anlage 1', 'Firma Muster, Fettweisstraße, Karlsruhe.'),
+  ]);
+  expect(judgeableNames(result)).toEqual(['Bismarckstraße']);
+  // Still extracted, for the audit, with its source saying why it is not sent.
+  expect(result.locations.find(({ name }) => name === 'Fettweisstraße')?.sources).toEqual([
+    'background',
+  ]);
+});
+
+it('sends an annex the own document refers to for its content', () => {
+  for (const reference of [
+    'Die Maßnahmen sind in der Anlage 1 aufgeführt.',
+    'Eine Übersicht der Standorte ist angehängt (Anlage 3).',
+    'Gesamtkosten siehe Anlage.',
+  ]) {
+    const result = extract(paper('Verwendung der Fördermittel'), [
+      file(1, 'Beschlussvorlage', reference),
+      file(2, 'Anlage 1_Maßnahmen', 'Sanierung Heinz-Barth-Schule, Neubau Waldenserschule.'),
+    ]);
+    expect(judgeableNames(result).sort()).toEqual(['Heinz-Barth-Schule', 'Waldenserschule']);
+  }
+});
+
+it('does not take the closing attachment list or a PV-Anlage for a reference', () => {
+  const result = extract(paper('Vergabe'), [
+    file(1, 'Beschlussvorlage', 'Bau einer PV-Anlage. Anlagen Anlage 1: Lageplan'),
+    file(2, 'Anlage 1: Lageplan', 'Lindenplatz'),
+  ]);
+  expect(judgeableNames(result)).toEqual([]);
+});
+
+it('treats unlabelled files as the own document when none is recognised', () => {
+  const result = extract(paper('Trägerwechsel'), [
+    file(1, 'Offenlage_MRZ', 'Der Verein zieht in die Bismarckstraße.'),
+    file(2, 'Anlage Finanzplan', 'Lindenplatz'),
+  ]);
+  expect(judgeableNames(result)).toEqual(['Bismarckstraße']);
+});
+
+it('reads an Änderungs-/Ergänzungsantrag as the motion itself', () => {
+  const result = extract(paper('Rückbau von Spielanlagen', 'Antrag'), [
+    file(1, 'Änderungs-/Ergänzungsantrag', 'Der Spielplatz am Lindenplatz bleibt erhalten.'),
+  ]);
+  expect(result.locations[0]).toMatchObject({ name: 'Lindenplatz', sources: ['motion'] });
+});
+
+it('rejects generic POI names but keeps a qualified Forum name', () => {
+  const extractPOIs = createPaperLocationExtractor({
+    ...catalogue,
+    places: ['Forum', 'Mensa', 'Pavillon', 'Forum St. Stephan'].map((name) => ({
+      ...street(name),
+      kind: 'building',
+    })),
+  });
+  for (const title of [
+    'Druckkostenzuschuss an Forum Ludwig Marum',
+    'Resolution für das Forum Recht',
+    'Mensa am Schulzentrum Neureut',
+    'Mensa des Markgrafen-Gymnasiums',
+    'Festival-Pavillon',
+  ]) {
+    expect(extractPOIs(paper(title), []).locations.filter(isJudgeableLocation)).toEqual([]);
+  }
+  expect(
+    extractPOIs(paper('Aufstockung'), [
+      attachment('Ein eingeschossiger Pavillon'),
+    ]).locations.filter(isJudgeableLocation),
+  ).toEqual([]);
+  expect(extractPOIs(paper('Umbau Forum St. Stephan'), []).locations.map((l) => l.name)).toEqual([
+    'Forum St. Stephan',
+  ]);
 });

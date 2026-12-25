@@ -1,3 +1,4 @@
+import { findPage, PAGE_MARKER } from '../../document-pages.js';
 import { attachmentDocumentPriority } from '../../paper-attachment-priority.js';
 import { PaperSummaryKeyPointSource } from '../../types/index.js';
 
@@ -25,9 +26,6 @@ export interface KeyPointSourceDocument {
   name?: string;
   text: string;
 }
-
-/** pdf-parse appends `-- N of M --` on its own line after each page's text. */
-const PAGE_MARKER = /^-- (\d+) of (\d+) --$/gm;
 
 /** Shorter quotes match too much by accident ("die Verwaltung empfiehlt"). */
 const MINIMUM_QUOTE_WORDS = 5;
@@ -135,21 +133,6 @@ function toSource(
         ? `${passage.slice(0, MAXIMUM_STORED_QUOTE_CHARACTERS).replace(/\s+\S*$/, '')} …`
         : passage,
   };
-}
-
-/**
- * The page holding `offset`. pdf-parse closes each page with its own marker, so
- * the first marker after the offset names the page; text after the last marker
- * is on the last page. Reading the number rather than counting markers keeps a
- * text with a missing marker from shifting every later page.
- */
-function findPage(text: string, offset: number): number | undefined {
-  let lastPage: number | undefined;
-  for (const marker of text.matchAll(PAGE_MARKER)) {
-    if (marker.index! >= offset) return Number(marker[1]);
-    lastPage = Number(marker[2]);
-  }
-  return lastPage;
 }
 
 /**

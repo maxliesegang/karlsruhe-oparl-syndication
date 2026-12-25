@@ -44,18 +44,44 @@ Similarity uses original attachment text, with substantive documents ahead of an
 
 Both files are linked from the generated landing page. They are data indexes for viewers; Atom entries retain their existing content. Offline quality tools are `npm run audit:similarity`, `npm run review:similarity`, and `npm run compare:similarity`; the comparison preserves original labels and records assistant judgments separately from human review.
 
-### Places (`paper-orte.json`)
+### Places for map viewers
 
-Every generation publishes the streets, addresses and facilities each paper is about, for map viewers:
+Use both files from one repository revision. Contract **v4** replaces the development geometry dictionary with a standalone [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) FeatureCollection. Check `version` in both files before joining. Ignore additional fields and tolerate missing artifacts in older checkouts. A change to `classifierVersion` indicates revised matching or publication rules and requires no new parser.
 
-`{ version: 1, license, attribution, places: { "<placeId>": { name, kind, precision, geometry } }, papers: { "<id>": [ { place, basis, quote, file? } ] } }`
+| File | Contents | JSON Schema 2020-12 |
+| --- | --- | --- |
+| [paper-orte.json](docs/paper-orte.json) | Paper links, excerpts, place descriptions and coverage for every paper | [Index schema](docs/schemas/paper-orte.schema.json) |
+| [orte.geojson](docs/orte.geojson) | One Feature per published place, with the same name, kind and precision in `properties` | [FeatureCollection schema](docs/schemas/orte.schema.json) |
 
-- `basis: "model"`: a language model judged the place affected by the paper, choosing only among places the extractor found in its title and attachments (papers dated 2026 or later). `basis: "title"`: the paper's own title names the place; this is all that is published for papers no model has judged.
-- `quote` is the text passage the place was found in; `file` names `file-contents/<file>.txt` when it came from an attachment.
-- `precision` says what the geometry stands for: an `address` or `site` point, an `extent` (a street as a line) or a `representative` point for a larger area. Streets are not pins.
-- Geometry comes from OpenStreetMap: © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). The place catalogue is committed as `data/location-gazetteer.json.gz` and refreshed with `npm run locations:gazetteer`; the scheduled run does not download it.
+For a list, load only the index. Use the basename of `papers/<id>.json` as the key. An absent `papers[id]` means no published links. To draw a map, join each link's `place` to `Feature.id`. Place IDs are opaque and can change when the catalogue is refreshed. Build a reverse index locally if needed.
 
-Coverage is incomplete by design: ambiguous names (`Hauptstraße` exists in several Stadtteile), junctions and places missing from OpenStreetMap are left out rather than guessed. `npm run audit:locations` reports what the index contains.
+```js
+const id = '54129';
+const links = index.papers[id] ?? [];
+const labels = links.map(link => index.places[link.place].name);
+const status = index.coverage[id]?.status;
+const byId = new Map(collection.features.map(feature => [feature.id, feature]));
+const features = links.map(link => byId.get(link.place)).filter(Boolean);
+```
+
+- `basis: "model"` means the model classified a resolved candidate as affected. `basis: "title"` means the title supplied the evidence. Neither guarantees a precise area of impact.
+- Display `quote` as plain text. When `file` is present the excerpt comes from `file-contents/<file>.txt`. Optional `page` is the one-based PDF page containing the match, derived from extraction markers. With no file, the excerpt comes from the title.
+- Positions are WGS 84 longitude and latitude. `precision` describes the geometry. A point may locate an address (`address`), a facility (`site`) or represent a larger feature (`representative`). An `extent` can cover a whole street, even when only a segment is affected. Support LineString and MultiLineString. The schema also allows polygons.
+- Both data files carry `license` and `attribution` for the derived OpenStreetMap data. Display © OpenStreetMap contributors with the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) attribution.
+
+| `coverage[id].status` | Meaning |
+| --- | --- |
+| `no-candidates` | No eligible location in the available text. Missing text and unresolved names can also produce this status. |
+| `title-only` | Only title candidates. No model request needed. |
+| `pending` | Model work is possible but no cached judgment exists. |
+| `stale` | A cached judgment exists but is unusable for this run. |
+| `judged` | A current judgment was applied. Zero affected places is a valid result. |
+
+While pending or stale, only qualifying title matches are published. Optional `truncated: true` means more than 30 eligible candidates compete for the model input. It applies even when the judgment is still pending. Missing links never prove that a paper has no local effect. Generic POI names and ambiguous station names can be withheld. Junctions, partial street names and missing catalogue entries limit coverage.
+
+The extractor reads titles, current substantive documents and referenced annexes. The model can only select candidates from this set. The committed catalogue in `data/location-gazetteer.json.gz` is refreshed separately via `npm run locations:gazetteer`. Scheduled runs prioritize recent sittings and fill archive gaps as budget permits.
+
+Run `npm run audit:locations` offline to compare the historical publication flags and today's index on identical labelled candidates. These provisional assistant labels omit undiscovered places and cannot measure full-document recall. Add `-- --publish` to regenerate the two local files and their schemas from cached data. Only an explicit `--judge` enables paid requests in this audit.
 
 ## Local Development
 

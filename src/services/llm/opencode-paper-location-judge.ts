@@ -20,8 +20,13 @@ export interface OpenCodePaperLocationJudgeOptions {
   fetch?: typeof globalThis.fetch;
 }
 
-/** The answer is a short list; the rest is headroom for a reasoning preamble. */
-const MAX_OUTPUT_TOKENS = 4000;
+/**
+ * A runaway guard, not a budget, as for the summaries: the answer is a short list,
+ * but the reasoning preamble counts against the cap, and a model cut off while
+ * reasoning returns nothing — indistinguishable from an empty response, so it costs
+ * three attempts plus the fallback. Only generated tokens are billed.
+ */
+const MAX_OUTPUT_TOKENS = 16000;
 /** Same provider behaviour as the summaries: an empty 200 is worth re-requesting. */
 const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
 

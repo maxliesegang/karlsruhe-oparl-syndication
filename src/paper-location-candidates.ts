@@ -36,6 +36,11 @@ const GENERIC_NAMES = new Set([
   'grundschule',
   'gemeinschaftsschule',
   'gewerbeschule',
+  // Forum Recht, school cafeterias and a building described as a pavilion all
+  // resolved to unrelated, uniquely named POIs. Keep qualified names eligible.
+  'forum',
+  'mensa',
+  'pavillon',
 ]);
 const WORD = '[\\p{L}\\p{N}]';
 

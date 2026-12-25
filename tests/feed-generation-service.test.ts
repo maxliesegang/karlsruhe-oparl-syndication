@@ -15,7 +15,11 @@ const mocks = vi.hoisted(() => ({
   writeFilteredFeeds: vi.fn().mockResolvedValue([]),
   writeLandingPage: vi.fn(),
   updatePaperDistrictIndex: vi.fn().mockResolvedValue({ version: 2, districts: [], papers: {} }),
-  updatePaperSummaries: vi.fn().mockResolvedValue(new Map()),
+  runSummariesCurrent: vi.fn(),
+  runSummariesArchive: vi.fn(),
+  runLocationsCurrent: vi.fn(),
+  runLocationsArchive: vi.fn(),
+  preparePaperSummaries: vi.fn(),
   updateMeetingDigests: vi.fn().mockResolvedValue([]),
   writeMeetingDigestFeed: vi.fn().mockResolvedValue({ items: [] }),
   createPaperDistrictResolver: vi.fn().mockReturnValue(() => []),
@@ -28,8 +32,11 @@ const mocks = vi.hoisted(() => ({
   writePaperSimilarityIndex: vi.fn(),
   readLocationGazetteer: vi.fn().mockResolvedValue({ version: 3, sources: {}, places: [] }),
   buildPaperLocationSources: vi.fn().mockReturnValue([]),
-  updatePaperLocationJudgments: vi.fn().mockResolvedValue(new Map()),
-  buildPaperLocationIndex: vi.fn().mockReturnValue({ version: 1, places: {}, papers: {} }),
+  preparePaperLocationJudgments: vi.fn(),
+  buildPaperLocationIndex: vi.fn().mockReturnValue({
+    index: { version: 4, places: {}, papers: {}, coverage: {} },
+    geometry: { version: 4, type: 'FeatureCollection', features: [] },
+  }),
   writePaperLocationIndex: vi.fn(),
   resolveMissingConsultationPapers: vi.fn(),
   writeJsonToDocs: vi.fn(),
@@ -110,13 +117,14 @@ vi.mock('../src/location-gazetteer.js', () => ({
 
 vi.mock('../src/services/paper-location-index-service.js', () => ({
   PAPER_LOCATION_INDEX_FILE_NAME: 'paper-orte.json',
+  PLACE_GEOMETRY_FILE_NAME: 'orte.geojson',
   buildPaperLocationSources: mocks.buildPaperLocationSources,
   buildPaperLocationIndex: mocks.buildPaperLocationIndex,
   writePaperLocationIndex: mocks.writePaperLocationIndex,
 }));
 
 vi.mock('../src/services/paper-location-judgment-service.js', () => ({
-  updatePaperLocationJudgments: mocks.updatePaperLocationJudgments,
+  preparePaperLocationJudgments: mocks.preparePaperLocationJudgments,
 }));
 
 vi.mock('../src/services/agenda-item-record-service.js', () => ({
@@ -124,7 +132,7 @@ vi.mock('../src/services/agenda-item-record-service.js', () => ({
 }));
 
 vi.mock('../src/services/paper-summary-service.js', () => ({
-  updatePaperSummaries: mocks.updatePaperSummaries,
+  preparePaperSummaries: mocks.preparePaperSummaries,
 }));
 
 vi.mock('../src/docs-files.js', () => ({
@@ -143,6 +151,14 @@ import { LlmRunBudget } from '../src/llm-budget.js';
 describe('generation service cache handling', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.preparePaperSummaries.mockImplementation(() => ({
+      summaries: new Map(),
+      work: { runCurrent: mocks.runSummariesCurrent, runArchive: mocks.runSummariesArchive },
+    }));
+    mocks.preparePaperLocationJudgments.mockImplementation(() => ({
+      judgments: new Map(),
+      work: { runCurrent: mocks.runLocationsCurrent, runArchive: mocks.runLocationsArchive },
+    }));
   });
 
   it('loads the archive and ignores incremental cursors for a requested full reconciliation', async () => {
@@ -168,7 +184,7 @@ describe('generation service cache handling', () => {
 
     const extractionOrder = mocks.waitForPendingExtractions.mock.invocationCallOrder[0];
     const districtUpdateOrder = mocks.updatePaperDistrictIndex.mock.invocationCallOrder[0];
-    const summaryUpdateOrder = mocks.updatePaperSummaries.mock.invocationCallOrder[0];
+    const summaryUpdateOrder = mocks.runSummariesArchive.mock.invocationCallOrder[0];
     const recordBuildOrder = mocks.buildAgendaItemRecords.mock.invocationCallOrder[0];
 
     expect(extractionOrder).toBeLessThan(districtUpdateOrder);
@@ -223,14 +239,25 @@ describe('generation service cache handling', () => {
     const gazetteer = await mocks.readLocationGazetteer.mock.results[0].value;
     const sources = mocks.buildPaperLocationSources.mock.results[0].value;
     expect(mocks.buildPaperLocationSources).toHaveBeenCalledOnce();
-    expect(mocks.updatePaperLocationJudgments).toHaveBeenCalledWith(sources, { enabled: false });
-    const judgments = await mocks.updatePaperLocationJudgments.mock.results[0].value;
+    expect(mocks.preparePaperLocationJudgments).toHaveBeenCalledWith(sources, {
+      enabled: false,
+      budget: expect.any(Object),
+    });
+    const { judgments } = mocks.preparePaperLocationJudgments.mock.results[0].value;
     expect(mocks.buildPaperLocationIndex).toHaveBeenCalledWith(sources, judgments, gazetteer);
     expect(mocks.writePaperLocationIndex).toHaveBeenCalledWith(
       mocks.buildPaperLocationIndex.mock.results[0].value,
     );
     const manifest = mocks.writeJsonToDocs.mock.calls[0][0] as { artifacts: string[] };
-    expect(manifest.artifacts).toEqual(expect.arrayContaining(['paper-orte.json', 'locations/']));
+    expect(manifest.artifacts).toEqual(
+      expect.arrayContaining([
+        'paper-orte.json',
+        'orte.geojson',
+        'schemas/paper-orte.schema.json',
+        'schemas/orte.schema.json',
+        'locations/',
+      ]),
+    );
   });
 
   it('generates the landing page from the feeds this run actually wrote', async () => {
@@ -258,7 +285,7 @@ describe('generation service cache handling', () => {
     // regenerates docs/ to check an unrelated artifact.
     await runFeedGeneration({ generateSummaries: false });
 
-    expect(mocks.updatePaperSummaries).toHaveBeenCalledWith(
+    expect(mocks.preparePaperSummaries).toHaveBeenCalledWith(
       [],
       expect.objectContaining({ enabled: false }),
     );
@@ -267,21 +294,48 @@ describe('generation service cache handling', () => {
   it('leaves the configured summary setting alone when the run does not override it', async () => {
     await runFeedGeneration();
 
-    expect(mocks.updatePaperSummaries).toHaveBeenCalledWith(
+    expect(mocks.preparePaperSummaries).toHaveBeenCalledWith(
       [],
       expect.objectContaining({ enabled: undefined }),
     );
   });
 
-  it('gives summaries and previews one shared LLM budget', async () => {
+  it('gives every LLM step one shared budget and serves all current work before any archive work', async () => {
     await runFeedGeneration();
 
-    const summaryBudget = mocks.updatePaperSummaries.mock.calls[0][1].budget;
+    const summaryBudget = mocks.preparePaperSummaries.mock.calls[0][1].budget;
     const digestBudget = mocks.updateMeetingDigests.mock.calls[0][2].budget;
-    // The same instance: previews get what the summaries left of the time and quota,
-    // not a fresh budget of their own.
+    const locationBudget = mocks.preparePaperLocationJudgments.mock.calls[0][1].budget;
+    // The same instance: each step gets what the earlier ones left of the time and
+    // quota, not a fresh budget of its own.
     expect(summaryBudget).toBeInstanceOf(LlmRunBudget);
     expect(digestBudget).toBe(summaryBudget);
+    expect(locationBudget).toBe(summaryBudget);
+    // A large or slow summary backfill must not use up the time the previews and the
+    // current place judgments need.
+    const order = [
+      mocks.runSummariesCurrent,
+      mocks.updateMeetingDigests,
+      mocks.runLocationsCurrent,
+      mocks.runSummariesArchive,
+      mocks.runLocationsArchive,
+    ].map((mock) => mock.mock.invocationCallOrder[0]);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // Previews are composed from the summaries the current phase certified.
+    expect(mocks.updateMeetingDigests.mock.calls[0][1]).toBe(
+      mocks.preparePaperSummaries.mock.results[0].value.summaries,
+    );
+  });
+
+  it('keeps publishing when an LLM phase throws', async () => {
+    mocks.runSummariesCurrent.mockRejectedValueOnce(new Error('provider down'));
+    mocks.runLocationsArchive.mockRejectedValueOnce(new Error('provider down'));
+
+    await runFeedGeneration();
+
+    expect(mocks.runLocationsCurrent).toHaveBeenCalledOnce();
+    expect(mocks.writePaperLocationIndex).toHaveBeenCalledOnce();
+    expect(mocks.buildAgendaFeed).toHaveBeenCalledOnce();
   });
 
   it('skips the fetch and PDF extraction and keeps the reconciliation checkpoint for an archive-only run', async () => {

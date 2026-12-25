@@ -1,20 +1,30 @@
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
+import { latestValidDate } from '../dates.js';
 import { canonicalStringify, recordBasename } from '../docs-files.js';
 import { isSubstantiveDocumentName } from '../karlsruhe-districts.js';
+import { LlmRunBudget } from '../llm-budget.js';
+import {
+  classifyLlmWork,
+  compareLlmWorkPriority,
+  createLlmStepWork,
+  LlmStepWork,
+  NO_LLM_WORK,
+  PrioritizedLlmWorkItem,
+  runLlmStepWork,
+} from '../llm-work-queue.js';
 import { logger } from '../logger.js';
-import { ExtractedPaperLocation, isJudgeableLocation } from '../paper-locations.js';
+import { selectLocationCandidates } from '../locations/selection.js';
+import { ExtractedPaperLocation } from '../paper-locations.js';
+import { isPublishablePromptVersion } from '../prompt-versions.js';
 import { stores } from '../store/index.js';
-import { PaperLocationJudgment } from '../types/index.js';
+import { Paper, PaperLocationJudgment } from '../types/index.js';
 import { OpenCodePaperLocationJudge } from './llm/opencode-paper-location-judge.js';
 import { PaperLocationCandidateInput, PaperLocationJudge } from './llm/paper-location-judge.js';
 import { findTemplateAbstract } from './paper-document-template.js';
 import { PaperLocationSource } from './paper-location-index-service.js';
 
-/** Same cutoff as the summaries: older papers publish title evidence only. */
-const LOCATION_JUDGMENT_START = Date.UTC(2026, 0, 1);
-/** Enough for the multi-site papers seen (19 sites in the playground removal list). */
-const MAXIMUM_CANDIDATES = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const MAXIMUM_ABSTRACT_CHARACTERS = 2000;
 const MAXIMUM_QUOTE_CHARACTERS = 360;
 
@@ -41,23 +51,16 @@ export interface PaperLocationJudgmentInput {
 
 /**
  * Exactly what the model sees, hashed. Generic timestamps are not part of it, so a
- * re-fetched paper with unchanged text and candidates is never judged twice.
+ * re-fetched paper with unchanged text and candidates is never judged twice. Nor is
+ * the prompt version, as for the summaries: whether an older version may still be
+ * published is decided by the minimum version, not by a changed hash.
  */
-export function buildPaperLocationJudgmentInput(
-  { paper, attachments, extraction }: PaperLocationSource,
-  promptVersion: string,
-): PaperLocationJudgmentInput | undefined {
-  const locations = extraction.locations
-    .filter(isJudgeableLocation)
-    .sort(
-      (a, b) =>
-        Number(b.relevance === 'primary') - Number(a.relevance === 'primary') ||
-        b.evidenceCount - a.evidenceCount ||
-        a.key.localeCompare(b.key, 'en'),
-    )
-    .slice(0, MAXIMUM_CANDIDATES)
-    // Stable ids across runs for an unchanged candidate set, independent of ranking ties.
-    .sort((a, b) => a.key.localeCompare(b.key, 'en'));
+export function buildPaperLocationJudgmentInput({
+  paper,
+  attachments,
+  extraction,
+}: PaperLocationSource): PaperLocationJudgmentInput | undefined {
+  const { candidates: locations } = selectLocationCandidates(extraction.locations);
   if (locations.length === 0) return undefined;
 
   const keysById = new Map<string, string>();
@@ -86,7 +89,7 @@ export function buildPaperLocationJudgmentInput(
   const heading = paper.name ?? '';
   return {
     sourceHash: createHash('sha256')
-      .update(canonicalStringify({ promptVersion, heading, contextText, candidates }))
+      .update(canonicalStringify({ heading, contextText, candidates }))
       .digest('hex'),
     heading,
     contextText,
@@ -99,57 +102,95 @@ export interface PaperLocationJudgmentUpdateOptions {
   enabled?: boolean;
   apiKey?: string;
   promptVersion?: string;
+  /** Oldest prompt version still publishable; see `isPublishablePromptVersion`. */
+  minimumPromptVersion?: string;
   maximumItems?: number;
   concurrency?: number;
+  /** Papers whose latest sitting is within this many days are judged first. */
+  windowDays?: number;
+  /**
+   * The run's shared LLM budget (see `LlmRunBudget`). Papers in the window are
+   * essential; archive papers run only on spare quota. Without one the step is
+   * unlimited, which is what tests want.
+   */
+  budget?: LlmRunBudget;
   judge?: PaperLocationJudge;
   now?: () => Date;
 }
 
+interface JudgmentCandidate extends PrioritizedLlmWorkItem {
+  source: PaperLocationSource;
+  input: PaperLocationJudgmentInput;
+}
+
 /**
- * Judge the candidate places of recent papers and return every judgment that
- * matches its current input. Fail-open per paper, like the summaries: a provider
- * failure leaves that paper on title evidence until a later run succeeds.
+ * Judge the candidate places of papers and return every publishable judgment:
+ * current input and a prompt version at or above the minimum. Scheduled exactly
+ * like the summaries — papers on a recent agenda first, then the archive on spare
+ * quota, newest first — and fail-open per paper: a provider failure leaves that
+ * paper on title evidence until a later run succeeds.
  */
 export async function updatePaperLocationJudgments(
   sources: PaperLocationSource[],
   options: PaperLocationJudgmentUpdateOptions = {},
 ): Promise<Map<string, PaperLocationJudgment>> {
+  const { judgments, work } = preparePaperLocationJudgments(sources, options);
+  await runLlmStepWork(work);
+  return judgments;
+}
+
+/**
+ * The step split for the run's two phases (see `LlmStepWork`): `judgments` holds
+ * the publishable judgments now and is updated in place as `work` generates more.
+ */
+export function preparePaperLocationJudgments(
+  sources: PaperLocationSource[],
+  options: PaperLocationJudgmentUpdateOptions = {},
+): { judgments: Map<string, PaperLocationJudgment>; work: LlmStepWork } {
   const promptVersion = options.promptVersion ?? config.locationJudgmentPromptVersion;
+  const minimumPromptVersion =
+    options.minimumPromptVersion ?? config.locationJudgmentMinimumPromptVersion;
   const maximumItems = options.maximumItems ?? config.locationJudgmentMaxItemsPerRun;
   const concurrency = options.concurrency ?? config.summaryConcurrency;
   const enabled = options.enabled ?? config.generateLlmSummaries;
   const apiKey = options.apiKey ?? config.llmApiKey;
+  const now = options.now?.() ?? new Date();
+  const windowDays = options.windowDays ?? config.summaryWindowDays;
+  const windowStart = now.getTime() - windowDays * DAY_MS;
 
   const current = new Map<string, PaperLocationJudgment>();
-  const pending: Array<{ source: PaperLocationSource; input: PaperLocationJudgmentInput }> = [];
+  const inputs: Array<{ source: PaperLocationSource; input: PaperLocationJudgmentInput }> = [];
   for (const source of sources) {
-    const input = buildPaperLocationJudgmentInput(source, promptVersion);
+    const input = buildPaperLocationJudgmentInput(source);
     if (!input) continue;
+    inputs.push({ source, input });
     const cached = stores.paperLocationJudgments.getById(source.paper.id);
-    if (cached?.sourceHash === input.sourceHash && cached.promptVersion === promptVersion)
+    if (
+      cached?.sourceHash === input.sourceHash &&
+      isPublishablePromptVersion(cached.promptVersion, promptVersion, minimumPromptVersion)
+    )
       current.set(source.paper.id, cached);
-    else if (Date.parse(source.paper.date) >= LOCATION_JUDGMENT_START)
-      pending.push({ source, input });
   }
 
   if (!enabled) {
     logger.info(`Location judgments disabled; using ${current.size} current cached judgment(s).`);
-    return current;
+    return { judgments: current, work: NO_LLM_WORK };
   }
   if (!apiKey && !options.judge) {
     logger.warn('Location judgments enabled but LLM_API_KEY is missing; skipping updates.');
-    return current;
+    return { judgments: current, work: NO_LLM_WORK };
   }
-  const candidates = pending
-    .sort(
-      (a, b) =>
-        b.source.paper.date.localeCompare(a.source.paper.date) ||
-        a.source.paper.id.localeCompare(b.source.paper.id, 'en'),
-    )
-    .slice(0, maximumItems);
+  if (maximumItems === 0) {
+    logger.info('LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN is 0; skipping location judgments.');
+    return { judgments: current, work: NO_LLM_WORK };
+  }
+  const candidates = selectJudgmentCandidates(inputs, current, promptVersion, windowStart).slice(
+    0,
+    maximumItems,
+  );
   if (candidates.length === 0) {
     logger.info('No location judgments need updating.');
-    return current;
+    return { judgments: current, work: NO_LLM_WORK };
   }
 
   const judge =
@@ -159,54 +200,101 @@ export async function updatePaperLocationJudgments(
       baseUrl: config.llmBaseUrl,
       model: config.llmModel,
       fallbackModel: config.llmFallbackModel,
-      timeoutMs: config.locationJudgmentRequestTimeoutMs,
+      timeoutMs: config.summaryRequestTimeoutMs,
     });
-  logger.info(`Judging places of up to ${candidates.length} paper(s)...`);
+  const essentialCount = candidates.filter(({ essential }) => essential).length;
+  logger.info(
+    `Judging places of up to ${candidates.length} paper(s) ` +
+      `(${essentialCount} within ${windowDays} days, ` +
+      `${candidates.length - essentialCount} archive backfill)...`,
+  );
   let succeeded = 0;
   let failed = 0;
-  for (let offset = 0; offset < candidates.length; offset += concurrency) {
-    await Promise.all(
-      candidates.slice(offset, offset + concurrency).map(async ({ source, input }) => {
-        try {
-          const generated = await judge.judge({
-            sessionId: `karlsruhe-locations-${recordBasename(source.paper.id)}`,
-            heading: input.heading,
-            contextText: input.contextText,
-            candidates: input.candidates,
-          });
-          const judgment: PaperLocationJudgment = {
-            id: source.paper.id,
-            sourceHash: input.sourceHash,
-            promptVersion,
-            provider: judge.providerName,
-            model: generated.model ?? judge.model,
-            generatedAt: (options.now?.() ?? new Date()).toISOString(),
-            places: Object.fromEntries(
-              Object.entries(generated.places).map(([id, role]) => [input.keysById.get(id)!, role]),
-            ),
-          };
-          stores.paperLocationJudgments.add(judgment);
-          current.set(source.paper.id, judgment);
-          succeeded++;
-        } catch (error) {
-          failed++;
-          logger.warn(
-            `Could not judge places of paper ${source.paper.id}; retrying next run.`,
-            error,
-          );
-        }
+  let answeredByFallback = 0;
+  const work = createLlmStepWork(candidates, {
+    label: 'location judgment',
+    concurrency,
+    budget: options.budget,
+    work: async ({ source, input }) => {
+      try {
+        const generated = await judge.judge({
+          sessionId: `karlsruhe-locations-${recordBasename(source.paper.id)}`,
+          heading: input.heading,
+          contextText: input.contextText,
+          candidates: input.candidates,
+        });
+        const judgment: PaperLocationJudgment = {
+          id: source.paper.id,
+          sourceHash: input.sourceHash,
+          promptVersion,
+          provider: judge.providerName,
+          model: generated.model ?? judge.model,
+          generatedAt: now.toISOString(),
+          places: Object.fromEntries(
+            Object.entries(generated.places).map(([id, role]) => [input.keysById.get(id)!, role]),
+          ),
+        };
+        stores.paperLocationJudgments.add(judgment);
+        current.set(source.paper.id, judgment);
+        succeeded++;
+        if (judgment.model !== judge.model) answeredByFallback++;
+      } catch (error) {
+        failed++;
+        logger.warn(
+          `Could not judge places of paper ${source.paper.id}; retrying next run.`,
+          error,
+        );
+      }
+    },
+    report: () => {
+      if (succeeded === 0 && failed > 0) {
+        // The scheduled workflow greps for "attempt(s) failed this run"; keep the phrase.
+        logger.error(
+          `All ${failed} location judgment attempt(s) failed this run; no judgment was generated. ` +
+            `Check the provider configuration (${judge.providerName}, ${judge.model}).`,
+        );
+      }
+      logger.info(
+        `Location judgments: ${succeeded} generated (${answeredByFallback} by fallback), ` +
+          `${failed} failed, ${current.size} current.`,
+      );
+    },
+  });
+  return { judgments: current, work };
+}
+
+/** Papers that need a model call, most important first, by the shared policy (`compareLlmWorkPriority`). */
+function selectJudgmentCandidates(
+  inputs: Array<{ source: PaperLocationSource; input: PaperLocationJudgmentInput }>,
+  publishable: ReadonlyMap<string, PaperLocationJudgment>,
+  promptVersion: string,
+  windowStart: number,
+): JudgmentCandidate[] {
+  const candidates: JudgmentCandidate[] = [];
+  for (const { source, input } of inputs) {
+    const cached = stores.paperLocationJudgments.getById(source.paper.id);
+    const isPublished = publishable.has(source.paper.id);
+    if (isPublished && cached?.promptVersion === promptVersion) continue;
+    candidates.push({
+      source,
+      input,
+      ...classifyLlmWork({
+        latestSittingTime: latestSittingTimeOf(source.paper),
+        windowStart,
+        isPublished,
+        hasStoredOutput: !!cached,
       }),
-    );
+    });
   }
-  if (succeeded === 0 && failed > 0) {
-    // The scheduled workflow greps for "attempt(s) failed this run"; keep the phrase.
-    logger.error(
-      `All ${failed} location judgment attempt(s) failed this run; no judgment was generated. ` +
-        `Check the provider configuration (${judge.providerName}, ${judge.model}).`,
-    );
-  }
-  logger.info(
-    `Location judgments: ${succeeded} generated, ${failed} failed, ${current.size} current.`,
+  return candidates.sort(
+    (a, b) =>
+      compareLlmWorkPriority(a, b) || a.source.paper.id.localeCompare(b.source.paper.id, 'en'),
   );
-  return current;
+}
+
+function latestSittingTimeOf(paper: Paper): number {
+  const sittings = (paper.consultation ?? []).map(
+    ({ meeting }) => meeting && stores.meetings.getById(meeting)?.start,
+  );
+  return (latestValidDate(...sittings) ?? latestValidDate(paper.date))?.getTime() ?? 0;
 }
