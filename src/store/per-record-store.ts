@@ -137,10 +137,14 @@ export abstract class PerRecordStore<T extends { id: string }> extends BaseStore
         return JSON.parse(raw) as T;
       });
       for (const item of records) {
+        // Tombstones archived before `add` handled them. Left out of the store, their
+        // files are orphans, which the next persist unlinks.
+        if ((item as T & { deleted?: boolean }).deleted) continue;
         this.itemsById.set(item.id, item);
         this.onItemLoad(item);
       }
-      this.persistedRecordCount = this.itemsById.size;
+      // Files on disk, not records kept: the sweep guard compares against this.
+      this.persistedRecordCount = records.length;
       logger.info(`Loaded ${this.itemsById.size} records from ${this.recordDirectoryName}/`);
       return;
     }

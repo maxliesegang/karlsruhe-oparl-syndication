@@ -54,6 +54,7 @@ vi.mock('../src/store/index.js', () => ({
       getAll: vi.fn().mockReturnValue([]),
     },
     papers: { getIncrementalSyncStart: vi.fn() },
+    consultations: { removeResolved: vi.fn().mockReturnValue(0) },
     fileContents: { waitForPendingExtractions: mocks.waitForPendingExtractions },
   },
 }));

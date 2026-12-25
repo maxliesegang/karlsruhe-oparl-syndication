@@ -137,7 +137,9 @@ const DATA_ARTIFACTS: readonly DataArtifact[] = [
   },
   {
     path: 'consultations.json',
-    description: 'Beratungsfolgen, die Tagesordnungspunkte mit Vorlagen verbinden.',
+    description:
+      'Nur Beratungen, deren Vorlage nicht im Archiv liegt, meist weil die API sie nicht ' +
+      'herausgibt. Alle übrigen stehen unter consultation in papers/<id>.json.',
   },
   {
     path: 'organizations.json',

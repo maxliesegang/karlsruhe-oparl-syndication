@@ -241,6 +241,12 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
     buildPaperLocationIndex(locationSources, locationJudgments, gazetteer),
   );
   await buildAndWriteFeeds(paperSummaries, districtIndex, submitterIndex, meetingDigests);
+  const resolvedCount = stores.consultations.removeResolved(
+    (id) => stores.papers.getPaperByConsultationId(id) !== undefined,
+  );
+  if (resolvedCount > 0) {
+    logger.info(`Dropped ${resolvedCount} cached consultation(s) their papers now carry`);
+  }
   await stores.saveToDisk();
   logger.info('Saved store data to disk');
 

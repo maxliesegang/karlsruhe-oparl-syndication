@@ -127,6 +127,23 @@ describe('PerRecordStore deletion and orphan cleanup', () => {
     expect(store.getById('https://ris/records/200')).toBeUndefined();
   });
 
+  it('skips a tombstone already on disk and unlinks its file on the next persist', async () => {
+    const dir = path.join(tmpDir, 'recs');
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, '100.json'), canonicalStringify(rec('100')));
+    await fs.writeFile(
+      path.join(dir, '200.json'),
+      canonicalStringify({ ...rec('200'), deleted: true }),
+    );
+
+    const store = new TestPerRecordStore(tmpDir);
+    await store.loadFromDisk();
+    expect(store.getAll().map((item) => item.id)).toEqual(['https://ris/records/100']);
+
+    await store.saveToDisk();
+    expect(await readRecordsDir()).toEqual(['100.json']);
+  });
+
   it('removes orphan *.json files with no in-store record, leaving other files alone', async () => {
     const store = new TestPerRecordStore(tmpDir);
     store.add(rec('100'));
