@@ -1,8 +1,9 @@
 name: Feed Generation
 
 # The whole pipeline in one job: fetch → enrich → LLM (time-budgeted) → render →
-# commit. There is no separate backfill: capacity a run has left over after the
-# recent papers summarizes the archive, newest first.
+# commit. Summarizing papers older than SUMMARY_BACKFILL_DAYS is off by default: set the repository variable
+# SUMMARY_ARCHIVE_BACKFILL to "true" to use spare capacity for it in every run, or
+# tick the box when starting a single run by hand.
 on:
   schedule:
     # Every 4 h at an odd minute: GitHub delays crons on the full hour by hours
@@ -18,6 +19,10 @@ on:
         description: 'Minutes this run may spend on LLM work (time cap)'
         required: true
         default: '45'
+      archive_backfill:
+        description: 'Also summarize papers older than 1000 days in this run'
+        type: boolean
+        default: false
 
 # This is the only workflow that writes to main. Runs queue instead of overlapping;
 # queued, not cancelled, so no run is lost.
@@ -62,6 +67,7 @@ jobs:
         SUMMARY_MAX_ITEMS_PER_RUN: ${{ inputs.max_items || '100' }}
         LLM_BUDGET_MINUTES: ${{ inputs.llm_budget_minutes || '45' }}
         GENERATE_LLM_SUMMARIES: 'true'
+        SUMMARY_ARCHIVE_BACKFILL: ${{ inputs.archive_backfill || vars.SUMMARY_ARCHIVE_BACKFILL || 'false' }}
         LLM_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
 
     # Rejects a malformed, empty or unexpectedly shrunken feed before it can be

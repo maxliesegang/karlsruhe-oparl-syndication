@@ -154,6 +154,8 @@ All options can be set via environment variables or a `.env` file at the repo ro
 | `SUMMARY_REQUEST_TIMEOUT_MS`                   | `900000`                         | Per-request timeout (hang protection only)           |
 | `LLM_BUDGET_MINUTES`                           | `45`                             | Wall-clock LLM budget per run, shared by all steps   |
 | `SUMMARY_WINDOW_DAYS`                          | `400`                            | Latest sitting this recent → summarized first        |
+| `SUMMARY_BACKFILL_DAYS`                        | `1000`                           | Summarize papers whose latest sitting is this recent |
+| `SUMMARY_ARCHIVE_BACKFILL`                     | `false`                          | Also summarize papers older than that               |
 | `SUMMARY_MINIMUM_PROMPT_VERSION`               | `paper-de-v7`                    | Oldest prompt version still published                |
 | `LLM_ARCHIVE_MARGIN_PERCENT`                   | `10`                             | Margin of the archive's linear quota pacing line     |
 | `REQUEST_DELAY`                                | `1000`                           | Delay between API requests (ms)                      |
@@ -174,10 +176,12 @@ Papers reference auxiliary PDF files. When `EXTRACT_PDF_TEXT=true`, recent files
 
 When `GENERATE_LLM_SUMMARIES=true`, public agenda items whose paper has extracted attachment
 text receive a concise German summary. Papers whose latest sitting is within `SUMMARY_WINDOW_DAYS`
-(400) come first; capacity a run has left over backfills older papers, newest first, while the
+(400) come first. Capacity a run has left over goes to papers within `SUMMARY_BACKFILL_DAYS` (1000),
+or of any age with `SUMMARY_ARCHIVE_BACKFILL=true`, newest first, while the
 OpenCode account's weekly and monthly usage is below an even spread over the window
-(`LLM_ARCHIVE_MARGIN_PERCENT`). Summaries are generated once per
-paper, reused across agenda items and stored as canonical per-record JSON under
+(`LLM_ARCHIVE_MARGIN_PERCENT`). For the scheduled workflow, set the switch as a repository variable,
+or tick the box when starting a single run by hand. While it is off, older papers keep the
+summaries they have. Summaries are generated once per paper, reused across agenda items and stored as canonical per-record JSON under
 `docs/summaries/papers/` ([JSON Schema](docs/schemas/paper-summary.schema.json)).
 
 Cache validity is based on a SHA-256 hash of the paper metadata and current extracted text.

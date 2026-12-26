@@ -75,6 +75,13 @@ export interface PaperSummaryUpdateOptions {
   /** Papers whose latest sitting is within this many days are summarized first. */
   windowDays?: number;
   /**
+   * Also fill and upgrade papers older than `backfillDays`. An old paper whose summary
+   * went stale is refreshed either way, and so are papers named in `paperIds`.
+   */
+  archiveBackfill?: boolean;
+  /** How far back papers are filled and upgraded while `archiveBackfill` is off. */
+  backfillDays?: number;
+  /**
    * The run's shared LLM budget: time and account quota (see `LlmRunBudget`). Papers
    * in the window are essential; archive papers run only on spare quota. Without
    * one the step is unlimited, which is what tests and targeted runs want.
@@ -164,11 +171,28 @@ export function preparePaperSummaries(
       fallbackModel: config.llmFallbackModel,
       timeoutMs: config.summaryRequestTimeoutMs,
     });
-  const candidates = selectSummaryCandidates(paperSources, current, {
+  const allCandidates = selectSummaryCandidates(paperSources, current, {
     promptVersion,
     windowStart,
     regenerate: options.regenerate === true,
-  }).slice(0, maximumItems);
+  });
+  const archiveBackfill =
+    options.paperIds !== undefined || (options.archiveBackfill ?? config.summaryArchiveBackfill);
+  const backfillDays = options.backfillDays ?? config.summaryBackfillDays;
+  const backfillStart = now.getTime() - backfillDays * DAY_MS;
+  const eligible = archiveBackfill
+    ? allCandidates
+    : allCandidates.filter(
+        ({ essential, replacesHidden, latestSittingTime }) =>
+          essential || replacesHidden || latestSittingTime >= backfillStart,
+      );
+  if (eligible.length < allCandidates.length) {
+    logger.info(
+      `Archive backfill is off; ${allCandidates.length - eligible.length} paper(s) ` +
+        `older than ${backfillDays} days skipped.`,
+    );
+  }
+  const candidates = eligible.slice(0, maximumItems);
 
   if (candidates.length === 0) {
     logger.info('No paper summaries need updating.');

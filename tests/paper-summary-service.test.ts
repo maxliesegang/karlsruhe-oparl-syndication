@@ -8,6 +8,7 @@ import { stores } from '../src/store/index.js';
 import { Meeting, OParlFile, Paper } from '../src/types/index.js';
 
 const originalExtractPdfText = config.extractPdfText;
+const originalArchiveBackfill = config.summaryArchiveBackfill;
 
 const file: OParlFile = {
   id: 'https://example.test/files/summary-1',
@@ -134,6 +135,8 @@ describe('paper summary service', () => {
   beforeEach(() => {
     stores.clear();
     config.extractPdfText = false;
+    // Fixed sitting dates leave the window as real time passes.
+    config.summaryArchiveBackfill = true;
     stores.papers.add(structuredClone(paper));
     addCurrentText('Die Verwaltung schlägt einen Umbau für 2 Millionen Euro vor.');
   });
@@ -141,6 +144,7 @@ describe('paper summary service', () => {
   afterEach(() => {
     stores.clear();
     config.extractPdfText = originalExtractPdfText;
+    config.summaryArchiveBackfill = originalArchiveBackfill;
   });
 
   it('generates once and reuses a content-addressed summary', async () => {
@@ -259,6 +263,46 @@ describe('paper summary service', () => {
     const second = await updatePaperSummaries([meeting, archiveMeeting], options);
     expect(summarize).toHaveBeenCalledTimes(2);
     expect(second.has(archivePaperId)).toBe(true);
+  });
+
+  it('leaves the archive alone while backfill is off, except for a summary gone stale', async () => {
+    const archiveMeeting = addArchivePaper({
+      paperDate: '2024-01-01',
+      sittingStart: '2024-03-01T10:00:00Z',
+    });
+    const summarize = vi.fn().mockResolvedValue({ summary: 'Zusammenfassung.', keyPoints: [] });
+    const run = (options: { backfillDays?: number; promptVersion?: string; only?: string } = {}) =>
+      updatePaperSummaries([meeting, archiveMeeting], {
+        enabled: true,
+        summarizer: { providerName: 'test-provider', model: 'test-model', summarize },
+        promptVersion: options.promptVersion ?? 'test-v1',
+        minimumPromptVersion: 'test-v1',
+        maximumItems: 10,
+        maximumInputCharacters: 100_000,
+        concurrency: 1,
+        now: () => new Date('2026-08-02T00:00:00Z'),
+        archiveBackfill: false,
+        backfillDays: options.backfillDays ?? 800,
+        ...(options.only ? { paperIds: new Set([options.only]) } : {}),
+      });
+
+    expect([...(await run()).keys()]).toEqual([paper.id]);
+
+    // A paper asked for by name is summarized regardless of the switch.
+    expect((await run({ only: archivePaperId })).size).toBe(1);
+
+    // A prompt bump upgrades the current paper; the archive keeps showing its old text.
+    const upgraded = await run({ promptVersion: 'test-v2' });
+    expect(upgraded.get(paper.id)?.promptVersion).toBe('test-v2');
+    expect(upgraded.get(archivePaperId)?.promptVersion).toBe('test-v1');
+
+    addCurrentText('Die Verwaltung schlägt nun einen Umbau für 3 Millionen Euro vor.');
+    const refreshed = await run({ promptVersion: 'test-v2' });
+    expect(refreshed.get(archivePaperId)?.promptVersion).toBe('test-v2');
+
+    // The sitting is 884 days back: inside a longer reach it counts as open work.
+    const reached = await run({ backfillDays: 1000, promptVersion: 'test-v3' });
+    expect(reached.get(archivePaperId)?.promptVersion).toBe('test-v3');
   });
 
   it('pauses archive backfill, not current papers, when account usage leaves no room', async () => {

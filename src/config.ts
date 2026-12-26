@@ -108,6 +108,16 @@ export const config = {
   // because v5 stated one sitting's outcome on every other sitting's entry and v6
   // still opened in decision voice from the scheduling table; v8 only shortened.
   summaryMinimumPromptVersion: process.env.SUMMARY_MINIMUM_PROMPT_VERSION || 'paper-de-v7',
+  // Summarize papers of any age. Off: papers whose latest sitting is older than
+  // `summaryBackfillDays` keep the summaries they have, but get no new ones and no
+  // prompt upgrades.
+  summaryArchiveBackfill: process.env.SUMMARY_ARCHIVE_BACKFILL === 'true',
+  // Separate from the window below, which exempts papers from quota pacing: at 1000
+  // days a prompt bump would spend more than a month's quota before new papers.
+  summaryBackfillDays: parsePositiveInteger(
+    'SUMMARY_BACKFILL_DAYS',
+    process.env.SUMMARY_BACKFILL_DAYS || '1000',
+  ),
   // Papers whose latest sitting is at most this many days old are summarized first;
   // older ones only with capacity a run has left over. Measured from the sitting,
   // not the paper date, so an old Vorlage back on the agenda counts as current.
