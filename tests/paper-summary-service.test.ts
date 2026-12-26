@@ -1,14 +1,18 @@
+import { buildPaperSubmitterIndex } from '../src/services/paper-submitter-index-service.js';
+import { runLlmEnrichment } from '../src/services/llm/orchestrator.js';
+import { resolveProvider } from '../src/services/llm/models.js';
+import { completion } from './llm-completion.js';
+import { LlmTaskMetrics } from '../src/services/llm/metrics.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../src/config.js';
 import { logger } from '../src/logger.js';
-import { PaperSummarizer } from '../src/services/llm/paper-summarizer.js';
-import { LlmRunBudget } from '../src/llm-budget.js';
+import { PaperSummarizer } from '../src/services/llm/tasks/paper-summarizer.js';
+import { LlmRunBudget } from '../src/services/llm/budget.js';
 import { updatePaperSummaries } from '../src/services/paper-summary-service.js';
 import { stores } from '../src/store/index.js';
 import { Meeting, OParlFile, Paper } from '../src/types/index.js';
 
 const originalExtractPdfText = config.extractPdfText;
-const originalArchiveBackfill = config.summaryArchiveBackfill;
 
 const file: OParlFile = {
   id: 'https://example.test/files/summary-1',
@@ -88,7 +92,7 @@ function addCurrentText(text: string): void {
 
 const archivePaperId = 'https://example.test/papers/summary-archive';
 
-/** A second public paper, consulted at one sitting, sharing the main paper's file. */
+/** A second public paper, consulted at one sitting, with its own dated attachment. */
 function addArchivePaper({
   paperDate,
   sittingStart,
@@ -101,6 +105,7 @@ function addArchivePaper({
   const archiveMeetingId = 'https://example.test/meetings/summary-archive';
   stores.papers.add({
     ...structuredClone(paper),
+    auxiliaryFile: [{ ...file, id: file.id + '-archive', date: paperDate, modified: paperDate }],
     id: archivePaperId,
     name: 'Sanierung der Stadthalle',
     reference: '2024/7',
@@ -113,6 +118,12 @@ function addArchivePaper({
         meeting: archiveMeetingId,
       },
     ],
+  });
+  stores.fileContents.add({
+    ...stores.fileContents.getById(file.id)!,
+    id: file.id + '-archive',
+    fileModified: paperDate,
+    lastModifiedExtractedDate: paperDate,
   });
   return {
     ...structuredClone(meeting),
@@ -135,8 +146,6 @@ describe('paper summary service', () => {
   beforeEach(() => {
     stores.clear();
     config.extractPdfText = false;
-    // Fixed sitting dates leave the window as real time passes.
-    config.summaryArchiveBackfill = true;
     stores.papers.add(structuredClone(paper));
     addCurrentText('Die Verwaltung schlägt einen Umbau für 2 Millionen Euro vor.');
   });
@@ -144,10 +153,78 @@ describe('paper summary service', () => {
   afterEach(() => {
     stores.clear();
     config.extractPdfText = originalExtractPdfText;
-    config.summaryArchiveBackfill = originalArchiveBackfill;
   });
 
-  it('generates once and reuses a content-addressed summary', async () => {
+  it('resumes weekly previews after the day preview and summaries spend the shared cap', async () => {
+    const original = { ...config };
+    const sessions: string[] = [];
+    const week = addArchivePaper({ paperDate: '2019-01-01', sittingStart: '2026-08-07T10:00:00Z' });
+    const input = {
+      meetings: [week, meeting],
+      locationSources: stores.papers.getAll().map((paper) => ({
+        paper,
+        attachments: [],
+        extraction: {
+          sourceHash: 'test',
+          titleCandidates: [],
+          locations: [],
+          selectedFiles: [],
+          skippedFiles: [],
+        },
+      })),
+      relationIndex: { version: 1 as const, papers: {} },
+      districtIndex: { version: 5 as const, classifierVersion: 5, districts: [], papers: {} },
+      submitterIndex: buildPaperSubmitterIndex(),
+      enabled: true,
+    };
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-07-31T12:00:00Z'));
+    Object.assign(config, {
+      llmProvider: 'opencode',
+      llmApiKey: 'test',
+      generateMeetingDigests: true,
+      llmMaxRequestsPerRun: 3,
+    });
+    const usage = vi
+      .spyOn(resolveProvider(), 'readUsage')
+      .mockResolvedValue({ windows: [{ id: 'burst', type: 'burst', usagePercent: 0 }] });
+    vi.stubGlobal('fetch', async (_input: unknown, init: RequestInit) => {
+      const session = new Headers(init.headers).get('x-opencode-session')!;
+      sessions.push(session);
+      return completion(
+        JSON.stringify(
+          session.startsWith('karlsruhe-paper-')
+            ? { summary: 'Die Vorlage betrifft den Marktplatz.', keyPoints: [] }
+            : {
+                overview: 'Die Sitzung behandelt den Umbau.',
+                highlights: ['TOP 1: Umbau des Marktplatzes.'],
+              },
+        ),
+      );
+    });
+    try {
+      const first = await runLlmEnrichment(input);
+      expect(sessions).toEqual([
+        'karlsruhe-paper-summary-1',
+        'karlsruhe-meeting-summary-1-day',
+        'karlsruhe-paper-summary-archive',
+      ]);
+      expect(first.meetingDigests.map((item) => item.lead)).toEqual(['day']);
+      const second = await runLlmEnrichment(input);
+      expect(sessions.slice(3)).toEqual(['karlsruhe-meeting-summary-archive-week']);
+      expect(second.meetingDigests).toHaveLength(2);
+      await runLlmEnrichment(input);
+      expect(sessions).toHaveLength(4);
+      expect(usage).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+      usage.mockRestore();
+      Object.assign(config, original);
+    }
+  });
+
+  it('reuses a content-addressed summary across provider and model changes', async () => {
     const summarize = vi.fn().mockResolvedValue({
       summary: 'Die Verwaltung schlägt den Umbau des Marktplatzes vor.',
       keyPoints: ['Kosten: 2 Millionen Euro'],
@@ -168,7 +245,10 @@ describe('paper summary service', () => {
     };
 
     const generated = await updatePaperSummaries([meeting], options);
-    const reused = await updatePaperSummaries([meeting], options);
+    const reused = await updatePaperSummaries([meeting], {
+      ...options,
+      summarizer: { ...summarizer, providerName: 'another-provider', model: 'new-model' },
+    });
 
     expect(summarize).toHaveBeenCalledOnce();
     expect(generated.get(paper.id)).toMatchObject({
@@ -179,6 +259,64 @@ describe('paper summary service', () => {
     expect(reused.get(paper.id)).toEqual(generated.get(paper.id));
     expect(summarize.mock.calls[0]?.[0].contextText).toContain('BETEILIGTE GREMIEN');
     expect(summarize.mock.calls[0]?.[0].sessionId).toBe('karlsruhe-paper-summary-1');
+  });
+
+  it('defers a real chunked summary at the deadline without storing partial text or alarming', async () => {
+    addCurrentText('Weitere Ausführungen. '.repeat(65));
+    const deadline = new Date(Date.now() + 60000);
+    const metrics = new LlmTaskMetrics();
+    const fetch = vi.fn(async () => {
+      deadline.setTime(0);
+      return completion(
+        JSON.stringify({ summary: 'Die Vorlage betrifft den Marktplatz.', keyPoints: [] }),
+      );
+    });
+    const alarm = vi.spyOn(logger, 'error');
+    vi.stubGlobal('fetch', fetch);
+    try {
+      const current = await updatePaperSummaries([meeting], {
+        enabled: true,
+        apiKey: 'test',
+        maximumInputCharacters: 400,
+        metrics,
+        budget: new LlmRunBudget({ deadline }),
+      });
+      expect(fetch).toHaveBeenCalledOnce();
+      expect(current.size).toBe(0);
+      expect(stores.paperSummaries.getById(paper.id)).toBeUndefined();
+      expect(alarm).not.toHaveBeenCalled();
+      expect(metrics).toMatchObject({ succeeded: 0, failed: 0, deferred: 1, requests: 1 });
+    } finally {
+      vi.unstubAllGlobals();
+      alarm.mockRestore();
+    }
+  });
+
+  it('honors --model in the targeted CLI without trying a configured fallback', async () => {
+    const originalArgs = process.argv;
+    const originalKey = config.llmApiKey;
+    const load = vi.spyOn(stores, 'loadFromDisk').mockResolvedValue();
+    const meetings = vi.spyOn(stores.meetings, 'getAll').mockReturnValue([meeting]);
+    const save = vi.spyOn(stores.paperSummaries, 'saveToDisk').mockResolvedValue();
+    const models: string[] = [];
+    vi.stubGlobal('fetch', async (_input: unknown, init: RequestInit) => {
+      models.push(JSON.parse(String(init.body)).model);
+      return completion('');
+    });
+    try {
+      config.llmApiKey = 'test';
+      process.argv = ['node', 'summarize', '--paper', 'summary-1', '--model', 'chosen'];
+      await expect(import('../src/summarize-paper.js')).rejects.toThrow();
+      expect(models).toEqual(['chosen', 'chosen', 'chosen']);
+      expect(save).not.toHaveBeenCalled();
+    } finally {
+      process.argv = originalArgs;
+      config.llmApiKey = originalKey;
+      vi.unstubAllGlobals();
+      load.mockRestore();
+      meetings.mockRestore();
+      save.mockRestore();
+    }
   });
 
   it('sends one stable session id for every chunk and the corrective retry', async () => {
@@ -265,47 +403,19 @@ describe('paper summary service', () => {
     expect(second.has(archivePaperId)).toBe(true);
   });
 
-  it('leaves the archive alone while backfill is off, except for a summary gone stale', async () => {
-    const archiveMeeting = addArchivePaper({
-      paperDate: '2024-01-01',
-      sittingStart: '2024-03-01T10:00:00Z',
+  it('fills old papers without a historical cutoff', async () => {
+    const old = addArchivePaper({ paperDate: '2010-03-01', sittingStart: '2010-04-04T10:00:00Z' });
+    const summarize = vi
+      .fn()
+      .mockResolvedValue({ summary: 'Die Vorlage betrifft den Marktplatz.', keyPoints: [] });
+    const result = await updatePaperSummaries([old], {
+      enabled: true,
+      summarizer: { providerName: 'test', model: 'test', summarize },
     });
-    const summarize = vi.fn().mockResolvedValue({ summary: 'Zusammenfassung.', keyPoints: [] });
-    const run = (options: { backfillDays?: number; promptVersion?: string; only?: string } = {}) =>
-      updatePaperSummaries([meeting, archiveMeeting], {
-        enabled: true,
-        summarizer: { providerName: 'test-provider', model: 'test-model', summarize },
-        promptVersion: options.promptVersion ?? 'test-v1',
-        minimumPromptVersion: 'test-v1',
-        maximumItems: 10,
-        maximumInputCharacters: 100_000,
-        concurrency: 1,
-        now: () => new Date('2026-08-02T00:00:00Z'),
-        archiveBackfill: false,
-        backfillDays: options.backfillDays ?? 800,
-        ...(options.only ? { paperIds: new Set([options.only]) } : {}),
-      });
-
-    expect([...(await run()).keys()]).toEqual([paper.id]);
-
-    // A paper asked for by name is summarized regardless of the switch.
-    expect((await run({ only: archivePaperId })).size).toBe(1);
-
-    // A prompt bump upgrades the current paper; the archive keeps showing its old text.
-    const upgraded = await run({ promptVersion: 'test-v2' });
-    expect(upgraded.get(paper.id)?.promptVersion).toBe('test-v2');
-    expect(upgraded.get(archivePaperId)?.promptVersion).toBe('test-v1');
-
-    addCurrentText('Die Verwaltung schlägt nun einen Umbau für 3 Millionen Euro vor.');
-    const refreshed = await run({ promptVersion: 'test-v2' });
-    expect(refreshed.get(archivePaperId)?.promptVersion).toBe('test-v2');
-
-    // The sitting is 884 days back: inside a longer reach it counts as open work.
-    const reached = await run({ backfillDays: 1000, promptVersion: 'test-v3' });
-    expect(reached.get(archivePaperId)?.promptVersion).toBe('test-v3');
+    expect(result.has(archivePaperId)).toBe(true);
   });
 
-  it('pauses archive backfill, not current papers, when account usage leaves no room', async () => {
+  it('pauses all tiers when usage is unavailable', async () => {
     const archiveMeeting = addArchivePaper({
       paperDate: '2024-01-01',
       sittingStart: '2024-03-01T10:00:00Z',
@@ -323,15 +433,15 @@ describe('paper summary service', () => {
       budget: new LlmRunBudget({ readUsage: async () => undefined }),
     });
 
-    expect(summarize).toHaveBeenCalledOnce();
-    expect(current.has(paper.id)).toBe(true);
+    expect(summarize).not.toHaveBeenCalled();
+    expect(current.has(paper.id)).toBe(false);
     expect(current.has(archivePaperId)).toBe(false);
   });
 
   it('starts no request at all once a usage window is exhausted', async () => {
     const summarize = vi.fn().mockResolvedValue({ summary: 'Zusammenfassung.', keyPoints: [] });
     const readUsage = vi.fn().mockResolvedValue({
-      windows: [{ name: 'rolling', percent: 100, status: 'ok' }],
+      windows: [{ type: 'burst', id: 'rolling', usagePercent: 100 }],
     });
     await updatePaperSummaries([meeting], {
       enabled: true,

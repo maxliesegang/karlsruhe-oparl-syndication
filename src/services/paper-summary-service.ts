@@ -1,3 +1,6 @@
+import { classifyPaper, PaperRelevance } from './llm/relevance.js';
+import { runLlmStepWork } from './llm/work-planner.js';
+import { Tier } from './llm/priority.js';
 import { config } from '../config.js';
 import { atomicWriteFile, canonicalStringify, docsPath, recordBasename } from '../docs-files.js';
 import { logger } from '../logger.js';
@@ -15,19 +18,11 @@ import {
   PaperSummaryKeyPointSource,
 } from '../types/index.js';
 import { latestValidDate } from '../dates.js';
-import { LlmRunBudget } from '../llm-budget.js';
-import {
-  classifyLlmWork,
-  compareLlmWorkPriority,
-  createLlmStepWork,
-  LlmStepWork,
-  NO_LLM_WORK,
-  PrioritizedLlmWorkItem,
-  runLlmStepWork,
-} from '../llm-work-queue.js';
+import { createJob, Job, LlmStepWork, NO_LLM_WORK, WorkOptions } from './llm/work-queue.js';
 import { isPublishablePromptVersion } from '../prompt-versions.js';
-import { OpenCodePaperSummarizer } from './llm/opencode-paper-summarizer.js';
-import { PaperSummarizer } from './llm/paper-summarizer.js';
+import { createTaskClient } from './llm/client.js';
+import { LlmTaskMetrics } from './llm/metrics.js';
+import { JsonPaperSummarizer, PaperSummarizer } from './llm/tasks/paper-summarizer.js';
 import { findUngroundedNumericLiterals } from './llm/summary-grounding.js';
 import { findItemReferences } from './llm/summary-item-references.js';
 import { findKeyPointSource, KeyPointSourceDocument } from './llm/summary-key-point-sources.js';
@@ -37,8 +32,6 @@ import {
   PaperSummarySource,
   splitPaperSummarySource,
 } from './paper-summary-source.js';
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Share of a run's summaries the fallback model may write before the run warns.
@@ -60,49 +53,28 @@ const FALLBACK_WARNING_SHARE = 0.2;
 const THIN_SOURCE_MAXIMUM_CHARACTERS = 1000;
 const FALLBACK_WARNING_MINIMUM_COUNT = 3;
 
-export interface PaperSummaryUpdateOptions {
+export interface PaperSummaryUpdateOptions extends WorkOptions {
   enabled?: boolean;
   apiKey?: string;
   promptVersion?: string;
   maximumItems?: number;
   maximumInputCharacters?: number;
-  concurrency?: number;
   summarizer?: PaperSummarizer;
   /** Restrict generation to these exact OParl paper ids. */
   paperIds?: ReadonlySet<string>;
   /** Oldest prompt version still publishable; see `isPublishablePromptVersion`. */
   minimumPromptVersion?: string;
-  /** Papers whose latest sitting is within this many days are summarized first. */
-  windowDays?: number;
-  /**
-   * Also fill and upgrade papers older than `backfillDays`. An old paper whose summary
-   * went stale is refreshed either way, and so are papers named in `paperIds`.
-   */
-  archiveBackfill?: boolean;
-  /** How far back papers are filled and upgraded while `archiveBackfill` is off. */
-  backfillDays?: number;
-  /**
-   * The run's shared LLM budget: time and account quota (see `LlmRunBudget`). Papers
-   * in the window are essential; archive papers run only on spare quota. Without
-   * one the step is unlimited, which is what tests and targeted runs want.
-   */
-  budget?: LlmRunBudget;
-  /** Regenerate selected papers even when their content-addressed cache is current. */
-  regenerate?: boolean;
-  /** Propagate a provider failure to a targeted CLI instead of failing open. */
-  throwOnFailure?: boolean;
-  now?: () => Date;
+  relevance?: ReadonlyMap<string, PaperRelevance>;
+  metrics?: LlmTaskMetrics;
 }
 
 interface PublicPaperSummarySource {
   paper: Paper;
   source: PaperSummarySource;
-  sourceTimestamp: number;
+
   /** Start of the latest sitting that consults the paper; the paper date without one. */
   latestSittingTime: number;
 }
-
-type SummaryCandidate = PublicPaperSummarySource & PrioritizedLlmWorkItem;
 
 export async function writePaperSummarySchema(): Promise<void> {
   await atomicWriteFile(
@@ -122,22 +94,17 @@ export async function updatePaperSummaries(
   options: PaperSummaryUpdateOptions = {},
 ): Promise<Map<string, PaperSummary>> {
   const { summaries, work } = preparePaperSummaries(meetings, options);
-  await runLlmStepWork(work);
+  await runLlmStepWork(work, options);
   return summaries;
 }
 
-/**
- * The step split for the run's two phases (see `LlmStepWork`): `summaries` holds
- * the publishable summaries now and is updated in place as `work` generates more.
- */
+/** Publishable results are updated in place as the planner executes jobs. */
 export function preparePaperSummaries(
   meetings: Meeting[],
   options: PaperSummaryUpdateOptions = {},
 ): { summaries: Map<string, PaperSummary>; work: LlmStepWork } {
   const promptVersion = options.promptVersion ?? config.summaryPromptVersion;
-  const maximumItems = options.maximumItems ?? config.summaryMaxItemsPerRun;
   const maximumInputCharacters = options.maximumInputCharacters ?? config.summaryMaxInputCharacters;
-  const concurrency = options.concurrency ?? config.summaryConcurrency;
   const enabled = options.enabled ?? config.generateLlmSummaries;
   const apiKey = options.apiKey ?? config.llmApiKey;
   const paperSources = collectPublicPaperSources(meetings).filter(
@@ -145,10 +112,11 @@ export function preparePaperSummaries(
   );
   const minimumPromptVersion = options.minimumPromptVersion ?? config.summaryMinimumPromptVersion;
   const now = options.now?.() ?? new Date();
-  const windowDays = options.windowDays ?? config.summaryWindowDays;
-  const windowStart = now.getTime() - windowDays * DAY_MS;
   const current = collectPublishableSummaries(paperSources, promptVersion, minimumPromptVersion);
 
+  logger.info(
+    `paper-summary coverage: ${current.size} publishable, ${paperSources.filter(({ source }) => source.hasExtractedText).length} eligible of ${paperSources.length} papers.`,
+  );
   if (!enabled) {
     logger.info(`LLM summaries disabled; using ${current.size} current cached summary(s).`);
     return { summaries: current, work: NO_LLM_WORK };
@@ -157,116 +125,80 @@ export function preparePaperSummaries(
     logger.warn('LLM summaries enabled but LLM_API_KEY is missing; skipping summary updates.');
     return { summaries: current, work: NO_LLM_WORK };
   }
-  if (maximumItems === 0) {
-    logger.info('SUMMARY_MAX_ITEMS_PER_RUN is 0; skipping summary updates.');
-    return { summaries: current, work: NO_LLM_WORK };
-  }
-
-  const summarizer =
-    options.summarizer ??
-    new OpenCodePaperSummarizer({
-      apiKey,
-      baseUrl: config.llmBaseUrl,
-      model: config.llmModel,
-      fallbackModel: config.llmFallbackModel,
-      timeoutMs: config.summaryRequestTimeoutMs,
-    });
-  const allCandidates = selectSummaryCandidates(paperSources, current, {
-    promptVersion,
-    windowStart,
-    regenerate: options.regenerate === true,
-  });
-  const archiveBackfill =
-    options.paperIds !== undefined || (options.archiveBackfill ?? config.summaryArchiveBackfill);
-  const backfillDays = options.backfillDays ?? config.summaryBackfillDays;
-  const backfillStart = now.getTime() - backfillDays * DAY_MS;
-  const eligible = archiveBackfill
-    ? allCandidates
-    : allCandidates.filter(
-        ({ essential, replacesHidden, latestSittingTime }) =>
-          essential || replacesHidden || latestSittingTime >= backfillStart,
-      );
-  if (eligible.length < allCandidates.length) {
-    logger.info(
-      `Archive backfill is off; ${allCandidates.length - eligible.length} paper(s) ` +
-        `older than ${backfillDays} days skipped.`,
-    );
-  }
-  const candidates = eligible.slice(0, maximumItems);
-
-  if (candidates.length === 0) {
-    logger.info('No paper summaries need updating.');
-    return { summaries: current, work: NO_LLM_WORK };
-  }
-
-  const essentialCount = candidates.filter(({ essential }) => essential).length;
-  logger.info(
-    `Generating up to ${candidates.length} paper summary(s) ` +
-      `(${essentialCount} within ${windowDays} days, ` +
-      `${candidates.length - essentialCount} archive backfill)...`,
-  );
-  let succeeded = 0;
-  let failed = 0;
+  const metrics = options.metrics ?? new LlmTaskMetrics();
   let answeredByFallback = 0;
   let keyPointCount = 0;
   let linkedKeyPointCount = 0;
-  const work = createLlmStepWork(candidates, {
-    label: 'paper summary',
-    concurrency,
-    budget: options.budget,
-    work: async ({ paper, source }) => {
-      try {
-        const generated = await summarizeSource(
-          summarizer,
-          buildPaperSummarySessionId(paper),
-          source.heading,
-          source.contextText,
-          source.text,
-          maximumInputCharacters,
-        );
-        const summary: PaperSummary = {
-          id: paper.id,
-          sourceHash: source.sourceHash,
-          promptVersion,
-          // A summarizer that fell back to a second model reports the model
-          // that answered; otherwise its primary one is the right stamp.
-          provider: generated.provider ?? summarizer.providerName,
-          model: generated.model ?? summarizer.model,
-          summary: generated.summary,
-          ...withKeyPointSources(
-            source.text.length < THIN_SOURCE_MAXIMUM_CHARACTERS
-              ? { summary: generated.summary, keyPoints: [] }
-              : generated,
-            source.documents,
-          ),
-          generatedAt: now.toISOString(),
-        };
-        // Inside the try: a malformed answer costs one paper its summary, not the run.
-        assertPaperSummary(summary);
-        stores.paperSummaries.add(summary);
-        current.set(paper.id, summary);
-        succeeded++;
-        keyPointCount += summary.keyPoints.length;
-        linkedKeyPointCount += summary.keyPointSources?.filter(Boolean).length ?? 0;
-        if (summary.model !== summarizer.model) answeredByFallback++;
-      } catch (error) {
-        if (options.throwOnFailure) throw error;
-        failed++;
-        logger.warn(`Could not summarize paper ${paper.id}; retrying next run.`, error);
-      }
-    },
+  const clientFor = (tier: Tier) =>
+    options.summarizer ??
+    new JsonPaperSummarizer(createTaskClient('paper-summary', apiKey, options, tier));
+  const jobs: Job[] = [];
+  for (const { paper, source, latestSittingTime } of paperSources) {
+    if (!source.hasExtractedText) continue;
+    const cached = stores.paperSummaries.getById(paper.id);
+    const published = current.has(paper.id);
+    if (published && cached?.promptVersion === promptVersion && !options.regenerate) continue;
+    const rank = classifyPaper(
+      paper,
+      latestSittingTime,
+      now,
+      published,
+      !!cached,
+      options.relevance,
+    );
+    const job = createJob(
+      {
+        ...rank,
+        metrics,
+        task: 'paper-summary',
+        run: async () => {
+          const summarizer = clientFor(rank.tier);
+          const generated = await summarizeSource(
+            summarizer,
+            buildPaperSummarySessionId(paper),
+            source.heading,
+            source.contextText,
+            source.text,
+            maximumInputCharacters,
+          );
+          const summary: PaperSummary = {
+            id: paper.id,
+            sourceHash: source.sourceHash,
+            promptVersion,
+            // A summarizer that fell back to a second model reports the model
+            // that answered; otherwise its primary one is the right stamp.
+            provider: generated.provider ?? summarizer.providerName,
+            model: generated.model ?? summarizer.model,
+            summary: generated.summary,
+            ...withKeyPointSources(
+              source.text.length < THIN_SOURCE_MAXIMUM_CHARACTERS
+                ? { summary: generated.summary, keyPoints: [] }
+                : generated,
+              source.documents,
+            ),
+            generatedAt: now.toISOString(),
+          };
+
+          assertPaperSummary(summary);
+          stores.paperSummaries.add(summary);
+          current.set(paper.id, summary);
+
+          keyPointCount += summary.keyPoints.length;
+          linkedKeyPointCount += summary.keyPointSources?.filter(Boolean).length ?? 0;
+          if (summary.model !== summarizer.model) answeredByFallback++;
+        },
+      },
+      source.sourceHash,
+      promptVersion,
+      options,
+    );
+    if (job) jobs.push(job);
+  }
+  const work = {
+    jobs,
     report: () => {
-      if (succeeded === 0 && failed > 0) {
-        // A summary failure is deliberately fail-open, so a provider that rejects
-        // every request (an expired key, a changed contract) otherwise shows up only
-        // as per-paper warnings and the feed keeps publishing without new summaries.
-        // The scheduled workflow greps for "attempt(s) failed this run" to fail the
-        // run after publishing; keep that phrase when rewording.
-        logger.error(
-          `All ${failed} paper summary attempt(s) failed this run; no summary was generated. ` +
-            `Check the provider configuration (${summarizer.providerName}, ${summarizer.model}).`,
-        );
-      }
+      const { succeeded, failed } = metrics;
+      metrics.reportOutage('paper summary');
       logger.info(
         `Paper summaries: ${succeeded} generated (${answeredByFallback} by fallback), ${failed} failed, ${current.size} current; ` +
           `${linkedKeyPointCount} of ${keyPointCount} new key points linked to their source.`,
@@ -277,11 +209,11 @@ export function preparePaperSummaries(
       ) {
         logger.warn(
           `${answeredByFallback} of ${succeeded} paper summaries came from the fallback model, ` +
-            `not ${summarizer.model}; the primary model is failing. Re-measure it or switch LLM_MODEL.`,
+            `exceeding the warning threshold. Check the primary model.`,
         );
       }
     },
-  });
+  };
   return { summaries: current, work };
 }
 
@@ -322,50 +254,8 @@ function collectPublicPaperSources(meetings: Meeting[]): PublicPaperSummarySourc
         latestValidDate(...contexts.map((context) => context.meetingStart))?.getTime() ??
         latestValidDate(paper.date)?.getTime() ??
         0,
-      sourceTimestamp:
-        latestValidDate(
-          paper.modified,
-          paper.created,
-          paper.date,
-          ...contexts.flatMap((context) => [
-            context.agendaItemModified,
-            context.consultationModified,
-            context.meetingStart,
-          ]),
-        )?.getTime() ?? 0,
     };
   });
-}
-
-/**
- * Papers that need a model call, most important first, by the shared policy
- * (`compareLlmWorkPriority`); ties go to the newest source change.
- */
-function selectSummaryCandidates(
-  paperSources: PublicPaperSummarySource[],
-  publishable: Map<string, PaperSummary>,
-  options: { promptVersion: string; windowStart: number; regenerate: boolean },
-): SummaryCandidate[] {
-  const candidates: SummaryCandidate[] = [];
-  for (const paperSource of paperSources) {
-    if (!paperSource.source.hasExtractedText) continue;
-    const cached = stores.paperSummaries.getById(paperSource.paper.id);
-    const isPublished = publishable.has(paperSource.paper.id);
-    const isCurrent = isPublished && cached?.promptVersion === options.promptVersion;
-    if (isCurrent && !options.regenerate) continue;
-    candidates.push({
-      ...paperSource,
-      ...classifyLlmWork({
-        latestSittingTime: paperSource.latestSittingTime,
-        windowStart: options.windowStart,
-        isPublished,
-        hasStoredOutput: !!cached,
-      }),
-    });
-  }
-  return candidates.sort(
-    (a, b) => compareLlmWorkPriority(a, b) || b.sourceTimestamp - a.sourceTimestamp,
-  );
 }
 
 /**

@@ -1,3 +1,4 @@
+import { runLlmEnrichment } from './llm/orchestrator.js';
 import { stores } from '../store/index.js';
 import { buildAgendaFeed, writeFullFeed, writeRecentFeed } from '../feed.js';
 import { writeFilteredFeeds } from '../filtered-feeds.js';
@@ -11,8 +12,6 @@ import {
   updatePaperDistrictIndex,
   writePaperDistrictIndex,
 } from './paper-district-index-service.js';
-import { createLlmDeadline, LlmRunBudget } from '../llm-budget.js';
-import { fetchOpenCodeUsage } from './llm/opencode-usage.js';
 import { logger } from '../logger.js';
 import { resolveMissingConsultationPapers } from './consultation-resolution-service.js';
 import { readJsonFromDocs, writeJsonToDocs } from '../docs-files.js';
@@ -30,20 +29,17 @@ import {
   buildPaperSimilarityIndex,
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
-import { preparePaperSummaries, writePaperSummarySchema } from './paper-summary-service.js';
+import { writePaperSummarySchema } from './paper-summary-service.js';
 import { PAPER_SUMMARY_SCHEMA_FILE_NAME } from '../paper-summary-contract.js';
-import { NO_LLM_WORK } from '../llm-work-queue.js';
 import { LOCATION_SCHEMA_FILES } from '../locations/contract.js';
 import { readLocationGazetteer } from '../location-gazetteer.js';
 import {
   buildPaperLocationIndex,
   buildPaperLocationSources,
   PAPER_LOCATION_INDEX_FILE_NAME,
-  PaperLocationSource,
   PLACE_GEOMETRY_FILE_NAME,
   writePaperLocationIndex,
 } from './paper-location-index-service.js';
-import { preparePaperLocationJudgments } from './paper-location-judgment-service.js';
 import {
   PAPER_SUBMITTER_INDEX_FILE_NAME,
   PAPER_SUBMITTER_SCHEMA_FILE_NAME,
@@ -68,9 +64,8 @@ import {
 } from '../district-boundary-contract.js';
 import { PAPER_VOTE_INDEX_FILE_NAME, PAPER_VOTE_SCHEMA_FILE_NAME } from '../paper-vote-contract.js';
 import { updatePaperVoteIndex } from './paper-vote-index-service.js';
-import { updateMeetingDigests } from './meeting-digest-service.js';
 import { writeMeetingDigestFeed } from '../meeting-digest-feed.js';
-import { MeetingDigest, PaperLocationJudgment, PaperSummary } from '../types/index.js';
+import { MeetingDigest, PaperSummary } from '../types/index.js';
 
 interface GenerationManifest {
   version: number;
@@ -231,12 +226,13 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   // Refresh the enrichment before building feeds so changed papers and newly extracted
   // text are reflected in Stadtteil categories during the same generation run.
   await stores.fileContents.waitForPendingExtractions();
+  if (!options.skipFetch) await stores.fileContents.backfillHistoricalPdfs();
   const districtIndex = await updatePaperDistrictIndex();
   // Built once and used for the published artifact, the feeds and the meeting
   // previews, so a viewer reading docs/paper-submitters.json can never disagree
   // with a feed category or with what a preview names as the submitter.
   const submitterIndex = buildPaperSubmitterIndex();
-  // Published only; nothing in the feeds reads it yet.
+  // The planner uses direct relationships from this same run.
   const relationIndex = buildPaperRelationIndex();
   await writePaperRelationIndex(relationIndex);
   await writePaperSimilarityIndex(buildPaperSimilarityIndex(relationIndex));
@@ -252,12 +248,14 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
   // Extracted once and shared, so the published places are exactly the candidates
   // the model judged.
   const locationSources = buildPaperLocationSources(gazetteer);
-  const { paperSummaries, meetingDigests, locationJudgments } = await runLlmSteps(
+  const { paperSummaries, meetingDigests, locationJudgments } = await runLlmEnrichment({
+    meetings: stores.meetings.getAll(),
     locationSources,
+    relationIndex,
     districtIndex,
     submitterIndex,
-    options.generateSummaries,
-  );
+    enabled: options.generateSummaries,
+  });
   const locationArtifacts = buildPaperLocationIndex(locationSources, locationJudgments, gazetteer);
   await writePaperLocationIndex(locationArtifacts);
   // Published only: the feeds below keep using the text evidence of `districtIndex`.
@@ -328,91 +326,4 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
     'generation-manifest.json',
   );
   logger.info('Published generation manifest');
-}
-
-/**
- * Every LLM step of a run, under one budget and in two phases. First the current
- * work of each step — papers on an agenda inside the window, then the previews of
- * upcoming sittings, which are composed from exactly those summaries, then the
- * places of current papers — and only then the archive backfill of the paper steps.
- * So a slow provider or a large backfill can delay the archive, never a current
- * entry. Each step is fail-open: a failure costs its output, never the feed.
- */
-async function runLlmSteps(
-  locationSources: PaperLocationSource[],
-  districtIndex: PaperDistrictIndex,
-  submitterIndex: PaperSubmitterIndex,
-  generateSummaries: boolean | undefined,
-): Promise<{
-  paperSummaries: Map<string, PaperSummary>;
-  meetingDigests: MeetingDigest[];
-  locationJudgments: Map<string, PaperLocationJudgment>;
-}> {
-  const budget = createRunLlmBudget();
-  const summaries = failOpen(
-    () => preparePaperSummaries(stores.meetings.getAll(), { enabled: generateSummaries, budget }),
-    { summaries: new Map<string, PaperSummary>(), work: NO_LLM_WORK },
-    'Paper summary refresh failed; continuing without LLM summaries.',
-  );
-  await runFailOpen(summaries.work.runCurrent, 'Paper summary refresh failed.');
-
-  let meetingDigests: MeetingDigest[] = [];
-  try {
-    meetingDigests = await updateMeetingDigests(stores.meetings.getAll(), summaries.summaries, {
-      enabled: generateSummaries === false ? false : undefined,
-      budget,
-      resolvePaperDistricts: createPaperDistrictResolver(districtIndex),
-      resolvePaperSubmitters: createPaperSubmitterResolver(submitterIndex),
-    });
-  } catch (error) {
-    logger.warn('Meeting digest refresh failed; continuing without previews.', error);
-  }
-
-  const locations = failOpen(
-    () => preparePaperLocationJudgments(locationSources, { enabled: generateSummaries, budget }),
-    { judgments: new Map<string, PaperLocationJudgment>(), work: NO_LLM_WORK },
-    'Location judgment refresh failed; publishing title evidence only.',
-  );
-  await runFailOpen(locations.work.runCurrent, 'Location judgment refresh failed.');
-
-  await runFailOpen(summaries.work.runArchive, 'Paper summary backfill failed.');
-  await runFailOpen(locations.work.runArchive, 'Location judgment backfill failed.');
-  return {
-    paperSummaries: summaries.summaries,
-    meetingDigests,
-    locationJudgments: locations.judgments,
-  };
-}
-
-function failOpen<T>(prepare: () => T, fallback: T, message: string): T {
-  try {
-    return prepare();
-  } catch (error) {
-    logger.warn(message, error);
-    return fallback;
-  }
-}
-
-async function runFailOpen(run: () => Promise<void>, message: string): Promise<void> {
-  try {
-    await run();
-  } catch (error) {
-    logger.warn(message, error);
-  }
-}
-
-/**
- * One budget for every LLM step of this run (see `LlmRunBudget`): the time budget
- * starts now, and the account's quota is read from the OpenCode usage endpoint, only
- * once a step actually wants to send a request.
- */
-function createRunLlmBudget(): LlmRunBudget {
-  const apiKey = config.llmApiKey;
-  return new LlmRunBudget({
-    deadline: createLlmDeadline(config.llmBudgetMinutes),
-    readUsage: apiKey
-      ? () => fetchOpenCodeUsage({ apiKey, baseUrl: config.llmBaseUrl })
-      : undefined,
-    marginPercent: config.llmArchiveMarginPercent,
-  });
 }

@@ -2,10 +2,10 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { locationSchemas, validateLocationArtifacts } from '../src/locations/contract.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../src/config.js';
-import { LlmRunBudget } from '../src/llm-budget.js';
+import { LlmRunBudget } from '../src/services/llm/budget.js';
 import { LocationGazetteer } from '../src/location-gazetteer.js';
 import { logger } from '../src/logger.js';
-import { PaperLocationJudge } from '../src/services/llm/paper-location-judge.js';
+import { PaperLocationJudge } from '../src/services/llm/tasks/paper-location-judge.js';
 import {
   buildPaperLocationIndex,
   buildPaperLocationSources,
@@ -75,7 +75,7 @@ function addPaper(
   text: string,
   sittingStart?: string,
 ): Paper {
-  const attachment = file(id, 'Beschlussvorlage');
+  const attachment = { ...file(id, 'Beschlussvorlage'), date, modified: date };
   const paper: Paper = {
     id: `https://example.test/papers/${id}`,
     type: 'Paper',
@@ -142,7 +142,7 @@ const options = {
   minimumPromptVersion: 'test-v1',
   maximumItems: 10,
   concurrency: 1,
-  windowDays: 400,
+
   now: () => new Date('2026-08-01T00:00:00Z'),
 };
 
@@ -399,8 +399,10 @@ describe('paper location index', () => {
     addPaper('21', 'Konzerthaus', '2026-06-01', 'Umbau im Konzerthaus.');
     vi.spyOn(logger, 'info').mockImplementation(() => undefined);
     const judge = fakeJudge({ Konzerthaus: 'affected' });
-    // Unknown account usage pauses only work that is not essential.
-    const budget = new LlmRunBudget({ readUsage: async () => undefined });
+    // The burst limit permits horizon work but pauses the backlog.
+    const budget = new LlmRunBudget({
+      readUsage: async () => ({ windows: [{ type: 'burst', id: '5h', usagePercent: 65 }] }),
+    });
     const judgments = await updatePaperLocationJudgments(buildPaperLocationSources(gazetteer), {
       ...options,
       judge,

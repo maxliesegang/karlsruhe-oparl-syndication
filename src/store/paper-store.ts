@@ -56,6 +56,7 @@ export class PaperStore extends PerRecordStore<Paper> {
   }
 
   private reindex(paper: Paper): void {
+    for (const file of paper.auxiliaryFile ?? []) stores.fileContents.registerDocumentDate(file);
     this.consultationIndex.setReferences(
       paper.id,
       (paper.consultation ?? []).map((consultation) => consultation.id),

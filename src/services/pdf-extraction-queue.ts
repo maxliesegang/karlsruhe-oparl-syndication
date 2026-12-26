@@ -9,6 +9,7 @@ const BATCH_DELAY_MS = 1000;
 interface ExtractionItem {
   url: string;
   onSuccess: (text: string) => void;
+  onFailure?: () => void;
 }
 
 /**
@@ -21,18 +22,19 @@ class PdfExtractionQueue {
   private isProcessing = false;
 
   /** Adds an extraction task to the queue */
-  add(url: string, onSuccess: (text: string) => void): void {
+  add(url: string, onSuccess: (text: string) => void, onFailure?: () => void): boolean {
     if (this.queue.length >= MAX_QUEUED_EXTRACTIONS) {
       logger.warn(`Extraction queue full, skipping: ${url}`);
-      return;
+      return false;
     }
 
-    this.queue.push({ url, onSuccess });
+    this.queue.push({ url, onSuccess, onFailure });
     logger.debug(`Added PDF extraction to queue. Queue size: ${this.queue.length}`);
 
     if (!this.isProcessing) {
-      this.processQueue();
+      void this.processQueue();
     }
+    return true;
   }
 
   /** Waits for all pending extractions to complete */
@@ -58,22 +60,26 @@ class PdfExtractionQueue {
     const batch = this.queue.splice(0, MAX_CONCURRENT_EXTRACTIONS);
     logger.debug(`Processing ${batch.length} extractions. Remaining: ${this.queue.length}`);
 
-    const batchPromises = batch.map(({ url, onSuccess }) => this.extractOne(url, onSuccess));
+    const batchPromises = batch.map((item) => this.extractOne(item));
     await Promise.all(batchPromises);
 
     await delay(BATCH_DELAY_MS);
     await this.processQueue();
   }
 
-  private async extractOne(url: string, onSuccess: (text: string) => void): Promise<void> {
+  private async extractOne({ url, onSuccess, onFailure }: ExtractionItem): Promise<void> {
     const extraction = (async () => {
       logger.debug(`Extracting text from PDF: ${url}`);
-      const text = await pdfService.extractTextFromPdf(url);
+      const text = await pdfService.extractTextFromPdf(url).catch((error) => {
+        logger.warn('Could not finish PDF extraction.', error);
+        return undefined;
+      });
 
-      if (text) {
+      if (text?.trim()) {
         onSuccess(text);
         logger.debug(`Successfully extracted text from: ${url}`);
       } else {
+        onFailure?.();
         logger.debug(`Failed to extract text from: ${url}`);
       }
     })();

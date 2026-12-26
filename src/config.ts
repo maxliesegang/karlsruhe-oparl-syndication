@@ -78,6 +78,10 @@ export const config = {
   generateLlmSummaries: process.env.GENERATE_LLM_SUMMARIES === 'true',
 
   // LLM paper summaries. The default endpoint is OpenCode Go's OpenAI-compatible API.
+  llmProvider: process.env.LLM_PROVIDER || 'opencode',
+  summaryModel: process.env.SUMMARY_MODEL,
+  locationJudgmentModel: process.env.LOCATION_JUDGMENT_MODEL,
+  meetingDigestModel: process.env.MEETING_DIGEST_MODEL,
   llmApiKey: process.env.LLM_API_KEY || '',
   llmBaseUrl: parseAbsoluteUrl(
     'LLM_BASE_URL',
@@ -108,34 +112,38 @@ export const config = {
   // because v5 stated one sitting's outcome on every other sitting's entry and v6
   // still opened in decision voice from the scheduling table; v8 only shortened.
   summaryMinimumPromptVersion: process.env.SUMMARY_MINIMUM_PROMPT_VERSION || 'paper-de-v7',
-  // Summarize papers of any age. Off: papers whose latest sitting is older than
-  // `summaryBackfillDays` keep the summaries they have, but get no new ones and no
-  // prompt upgrades.
-  summaryArchiveBackfill: process.env.SUMMARY_ARCHIVE_BACKFILL === 'true',
-  // Separate from the window below, which exempts papers from quota pacing: at 1000
-  // days a prompt bump would spend more than a month's quota before new papers.
-  summaryBackfillDays: parsePositiveInteger(
-    'SUMMARY_BACKFILL_DAYS',
-    process.env.SUMMARY_BACKFILL_DAYS || '1000',
+  llmMaxRequestsPerRun: parseNonNegativeInteger(
+    'LLM_MAX_REQUESTS_PER_RUN',
+    process.env.LLM_MAX_REQUESTS_PER_RUN || '300',
   ),
-  // Papers whose latest sitting is at most this many days old are summarized first;
-  // older ones only with capacity a run has left over. Measured from the sitting,
-  // not the paper date, so an old Vorlage back on the agenda counts as current.
-  summaryWindowDays: parsePositiveInteger(
-    'SUMMARY_WINDOW_DAYS',
-    process.env.SUMMARY_WINDOW_DAYS || '400',
+  llmConcurrency: parsePositiveInteger('LLM_CONCURRENCY', process.env.LLM_CONCURRENCY || '2'),
+  llmImmediateDays: parsePositiveInteger(
+    'LLM_IMMEDIATE_DAYS',
+    process.env.LLM_IMMEDIATE_DAYS || '30',
   ),
-  // Safety margin, in percentage points, of the archive pacing line (see
-  // llm-budget.ts): weekly and monthly usage may reach (100 + m) x elapsed share - m,
-  // i.e. nothing right after a reset and everything just before the next one; the
-  // rolling 5 h window gets a flat 100 - m. Current papers are not paced.
-  llmArchiveMarginPercent: parseNonNegativeInteger(
-    'LLM_ARCHIVE_MARGIN_PERCENT',
-    process.env.LLM_ARCHIVE_MARGIN_PERCENT || '10',
-  ),
-  summaryMaxItemsPerRun: parseNonNegativeInteger(
-    'SUMMARY_MAX_ITEMS_PER_RUN',
-    process.env.SUMMARY_MAX_ITEMS_PER_RUN || '100',
+  llmHorizonYears: parsePositiveInteger('LLM_HORIZON_YEARS', process.env.LLM_HORIZON_YEARS || '5'),
+  llmMargins: {
+    immediate: parseIntegerAtLeast(
+      'LLM_IMMEDIATE_MARGIN_PERCENT',
+      process.env.LLM_IMMEDIATE_MARGIN_PERCENT || '-10',
+      -100,
+    ),
+    horizon: parseNonNegativeInteger(
+      'LLM_HORIZON_MARGIN_PERCENT',
+      process.env.LLM_HORIZON_MARGIN_PERCENT || '20',
+    ),
+    backlog: parseNonNegativeInteger(
+      'LLM_BACKLOG_MARGIN_PERCENT',
+      process.env.LLM_BACKLOG_MARGIN_PERCENT || '40',
+    ),
+    maintenance: parseNonNegativeInteger(
+      'LLM_MAINTENANCE_MARGIN_PERCENT',
+      process.env.LLM_MAINTENANCE_MARGIN_PERCENT || '60',
+    ),
+  },
+  pdfBackfillMaxItemsPerRun: parseNonNegativeInteger(
+    'PDF_BACKFILL_MAX_ITEMS_PER_RUN',
+    process.env.PDF_BACKFILL_MAX_ITEMS_PER_RUN || '100',
   ),
   // Not limited by the model's context window, and only by payoff and request
   // duration. Measured over the 356 papers dated 2026+ that carry extracted text: p90
@@ -151,15 +159,6 @@ export const config = {
     process.env.SUMMARY_MAX_INPUT_CHARS || '150000',
     10_000,
   ),
-  summaryConcurrency: parsePositiveInteger(
-    'SUMMARY_CONCURRENCY',
-    process.env.SUMMARY_CONCURRENCY || '2',
-  ),
-  // Wall-clock minutes one run may spend on LLM work (summaries, then meeting
-  // previews). Each step starts no new request after it; the rest waits for the next
-  // run. This bounds the run time; SUMMARY_MAX_ITEMS_PER_RUN bounds the cost. A
-  // normal scheduled run needs a few minutes, so 45 only matters on a bad day — a
-  // slow provider or a prompt bump that invalidates the cache.
   llmBudgetMinutes: parsePositiveInteger(
     'LLM_BUDGET_MINUTES',
     process.env.LLM_BUDGET_MINUTES || '45',
@@ -173,22 +172,12 @@ export const config = {
     process.env.SUMMARY_REQUEST_TIMEOUT_MS || '900000',
   ),
 
-  // Which named places a paper actually affects (docs/paper-orte.json). Runs with the
-  // summaries (GENERATE_LLM_SUMMARIES, same key, model, fallback and request timeout)
-  // under the run's shared LLM budget, after the summaries and meeting previews:
-  // papers whose latest sitting is inside summaryWindowDays first, the archive only
-  // on spare quota. The item cap bounds what one run pays for, like the summaries'.
   locationJudgmentPromptVersion: process.env.LOCATION_JUDGMENT_PROMPT_VERSION || 'location-de-v3',
   // Oldest prompt version whose judgments are still published; see
   // isPublishablePromptVersion. v2 is the floor because v1 split one measure's list
   // of sites arbitrarily between affected and context, which a map shows as wrong.
   locationJudgmentMinimumPromptVersion:
     process.env.LOCATION_JUDGMENT_MINIMUM_PROMPT_VERSION || 'location-de-v2',
-  locationJudgmentMaxItemsPerRun: parseNonNegativeInteger(
-    'LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN',
-    process.env.LOCATION_JUDGMENT_MAX_ITEMS_PER_RUN || '100',
-  ),
-
   // The monthly Stadtteil/stadtweit rollup spike's model budget, separate from
   // per-paper summaries and defaulting to a stronger model. There are ~90 rollup
   // calls a month against ~3,000 paper summaries, so the cost difference is
@@ -197,7 +186,7 @@ export const config = {
   // Stronger models on this endpoint are also far slower, so the timeout is its own
   // setting rather than a reuse of the summary one.
   //
-  // Meeting previews no longer read DIGEST_MODEL; they run on LLM_MODEL, because a
+  // Meeting previews default to LLM_MODEL and may override it with MEETING_DIGEST_MODEL. A
   // preview only rewrites a handful of already-grounded per-paper summaries for one
   // sitting. They still share the timeout below.
   //
@@ -213,21 +202,8 @@ export const config = {
     process.env.DIGEST_REQUEST_TIMEOUT_MS || '900000',
   ),
 
-  // Meeting previews. On by default, like PDF extraction and pagination: a preview
-  // costs one LLM_MODEL call over text the per-paper summary step already paid for,
-  // it is capped at meetingDigestMaxItemsPerRun, and only runs at all on a day that
-  // has a sitting due at a lead time. Set GENERATE_MEETING_DIGESTS=false to opt out.
-  // A missing LLM_API_KEY still skips the step without failing the run, and
-  // `--no-summaries` forces it off along with the summaries it composes.
   generateMeetingDigests: process.env.GENERATE_MEETING_DIGESTS !== 'false',
   meetingDigestPromptVersion: process.env.MEETING_DIGEST_PROMPT_VERSION || 'meeting-de-v2',
-  // One sitting due at one lead time is one call. A busy council day can put several
-  // committees on the same date, so this bounds a run the way SUMMARY_MAX_ITEMS_PER_RUN
-  // bounds the summary step.
-  meetingDigestMaxItemsPerRun: parseNonNegativeInteger(
-    'MEETING_DIGEST_MAX_ITEMS_PER_RUN',
-    process.env.MEETING_DIGEST_MAX_ITEMS_PER_RUN || '8',
-  ),
   meetingDigestFeedFileName: process.env.MEETING_DIGEST_FEED_FILENAME || 'sitzungsvorschau.xml',
 
   // Rate limiting

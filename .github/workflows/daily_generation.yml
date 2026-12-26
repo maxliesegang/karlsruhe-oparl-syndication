@@ -1,9 +1,7 @@
 name: Feed Generation
 
 # The whole pipeline in one job: fetch → enrich → LLM (time-budgeted) → render →
-# commit. Summarizing papers older than SUMMARY_BACKFILL_DAYS is off by default: set the repository variable
-# SUMMARY_ARCHIVE_BACKFILL to "true" to use spare capacity for it in every run, or
-# tick the box when starting a single run by hand.
+# commit. Every task shares the same request and time budgets.
 on:
   schedule:
     # Every 4 h at an odd minute: GitHub delays crons on the full hour by hours
@@ -11,18 +9,14 @@ on:
     - cron: '17 */4 * * *'
   workflow_dispatch:
     inputs:
-      max_items:
-        description: 'Maximum paper summaries this run (cost cap)'
-        required: true
-        default: '100'
+      max_requests:
+        description: 'Maximum model requests across all tasks and retries'
+        required: false
+        type: string
       llm_budget_minutes:
         description: 'Minutes this run may spend on LLM work (time cap)'
         required: true
         default: '45'
-      archive_backfill:
-        description: 'Also summarize papers older than 1000 days in this run'
-        type: boolean
-        default: false
 
 # This is the only workflow that writes to main. Runs queue instead of overlapping;
 # queued, not cancelled, so no run is lost.
@@ -64,10 +58,22 @@ jobs:
         set -o pipefail
         npm run generate 2>&1 | tee "$RUNNER_TEMP/generate.log"
       env:
-        SUMMARY_MAX_ITEMS_PER_RUN: ${{ inputs.max_items || '100' }}
-        LLM_BUDGET_MINUTES: ${{ inputs.llm_budget_minutes || '45' }}
+        LLM_MAX_REQUESTS_PER_RUN: ${{ inputs.max_requests || vars.LLM_MAX_REQUESTS_PER_RUN || '300' }}
+        LLM_BUDGET_MINUTES: ${{ inputs.llm_budget_minutes || vars.LLM_BUDGET_MINUTES || '45' }}
         GENERATE_LLM_SUMMARIES: 'true'
-        SUMMARY_ARCHIVE_BACKFILL: ${{ inputs.archive_backfill || vars.SUMMARY_ARCHIVE_BACKFILL || 'false' }}
+        LLM_CONCURRENCY: ${{ vars.LLM_CONCURRENCY }}
+        LLM_IMMEDIATE_DAYS: ${{ vars.LLM_IMMEDIATE_DAYS }}
+        LLM_HORIZON_YEARS: ${{ vars.LLM_HORIZON_YEARS }}
+        LLM_IMMEDIATE_MARGIN_PERCENT: ${{ vars.LLM_IMMEDIATE_MARGIN_PERCENT }}
+        LLM_HORIZON_MARGIN_PERCENT: ${{ vars.LLM_HORIZON_MARGIN_PERCENT }}
+        LLM_BACKLOG_MARGIN_PERCENT: ${{ vars.LLM_BACKLOG_MARGIN_PERCENT }}
+        LLM_MAINTENANCE_MARGIN_PERCENT: ${{ vars.LLM_MAINTENANCE_MARGIN_PERCENT }}
+        PDF_BACKFILL_MAX_ITEMS_PER_RUN: ${{ vars.PDF_BACKFILL_MAX_ITEMS_PER_RUN }}
+        LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+        LLM_MODEL: ${{ vars.LLM_MODEL }}
+        SUMMARY_MODEL: ${{ vars.SUMMARY_MODEL }}
+        MEETING_DIGEST_MODEL: ${{ vars.MEETING_DIGEST_MODEL }}
+        LOCATION_JUDGMENT_MODEL: ${{ vars.LOCATION_JUDGMENT_MODEL }}
         LLM_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
 
     # Rejects a malformed, empty or unexpectedly shrunken feed before it can be

@@ -6,7 +6,7 @@ import {
   isRetryableResponse,
   normalizeMeetingDigestBody,
   truncateAtSentence,
-} from '../src/services/llm/opencode-meeting-digest-writer.js';
+} from '../src/services/llm/tasks/meeting-digest-writer.js';
 import { MeetingDigest } from '../src/types/index.js';
 
 const digest: MeetingDigest = {

@@ -1,11 +1,29 @@
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { generateText, Output } from 'ai';
+import { LlmClient, isEmptyResponse } from '../client.js';
 import { z } from 'zod';
-import { logger } from '../../logger.js';
-import { MeetingDigestBody } from '../../types/index.js';
-import { replaceInvalidXmlCharacters } from '../../xml-text.js';
-import { SESSION_HEADER, isEmptyResponse, salvageJsonObject } from './opencode-paper-summarizer.js';
-import { MeetingDigestRequest, MeetingDigestWriter } from './meeting-digest-writer.js';
+import { replaceInvalidXmlCharacters } from '../../../xml-text.js';
+import { MeetingDigestBody } from '../../../types/index.js';
+
+export interface MeetingDigestRequest {
+  heading: string;
+  sourceText: string;
+  /**
+   * Conversation id for the `x-opencode-session` header. OpenCode Go answers a
+   * request without one with a non-retryable HTTP 400 `MissingSessionID`.
+   */
+  sessionId: string;
+  /** Numeric literals the deterministic grounding check rejected last attempt. */
+  numericLiteralsToCorrect?: string[];
+}
+
+/**
+ * Provider-neutral seam, mirroring `PaperSummarizer`. `model` is a static field
+ * because one instance serves every digest of a run.
+ */
+export interface MeetingDigestWriter {
+  readonly providerName: string;
+  readonly model: string;
+  write(request: MeetingDigestRequest): Promise<MeetingDigestBody>;
+}
 
 /**
  * Was deliberately larger than the per-paper client's former 1600, which was a
@@ -22,17 +40,6 @@ import { MeetingDigestRequest, MeetingDigestWriter } from './meeting-digest-writ
  * reasoning (15k characters) and emitted no text, three attempts in a row.
  */
 const MAX_OUTPUT_TOKENS = 12000;
-
-/**
- * Re-request a response that carried nothing usable, as the per-paper client
- * does. Measured on the promoted spike: `gruenwettersbach-2026-03` came back as a
- * valid object missing its required `highlights` key, then succeeded on each of
- * two immediate re-runs of identical input. A partial object is the same
- * transient class as an empty one, so `isRetryableResponse` covers both — the
- * spike treated it as a hard failure and lost the whole digest to it.
- */
-const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
-
 const digestSchema = z.object({
   overview: z
     .string()
@@ -90,87 +97,36 @@ Antworte ausschließlich als JSON-Objekt mit genau diesen Feldern:
 {"overview":"höchstens zwei Sätze oder leer","highlights":["ein bis sechs Punkte"]}
 Verwende kein Markdown und keine HTML-Tags.`;
 
-export interface OpenCodeMeetingDigestWriterOptions {
-  apiKey: string;
-  baseUrl: string;
-  model: string;
-  timeoutMs: number;
-  fetch?: typeof globalThis.fetch;
-}
-
-export class OpenCodeMeetingDigestWriter implements MeetingDigestWriter {
-  readonly providerName = 'opencode-go';
-  readonly model: string;
-  private readonly languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly timeoutMs: number;
-
-  constructor(options: OpenCodeMeetingDigestWriterOptions) {
-    this.model = options.model;
-    this.timeoutMs = options.timeoutMs;
-    const provider = createOpenAICompatible({
-      name: this.providerName,
-      apiKey: options.apiKey,
-      baseURL: options.baseUrl.replace(/\/$/, ''),
-      fetch: options.fetch,
-    });
-    this.languageModel = provider(options.model);
+export class JsonMeetingDigestWriter implements MeetingDigestWriter {
+  constructor(private readonly client: LlmClient) {}
+  get model() {
+    return this.client.model;
   }
-
+  get providerName() {
+    return this.client.providerName;
+  }
   async write(request: MeetingDigestRequest): Promise<MeetingDigestBody> {
     const correction = request.numericLiteralsToCorrect?.length
       ? `\n\nKORREKTURHINWEIS: Dein vorheriger Entwurf enthielt diese nicht im Quelltext belegten Zahlen: ${request.numericLiteralsToCorrect.join(', ')}. Erstelle den Text vollständig neu. Häufigste Ursache ist das Umrechnen: aus „21.240.000 Euro“ darf nicht „21,24 Millionen Euro“ werden. Schreibe jeden Betrag genau in der Schreibweise des Quelltextes oder lass ihn weg.`
       : '';
     const prompt = `${request.heading}${correction}\n\nQUELLTEXT BEGINN\n${request.sourceText}\nQUELLTEXT ENDE`;
 
-    let lastRetryableFailure: unknown;
-    for (let attempt = 1; attempt <= MAX_EMPTY_RESPONSE_ATTEMPTS; attempt++) {
-      try {
-        const output = await this.requestDigestObject(prompt, request.sessionId);
-        assertCompleteDigestObject(output);
-        return normalizeMeetingDigestBody(digestSchema.parse(output));
-      } catch (error) {
-        if (!isRetryableResponse(error)) throw error;
-        lastRetryableFailure = error;
-        logger.debug(
-          `Unusable response for ${request.sessionId} (attempt ${attempt}/${MAX_EMPTY_RESPONSE_ATTEMPTS}); requesting again.`,
-        );
-      }
-    }
-    throw lastRetryableFailure;
-  }
-
-  /** One request. Throws when the response carries no usable object. */
-  private async requestDigestObject(prompt: string, sessionId: string): Promise<unknown> {
-    try {
-      const { output, finishReason } = await generateText({
-        model: this.languageModel,
-        system: SYSTEM_PROMPT,
-        prompt,
-        temperature: 0,
-        maxOutputTokens: MAX_OUTPUT_TOKENS,
-        maxRetries: 3,
-        timeout: this.timeoutMs,
-        headers: { [SESSION_HEADER]: sessionId },
-        output: Output.json(),
-      });
-      // A response cut off at the token budget can still parse: the provider
-      // closes the structure, leaving a highlight truncated mid-word, and nothing
-      // downstream can tell that from a short one. This published
-      // `TOP 2: Für die Kindertagesstätte „Die Katze` to the feed. Raising
-      // MAX_OUTPUT_TOKENS only moves the cliff; refusing a truncated response is
-      // what removes it.
-      if (finishReason === 'length') throw new TruncatedDigestResponseError();
-      return output;
-    } catch (error) {
-      // A reasoning or code-fence preamble makes the SDK reject a response whose
-      // object is right there in the text; recovering it costs no extra request.
-      const salvaged = salvageJsonObject(error);
-      if (salvaged === undefined) throw error;
-      return salvaged;
-    }
+    const result = await this.client.generateJson({
+      sessionId: request.sessionId,
+      system: SYSTEM_PROMPT,
+      prompt,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      isRetryableResponse,
+      parse: (value, reason) => {
+        // The provider may close valid JSON while truncating a highlight mid-word.
+        if (reason === 'length') throw new TruncatedDigestResponseError();
+        assertCompleteDigestObject(value);
+        return normalizeMeetingDigestBody(digestSchema.parse(value));
+      },
+    });
+    return result.value;
   }
 }
-
 /** A 200 the provider cut off at the output-token budget. */
 export class TruncatedDigestResponseError extends Error {
   constructor() {

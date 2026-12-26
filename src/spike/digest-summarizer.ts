@@ -1,20 +1,13 @@
 /**
  * SPIKE — not part of the published pipeline.
  *
- * Digest-writing model client. Same provider wiring as `OpenCodePaperSummarizer`,
+ * Digest-writing model client. Same provider wiring as `JsonPaperSummarizer`,
  * different task: the input is already-summarized German prose rather than raw PDF
  * text, so the prompt is about selection and framing rather than compression.
  */
 
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { generateText, Output } from 'ai';
+import { LlmClient } from '../services/llm/client.js';
 import { z } from 'zod';
-import { logger } from '../logger.js';
-import {
-  SESSION_HEADER,
-  isEmptyResponse,
-  salvageJsonObject,
-} from '../services/llm/opencode-paper-summarizer.js';
 import { replaceInvalidXmlCharacters } from '../xml-text.js';
 import { DigestBody } from './digest-types.js';
 
@@ -50,9 +43,6 @@ export interface DigestRequest {
  * against this too, and only generated tokens are billed.
  */
 const MAX_OUTPUT_TOKENS = 1600;
-
-/** See `MAX_EMPTY_RESPONSE_ATTEMPTS` in the per-paper client. */
-const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
 
 const digestSchema = z.object({
   overview: z.string().min(1).describe('Zwei bis vier kurze deutsche Sätze.'),
@@ -106,74 +96,32 @@ const SYSTEM_PROMPTS: Record<DigestKind, string> = {
 };
 
 export class OpenCodeDigestSummarizer {
-  readonly providerName = 'opencode-go';
-  readonly model: string;
-  private readonly languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly timeoutMs: number;
-
-  constructor(options: DigestSummarizerOptions) {
-    this.model = options.model;
-    this.timeoutMs = options.timeoutMs;
-    const provider = createOpenAICompatible({
-      name: this.providerName,
-      apiKey: options.apiKey,
-      baseURL: options.baseUrl.replace(/\/$/, ''),
-    });
-    this.languageModel = provider(options.model);
+  private readonly client: LlmClient;
+  get model() {
+    return this.client.model;
   }
-
+  get providerName() {
+    return this.client.providerName;
+  }
+  constructor(options: DigestSummarizerOptions) {
+    this.client = new LlmClient(options);
+  }
   async write(request: DigestRequest): Promise<DigestBody> {
     const correction = request.numericLiteralsToCorrect?.length
       ? `\n\nKORREKTURHINWEIS: Dein vorheriger Entwurf enthielt diese nicht im Quelltext belegten Zahlen: ${request.numericLiteralsToCorrect.join(', ')}. Erstelle den Text vollständig neu und lasse unbelegte oder berechnete Werte weg.`
       : '';
     const prompt = `${request.heading}${correction}\n\nQUELLTEXT BEGINN\n${request.sourceText}\nQUELLTEXT ENDE`;
 
-    let lastEmptyResponse: unknown;
-    for (let attempt = 1; attempt <= MAX_EMPTY_RESPONSE_ATTEMPTS; attempt++) {
-      try {
-        const output = await this.requestDigestObject(request.kind, prompt, request.sessionId);
-        return normalizeDigestBody(digestSchema.parse(output));
-      } catch (error) {
-        if (!isEmptyResponse(error)) throw error;
-        lastEmptyResponse = error;
-        logger.debug(
-          `Empty response for ${request.sessionId} (attempt ${attempt}/${MAX_EMPTY_RESPONSE_ATTEMPTS}); requesting again.`,
-        );
-      }
-    }
-    throw lastEmptyResponse;
-  }
-
-  /** One request. Throws when the response carries no usable object. */
-  private async requestDigestObject(
-    kind: DigestKind,
-    prompt: string,
-    sessionId: string,
-  ): Promise<unknown> {
-    try {
-      const { output } = await generateText({
-        model: this.languageModel,
-        system: SYSTEM_PROMPTS[kind],
-        prompt,
-        temperature: 0,
-        maxOutputTokens: MAX_OUTPUT_TOKENS,
-        maxRetries: 3,
-        timeout: this.timeoutMs,
-        headers: { [SESSION_HEADER]: sessionId },
-        output: Output.json(),
-      });
-      return output;
-    } catch (error) {
-      // A reasoning or code-fence preamble makes the SDK reject a response whose
-      // object is right there in the text. The spike's provider table recorded
-      // three models as "fail against Output.json()" without this.
-      const salvaged = salvageJsonObject(error);
-      if (salvaged === undefined) throw error;
-      return salvaged;
-    }
+    const result = await this.client.generateJson({
+      sessionId: request.sessionId,
+      system: SYSTEM_PROMPTS[request.kind],
+      prompt,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      parse: (value) => normalizeDigestBody(digestSchema.parse(value)),
+    });
+    return result.value;
   }
 }
-
 export function normalizeDigestBody(body: DigestBody): DigestBody {
   return {
     overview: normalizeText(body.overview).slice(0, 2000),

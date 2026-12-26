@@ -146,18 +146,26 @@ All options can be set via environment variables or a `.env` file at the repo ro
 | `GENERATE_LLM_SUMMARIES`                       | `false`                          | Generate cached summaries for public papers          |
 | `LLM_API_KEY`                                  | —                                | OpenCode Go API key                                  |
 | `LLM_BASE_URL`                                 | OpenCode Go endpoint             | OpenAI-compatible API base URL                       |
-| `LLM_MODEL`                                    | `mimo-v2.5`                      | Model used for summaries                             |
-| `SUMMARY_PROMPT_VERSION`                       | `paper-de-v3`                    | Cache-busting prompt version                         |
-| `SUMMARY_MAX_ITEMS_PER_RUN`                    | `100`                            | Maximum papers generated per run                     |
-| `SUMMARY_MAX_INPUT_CHARS`                      | `400000`                         | Maximum source characters per LLM request            |
-| `SUMMARY_CONCURRENCY`                          | `2`                              | Concurrent paper-summary jobs                        |
+| `LLM_PROVIDER`                                 | `opencode`                       | Provider adapter (currently OpenCode Go)             |
+| `LLM_MODEL`                                    | `mimo-v2.6-pro`                  | Default model for all three production tasks         |
+| `LLM_FALLBACK_MODEL`                           | `qwen3.8-flash`                  | Summary and location fallback, empty disables it     |
+| `SUMMARY_MODEL`                                | `LLM_MODEL`                      | Paper summary model                                 |
+| `MEETING_DIGEST_MODEL`                         | `LLM_MODEL`                      | Meeting preview model                               |
+| `LOCATION_JUDGMENT_MODEL`                      | `LLM_MODEL`                      | Location judgment model                             |
+| `SUMMARY_PROMPT_VERSION`                       | `paper-de-v9`                    | Current summary prompt version                      |
+| `SUMMARY_MAX_INPUT_CHARS`                      | `150000`                         | Maximum source characters per LLM request            |
 | `SUMMARY_REQUEST_TIMEOUT_MS`                   | `900000`                         | Per-request timeout (hang protection only)           |
-| `LLM_BUDGET_MINUTES`                           | `45`                             | Wall-clock LLM budget per run, shared by all steps   |
-| `SUMMARY_WINDOW_DAYS`                          | `400`                            | Latest sitting this recent → summarized first        |
-| `SUMMARY_BACKFILL_DAYS`                        | `1000`                           | Summarize papers whose latest sitting is this recent |
-| `SUMMARY_ARCHIVE_BACKFILL`                     | `false`                          | Also summarize papers older than that               |
 | `SUMMARY_MINIMUM_PROMPT_VERSION`               | `paper-de-v7`                    | Oldest prompt version still published                |
-| `LLM_ARCHIVE_MARGIN_PERCENT`                   | `10`                             | Margin of the archive's linear quota pacing line     |
+| `LLM_MAX_REQUESTS_PER_RUN`                     | `300`                            | Shared limit including transport retries             |
+| `LLM_CONCURRENCY`                              | `2`                              | Concurrent workers across tasks                      |
+| `LLM_BUDGET_MINUTES`                           | `45`                             | Shared deadline for starting new requests            |
+| `LLM_IMMEDIATE_DAYS`                           | `30`                             | Recent period in addition to upcoming meetings       |
+| `LLM_HORIZON_YEARS`                            | `5`                              | Rolling historical horizon                           |
+| `LLM_IMMEDIATE_MARGIN_PERCENT`                 | `-10`                            | Pacing margin for immediate work                     |
+| `LLM_HORIZON_MARGIN_PERCENT`                   | `20`                             | Pacing margin for horizon work                       |
+| `LLM_BACKLOG_MARGIN_PERCENT`                   | `40`                             | Pacing margin for older papers                       |
+| `LLM_MAINTENANCE_MARGIN_PERCENT`               | `60`                             | Pacing margin for backlog upgrades                   |
+| `PDF_BACKFILL_MAX_ITEMS_PER_RUN`               | `100`                            | Extra historical downloads after current PDFs        |
 | `REQUEST_DELAY`                                | `1000`                           | Delay between API requests (ms)                      |
 | `FULL_RECONCILIATION_INTERVAL_DAYS`            | `7`                              | Days between authoritative full meeting/paper crawls |
 | `PDF_DOWNLOAD_TIMEOUT_MS`                      | `30000`                          | Per-PDF download timeout (ms)                        |
@@ -165,29 +173,77 @@ All options can be set via environment variables or a `.env` file at the repo ro
 
 ### PDF Text Extraction
 
-Papers reference auxiliary PDF files. When `EXTRACT_PDF_TEXT=true`, recent files (modified within the last 3 years) are fetched and parsed. Extracted text is used for Stadtteil (neighbourhood) detection.
+With `EXTRACT_PDF_TEXT=true`, the current and preceding two calendar years have priority.
+After current downloads finish, up to 100 older documents are attempted newest first.
+Existing text is retained as files age. Set `PDF_BACKFILL_MAX_ITEMS_PER_RUN=0` to skip
+historical downloads. PDF extraction consumes no model quota.
 
 - Queue: up to 10 concurrent extractions, ~1 s batch delay, capped at 1000 queued items.
 - Downloads share the API retry policy (3 attempts; honours `Retry-After`; retries network errors, timeouts, and 429/503) and are bounded by `PDF_DOWNLOAD_TIMEOUT_MS` and `PDF_MAX_CONTENT_BYTES`.
 - Output: per-file metadata `docs/file-contents/<id>.json` plus the extracted text `docs/file-contents/<id>.txt` (the metadata never contains the text itself).
 - Disable: `EXTRACT_PDF_TEXT=false`.
 
+### LLM execution and model selection
+
+Run `npm run models` to see the configured provider's models. Set `LLM_MODEL` for all
+tasks or override individual tasks with `SUMMARY_MODEL`, `MEETING_DIGEST_MODEL` and
+`LOCATION_JUDGMENT_MODEL`. The scheduled workflow reads these four settings and
+`LLM_PROVIDER` from repository variables. Changing models preserves valid cached results.
+For a targeted regeneration, `npm run summarize -- --paper <id> --model <model>` uses
+only the selected model and replaces the stored summary on success.
+`DIGEST_MODEL` applies only to the experimental monthly digest.
+
+### Scheduling and quota
+
+Every run derives work from the archive and valid results. Within the immediate tier,
+tomorrow's preview dependencies and previews come first, followed by those for the
+week-ahead preview, remaining summaries and location judgments. Previews use the
+available summaries and disclose uncovered items. At least one summary is required.
+
+Relevance uses the latest public sitting, publication date or reliably dated substantive
+attachment. Download time, minutes and generic metadata refreshes do not count.
+The horizon covers the last five years. Explicit references from immediate or horizon
+papers promote their direct targets to at least horizon, with referenced targets first.
+Earlier papers remain eligible indefinitely. Historical workers finish the eligible tasks
+for one paper together, in descending date order. Missing and invalidated results retain
+their priority. A prompt upgrade of a publishable result moves down one tier, with
+backlog upgrades entering maintenance. Higher tiers always finish first, so sustained
+demand can delay historical completion.
+
+For each periodic allowance, the threshold is `clamp((100 + margin) × elapsedFraction − margin, 0, 100)`.
+Halfway through a period, the default thresholds are 55%, 40%, 30% and 20%.
+OpenCode's five-hour burst ceilings are 90%, 80%, 60% and 40%. Every window must
+allow the request. The pipeline refreshes account usage after 120 seconds or 10
+model requests, whichever comes first, and at resets. Missing or invalid quota
+information pauses all scheduled model calls. Cached results remain available.
+Usage is sampled, so in-flight work can exceed a pacing threshold. The shared request
+limit includes chunks, synthesis, corrections, retries and fallbacks. An unfinished
+paper restarts from scratch on a later run.
+
+The workflow accepts the scheduling settings above as repository variables and
+`max_requests` and `llm_budget_minutes` as manual inputs. The former per-task caps,
+summary archive switch, cutoff and single archive margin are retired. Set
+`LLM_MAX_REQUESTS_PER_RUN=0` to suppress scheduled generation. Explicit single-paper
+CLI regeneration bypasses the scheduler and cooldowns.
+
+Only unsuccessful inputs need retry state. The workflow retains fingerprints, counts
+and timestamps in `data/generation-failures.json`, outside the published feed.
+After the first failure, retry on the next run. Subsequent cooldowns are 1, 3, 7, 14
+and 30 days, capped at one day for immediate work. Changed inputs, prompts or models
+reset the cooldown. Budget stops and provider outages do not count as paper failures.
+Logs show eligible work, coverage, cooldowns, deferred items, requests, retries and
+fallbacks. Token totals depend on provider reporting.
+
 ### LLM paper summaries
 
-When `GENERATE_LLM_SUMMARIES=true`, public agenda items whose paper has extracted attachment
-text receive a concise German summary. Papers whose latest sitting is within `SUMMARY_WINDOW_DAYS`
-(400) come first. Capacity a run has left over goes to papers within `SUMMARY_BACKFILL_DAYS` (1000),
-or of any age with `SUMMARY_ARCHIVE_BACKFILL=true`, newest first, while the
-OpenCode account's weekly and monthly usage is below an even spread over the window
-(`LLM_ARCHIVE_MARGIN_PERCENT`). For the scheduled workflow, set the switch as a repository variable,
-or tick the box when starting a single run by hand. While it is off, older papers keep the
-summaries they have. Summaries are generated once per paper, reused across agenda items and stored as canonical per-record JSON under
+When `GENERATE_LLM_SUMMARIES=true`, every public paper with usable extracted text is
+eligible. Summaries are reused across agenda items and stored as canonical JSON under
 `docs/summaries/papers/` ([JSON Schema](docs/schemas/paper-summary.schema.json)).
 
 Cache validity is based on a SHA-256 hash of the paper metadata and current extracted text.
 Changed sources are regenerated; a stale summary is never published while regeneration is
 failing. Long inputs are summarized in chunks and synthesized. Provider failures do not stop
-the normal feed run; `SUMMARY_MAX_ITEMS_PER_RUN` and `LLM_BUDGET_MINUTES` bound each run.
+the normal feed run.
 After a prompt change, older summaries stay published while they are regenerated, as long as
 their version is at least `SUMMARY_MINIMUM_PROMPT_VERSION`.
 
@@ -196,7 +252,7 @@ checkboxes, and requires clear attribution of requests, administrative recommend
 and decisions. It favors three to four strong key points instead of padding the result. A
 deterministic grounding check rejects every numeric literal absent from the source. One focused
 correction is attempted; if it still contains an unsupported number, that summary is omitted and
-retried on the next run.
+retried after its cooldown.
 
 The scheduled workflow expects an `OPENCODE_API_KEY` repository secret. For a local trial:
 

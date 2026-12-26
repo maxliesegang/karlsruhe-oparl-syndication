@@ -1,6 +1,6 @@
-import { createRetryingHttpClient } from '../../api/http-client.js';
-import { LlmUsage, LlmUsageWindow } from '../../llm-budget.js';
-import { logger } from '../../logger.js';
+import { createRetryingHttpClient } from '../../../api/http-client.js';
+import { LlmUsage, QuotaWindow } from '../quota-policy.js';
+import { logger } from '../../../logger.js';
 
 const USAGE_REQUEST_TIMEOUT_MS = 15_000;
 
@@ -17,7 +17,7 @@ const USAGE_REQUEST_TIMEOUT_MS = 15_000;
  * takes the ordinary API key, unlike the console's own status route, which needs a
  * browser session. It covers the whole account, so another project using the same
  * subscription is counted too. Returns undefined on any failure or unexpected
- * shape: the caller must treat unknown usage as "do only the necessary work".
+ * shape: the caller must treat unknown usage as "pause all requests".
  */
 export async function fetchOpenCodeUsage(options: {
   apiKey: string;
@@ -41,16 +41,33 @@ export async function fetchOpenCodeUsage(options: {
 export function parseOpenCodeUsage(body: unknown): LlmUsage | undefined {
   const usage = (body as { usage?: unknown } | null)?.usage;
   if (!usage || typeof usage !== 'object') return undefined;
-  const windows: LlmUsageWindow[] = [];
-  for (const [name, value] of Object.entries(usage as Record<string, unknown>)) {
-    const window = value as { percent?: unknown; status?: unknown; resetsAt?: unknown } | null;
-    if (typeof window?.percent !== 'number' || typeof window.status !== 'string') continue;
-    windows.push({
-      name,
-      percent: window.percent,
-      status: window.status,
-      ...(typeof window.resetsAt === 'string' ? { resetsAt: window.resetsAt } : {}),
-    });
+  const windows: QuotaWindow[] = [];
+  for (const [id, value] of Object.entries(usage)) {
+    const row = value as { percent?: unknown; status?: unknown; resetsAt?: unknown } | null;
+    if (
+      !row ||
+      typeof row.percent !== 'number' ||
+      !Number.isFinite(row.percent) ||
+      row.percent < 0 ||
+      typeof row.status !== 'string'
+    )
+      return undefined;
+    const state = { id, usagePercent: row.percent, exhausted: row.status !== 'ok' };
+    const resetsAt = typeof row.resetsAt === 'string' ? new Date(row.resetsAt) : undefined;
+    if (resetsAt && !Number.isFinite(resetsAt.getTime())) return undefined;
+    if (id === 'rolling') {
+      windows.push({ ...state, type: 'burst', resetsAt });
+      continue;
+    }
+    if (!resetsAt || (id !== 'weekly' && id !== 'monthly')) return undefined;
+    const startsAt = new Date(resetsAt);
+    if (id === 'weekly') startsAt.setUTCDate(startsAt.getUTCDate() - 7);
+    else {
+      // Clamp month-end billing anniversaries to the previous month's last day.
+      startsAt.setUTCDate(0);
+      startsAt.setUTCDate(Math.min(resetsAt.getUTCDate(), startsAt.getUTCDate()));
+    }
+    windows.push({ ...state, type: 'periodic', startsAt, resetsAt });
   }
-  return windows.length > 0 ? { windows } : undefined;
+  return windows.length === 3 ? { windows } : undefined;
 }

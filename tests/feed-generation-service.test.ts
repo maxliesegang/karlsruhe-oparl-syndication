@@ -15,10 +15,8 @@ const mocks = vi.hoisted(() => ({
   writeFilteredFeeds: vi.fn().mockResolvedValue([]),
   writeLandingPage: vi.fn(),
   updatePaperDistrictIndex: vi.fn().mockResolvedValue({ version: 2, districts: [], papers: {} }),
-  runSummariesCurrent: vi.fn(),
-  runSummariesArchive: vi.fn(),
-  runLocationsCurrent: vi.fn(),
-  runLocationsArchive: vi.fn(),
+  reportSummaries: vi.fn(),
+  reportLocations: vi.fn(),
   preparePaperSummaries: vi.fn(),
   updateMeetingDigests: vi.fn().mockResolvedValue([]),
   writeMeetingDigestFeed: vi.fn().mockResolvedValue({ items: [] }),
@@ -58,7 +56,10 @@ vi.mock('../src/store/index.js', () => ({
     },
     papers: { getIncrementalSyncStart: vi.fn() },
     consultations: { removeResolved: vi.fn().mockReturnValue(0) },
-    fileContents: { waitForPendingExtractions: mocks.waitForPendingExtractions },
+    fileContents: {
+      backfillHistoricalPdfs: vi.fn(),
+      waitForPendingExtractions: mocks.waitForPendingExtractions,
+    },
   },
 }));
 
@@ -76,6 +77,7 @@ vi.mock('../src/feed.js', () => ({
 
 vi.mock('../src/services/meeting-digest-service.js', () => ({
   updateMeetingDigests: mocks.updateMeetingDigests,
+  duePreviewMeetings: () => [],
 }));
 
 vi.mock('../src/services/paper-vote-index-service.js', () => ({
@@ -155,18 +157,18 @@ vi.mock('../src/services/consultation-resolution-service.js', () => ({
 
 import { runFeedGeneration } from '../src/services/feed-generation-service.js';
 import { config } from '../src/config.js';
-import { LlmRunBudget } from '../src/llm-budget.js';
+import { LlmRunBudget } from '../src/services/llm/budget.js';
 
 describe('generation service cache handling', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.preparePaperSummaries.mockImplementation(() => ({
       summaries: new Map(),
-      work: { runCurrent: mocks.runSummariesCurrent, runArchive: mocks.runSummariesArchive },
+      work: { jobs: [], report: mocks.reportSummaries },
     }));
     mocks.preparePaperLocationJudgments.mockImplementation(() => ({
       judgments: new Map(),
-      work: { runCurrent: mocks.runLocationsCurrent, runArchive: mocks.runLocationsArchive },
+      work: { jobs: [], report: mocks.reportLocations },
     }));
   });
 
@@ -193,7 +195,7 @@ describe('generation service cache handling', () => {
 
     const extractionOrder = mocks.waitForPendingExtractions.mock.invocationCallOrder[0];
     const districtUpdateOrder = mocks.updatePaperDistrictIndex.mock.invocationCallOrder[0];
-    const summaryUpdateOrder = mocks.runSummariesArchive.mock.invocationCallOrder[0];
+    const summaryUpdateOrder = mocks.reportSummaries.mock.invocationCallOrder[0];
     const recordBuildOrder = mocks.buildAgendaItemRecords.mock.invocationCallOrder[0];
 
     expect(extractionOrder).toBeLessThan(districtUpdateOrder);
@@ -259,10 +261,14 @@ describe('generation service cache handling', () => {
     const gazetteer = await mocks.readLocationGazetteer.mock.results[0].value;
     const sources = mocks.buildPaperLocationSources.mock.results[0].value;
     expect(mocks.buildPaperLocationSources).toHaveBeenCalledOnce();
-    expect(mocks.preparePaperLocationJudgments).toHaveBeenCalledWith(sources, {
-      enabled: false,
-      budget: expect.any(Object),
-    });
+    expect(mocks.preparePaperLocationJudgments).toHaveBeenCalledWith(
+      sources,
+      expect.objectContaining({
+        enabled: false,
+        budget: expect.any(Object),
+        metrics: expect.any(Object),
+      }),
+    );
     const { judgments } = mocks.preparePaperLocationJudgments.mock.results[0].value;
     expect(mocks.buildPaperLocationIndex).toHaveBeenCalledWith(sources, judgments, gazetteer);
     expect(mocks.writePaperLocationIndex).toHaveBeenCalledWith(
@@ -329,7 +335,7 @@ describe('generation service cache handling', () => {
     );
   });
 
-  it('gives every LLM step one shared budget and serves all current work before any archive work', async () => {
+  it('gives every LLM step one shared request and quota budget', async () => {
     await runFeedGeneration();
 
     const summaryBudget = mocks.preparePaperSummaries.mock.calls[0][1].budget;
@@ -340,16 +346,6 @@ describe('generation service cache handling', () => {
     expect(summaryBudget).toBeInstanceOf(LlmRunBudget);
     expect(digestBudget).toBe(summaryBudget);
     expect(locationBudget).toBe(summaryBudget);
-    // A large or slow summary backfill must not use up the time the previews and the
-    // current place judgments need.
-    const order = [
-      mocks.runSummariesCurrent,
-      mocks.updateMeetingDigests,
-      mocks.runLocationsCurrent,
-      mocks.runSummariesArchive,
-      mocks.runLocationsArchive,
-    ].map((mock) => mock.mock.invocationCallOrder[0]);
-    expect(order).toEqual([...order].sort((a, b) => a - b));
     // Previews are composed from the summaries the current phase certified.
     expect(mocks.updateMeetingDigests.mock.calls[0][1]).toBe(
       mocks.preparePaperSummaries.mock.results[0].value.summaries,
@@ -357,12 +353,14 @@ describe('generation service cache handling', () => {
   });
 
   it('keeps publishing when an LLM phase throws', async () => {
-    mocks.runSummariesCurrent.mockRejectedValueOnce(new Error('provider down'));
-    mocks.runLocationsArchive.mockRejectedValueOnce(new Error('provider down'));
+    mocks.preparePaperSummaries.mockImplementationOnce(() => {
+      throw new Error('failed preparation');
+    });
+    mocks.updateMeetingDigests.mockRejectedValueOnce(new Error('provider down'));
 
     await runFeedGeneration();
 
-    expect(mocks.runLocationsCurrent).toHaveBeenCalledOnce();
+    expect(mocks.preparePaperLocationJudgments).toHaveBeenCalledOnce();
     expect(mocks.writePaperLocationIndex).toHaveBeenCalledOnce();
     expect(mocks.buildAgendaFeed).toHaveBeenCalledOnce();
   });

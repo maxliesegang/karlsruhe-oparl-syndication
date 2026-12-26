@@ -1,3 +1,4 @@
+import { generationFailures } from './failure-store.js';
 import { meetingStore } from './meeting-store.js';
 import { paperStore } from './paper-store.js';
 import { consultationStore } from './consultation-store.js';
@@ -42,13 +43,16 @@ export const stores = {
 
   async saveToDisk(): Promise<void> {
     for (const store of all) await store.saveToDisk();
+    await generationFailures.saveToDisk();
   },
 
   async loadFromDisk(): Promise<void> {
+    await generationFailures.loadFromDisk();
     for (const store of all) await store.loadFromDisk();
   },
 
   clear(): void {
+    generationFailures.clear();
     for (const store of all) store.clear();
   },
 };

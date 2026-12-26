@@ -2,8 +2,7 @@ import { createHash } from 'node:crypto';
 import { config } from '../config.js';
 import { canonicalStringify, recordBasename } from '../docs-files.js';
 import { DISPLAY_TIME_ZONE } from '../dates.js';
-import { LlmRunBudget } from '../llm-budget.js';
-import { runLlmWorkQueue } from '../llm-work-queue.js';
+import { runLlmWorkQueue, createJob, Job, WorkOptions } from './llm/work-queue.js';
 import { logger } from '../logger.js';
 import { stores } from '../store/index.js';
 import { KarlsruheDistrict } from '../karlsruhe-districts.js';
@@ -17,8 +16,9 @@ import {
   Paper,
   PaperSummary,
 } from '../types/index.js';
-import { MeetingDigestWriter } from './llm/meeting-digest-writer.js';
-import { OpenCodeMeetingDigestWriter } from './llm/opencode-meeting-digest-writer.js';
+import { JsonMeetingDigestWriter, MeetingDigestWriter } from './llm/tasks/meeting-digest-writer.js';
+import { createTaskClient } from './llm/client.js';
+import { LlmTaskMetrics } from './llm/metrics.js';
 import { findUngroundedNumericLiterals } from './llm/summary-grounding.js';
 
 /** Lead times, in whole days before the sitting, at which a preview is due. */
@@ -29,17 +29,14 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** Bumped on any prompt or composed-input change; an older record is regenerated. */
 const INPUT_FORMAT_VERSION = 2;
 
-export interface MeetingDigestUpdateOptions {
+export interface MeetingDigestUpdateOptions extends WorkOptions {
   enabled?: boolean;
   apiKey?: string;
   promptVersion?: string;
   maximumItems?: number;
   writer?: MeetingDigestWriter;
-  /** Regenerate selected sittings even when their content-addressed cache is current. */
-  regenerate?: boolean;
-  /** The run's shared LLM budget; previews are essential, so only time and an exhausted quota stop them. */
-  budget?: LlmRunBudget;
-  now?: () => Date;
+  metrics?: LlmTaskMetrics;
+  lead?: MeetingDigestLead;
   /** Primary Stadtteile per paper — the same resolver the feeds use. */
   resolvePaperDistricts?: (paper: Paper) => KarlsruheDistrict[];
   /** Submitting factions per paper — the same resolver the feeds use. */
@@ -76,7 +73,7 @@ export async function updateMeetingDigests(
   options: MeetingDigestUpdateOptions = {},
 ): Promise<MeetingDigest[]> {
   const promptVersion = options.promptVersion ?? config.meetingDigestPromptVersion;
-  const maximumItems = options.maximumItems ?? config.meetingDigestMaxItemsPerRun;
+
   const enabled = options.enabled ?? config.generateMeetingDigests;
   const apiKey = options.apiKey ?? config.llmApiKey;
   const now = options.now?.() ?? new Date();
@@ -96,6 +93,7 @@ export async function updateMeetingDigests(
   );
 
   const stale = targets.filter((target) => {
+    if (options.lead && options.lead !== target.lead) return false;
     if (options.regenerate) return true;
     const cached = published.get(target.id);
     return !cached || cached.sourceHash !== target.sourceHash;
@@ -116,19 +114,7 @@ export async function updateMeetingDigests(
 
   const writer =
     options.writer ??
-    new OpenCodeMeetingDigestWriter({
-      apiKey,
-      baseUrl: config.llmBaseUrl,
-      // LLM_MODEL, not DIGEST_MODEL: a meeting preview reads only per-paper summaries
-      // that the expensive step already grounded, so it is a rewrite of clean short
-      // text rather than the month-wide selection job DIGEST_MODEL was chosen for.
-      // The monthly rollup spike keeps DIGEST_MODEL. The digest cache is keyed on
-      // promptVersion + digestSourceHash and not on the model, exactly like the paper
-      // summaries, so switching here leaves existing previews in place; each record
-      // names the model that wrote it.
-      model: config.llmModel,
-      timeoutMs: config.digestRequestTimeoutMs,
-    });
+    new JsonMeetingDigestWriter(createTaskClient('meeting-digest', apiKey, options, 'immediate'));
 
   // Nearest sitting first: if a run is capped, the day-before preview of an
   // imminent sitting matters more than a week-ahead one further out.
@@ -138,22 +124,25 @@ export async function updateMeetingDigests(
         new Date(a.meeting.start).getTime() - new Date(b.meeting.start).getTime() ||
         a.id.localeCompare(b.id),
     )
-    .slice(0, maximumItems);
+    .slice(0, options.maximumItems);
   if (candidates.length < stale.length) {
     logger.info(`Capped at ${candidates.length} of ${stale.length} due meeting digest(s).`);
   }
 
   logger.info(`Generating up to ${candidates.length} meeting digest(s)...`);
-  let succeeded = 0;
-  let failed = 0;
-  await runLlmWorkQueue(
-    candidates.map((target) => ({ target, essential: true })),
-    {
-      label: 'meeting digest',
-      concurrency: 1,
-      budget: options.budget,
-      work: async ({ target }) => {
-        try {
+  const metrics = options.metrics ?? new LlmTaskMetrics();
+  const jobs: Job[] = [];
+  for (const target of candidates) {
+    const job = createJob(
+      {
+        id: target.id,
+        task: 'meeting-digest',
+        state: stores.meetingDigests.getById(target.id) ? 'invalidated' : 'missing',
+        tier: 'immediate',
+        time: Date.parse(target.meeting.start),
+        referenced: false,
+        metrics,
+        run: async () => {
           const body = await writeWithGrounding(writer, target);
           const digest: MeetingDigest = {
             ...body,
@@ -172,24 +161,17 @@ export async function updateMeetingDigests(
           };
           stores.meetingDigests.add(digest);
           published.set(digest.id, digest);
-          succeeded++;
-        } catch (error) {
-          failed++;
-          logger.warn(`Could not generate meeting digest ${target.id}; retrying next run.`, error);
-        }
+        },
       },
-    },
-  );
-
-  if (succeeded === 0 && failed > 0) {
-    // Fail-open like the summary step, so a provider contract change would
-    // otherwise surface only as per-digest warnings while the feed keeps publishing.
-    // The scheduled workflow greps for "attempt(s) failed this run"; keep that phrase.
-    logger.error(
-      `All ${failed} meeting digest attempt(s) failed this run. ` +
-        `Check the provider configuration (${writer.providerName}, ${writer.model}).`,
+      target.sourceHash,
+      promptVersion,
+      options,
     );
+    if (job) jobs.push(job);
   }
+  await runLlmWorkQueue(jobs, options);
+  const { succeeded, failed } = metrics;
+  if (!options.lead) metrics.reportOutage('meeting digest');
   logger.info(
     `Meeting digests: ${succeeded} generated, ${failed} failed, ${published.size} published.`,
   );
@@ -202,6 +184,11 @@ export async function updateMeetingDigests(
  * runs daily, so a sitting produces exactly one week-ahead and one day-before
  * preview regardless of the hour a run starts.
  */
+export function duePreviewMeetings(meetings: Meeting[], lead: MeetingDigestLead, now: Date) {
+  const dueDay = dayNumber(now) + MEETING_DIGEST_LEADS[lead];
+  return meetings.filter((meeting) => dayNumber(new Date(meeting.start)) === dueDay);
+}
+
 export function selectMeetingDigestTargets(
   meetings: Meeting[],
   now: Date,
@@ -213,14 +200,8 @@ export function selectMeetingDigestTargets(
   },
 ): MeetingDigestTarget[] {
   const targets: MeetingDigestTarget[] = [];
-  for (const [lead, days] of Object.entries(MEETING_DIGEST_LEADS) as [
-    MeetingDigestLead,
-    number,
-  ][]) {
-    const dueDay = dayNumber(new Date(now.getTime() + days * DAY_MS));
-    for (const meeting of meetings) {
-      const start = new Date(meeting.start);
-      if (Number.isNaN(start.getTime()) || dayNumber(start) !== dueDay) continue;
+  for (const lead of ['day', 'week'] as const) {
+    for (const meeting of duePreviewMeetings(meetings, lead, now)) {
       const target = buildMeetingDigestTarget(
         meeting,
         lead,

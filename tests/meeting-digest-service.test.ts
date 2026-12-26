@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../src/config.js';
-import { LlmRunBudget } from '../src/llm-budget.js';
-import { MeetingDigestWriter } from '../src/services/llm/meeting-digest-writer.js';
+import { LlmRunBudget } from '../src/services/llm/budget.js';
+import { MeetingDigestWriter } from '../src/services/llm/tasks/meeting-digest-writer.js';
 import {
   isStandingAgendaItem,
   updateMeetingDigests,

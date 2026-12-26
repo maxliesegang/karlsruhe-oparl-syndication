@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseJudgment } from '../src/services/llm/opencode-paper-location-judge.js';
+import { parseJudgment } from '../src/services/llm/tasks/paper-location-judge.js';
 import { mapUnits, SpatialUnit } from '../src/locations/spatial.js';
 import { geometrySchema, validateLocationArtifacts } from '../src/locations/contract.js';
 

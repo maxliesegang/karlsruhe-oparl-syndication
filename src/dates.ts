@@ -32,12 +32,12 @@ export function latestValidDate(...values: (string | Date | null | undefined)[])
   return latest;
 }
 
-const YEARS_TO_KEEP = 3;
+const RECENT_YEARS = 3;
 
 /**
  * True when `dateString` parses to a date within the current or the preceding
- * `YEARS_TO_KEEP - 1` calendar years (e.g. 2024–2026 when run in 2026). This is
- * the window in which an attachment's PDF text is worth extracting and keeping.
+ * `RECENT_YEARS - 1` calendar years (e.g. 2024–2026 when run in 2026). This is
+ * the window for priority extraction. Older files use the backfill queue.
  *
  * Parsing the date and comparing the calendar year — instead of the previous
  * substring year-match — avoids false positives from a recent-year fragment
@@ -48,6 +48,6 @@ export function isRecentFileDate(dateString: string): boolean {
   const date = parseValidDate(dateString);
   if (!date) return false;
   // UTC, so the cut-off year does not depend on the machine's timezone.
-  const oldestYearToKeep = new Date().getUTCFullYear() - (YEARS_TO_KEEP - 1);
+  const oldestYearToKeep = new Date().getUTCFullYear() - (RECENT_YEARS - 1);
   return date.getUTCFullYear() >= oldestYearToKeep;
 }

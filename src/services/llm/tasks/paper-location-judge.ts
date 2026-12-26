@@ -1,25 +1,8 @@
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { generateText, Output } from 'ai';
+import { LlmClient } from '../client.js';
 import { z } from 'zod';
-import { checkedUnits, unitSchema } from '../../locations/spatial.js';
-import { logger } from '../../logger.js';
-import { PlaceRole } from '../../types/index.js';
-import { isEmptyResponse, salvageJsonObject, SESSION_HEADER } from './opencode-paper-summarizer.js';
-import {
-  GeneratedPaperLocationJudgment,
-  PaperLocationJudge,
-  PaperLocationJudgmentRequest,
-} from './paper-location-judge.js';
-
-export interface OpenCodePaperLocationJudgeOptions {
-  apiKey: string;
-  baseUrl: string;
-  model: string;
-  timeoutMs: number;
-  /** Tried once after `model` has returned nothing three times, as for summaries. */
-  fallbackModel?: string;
-  fetch?: typeof globalThis.fetch;
-}
+import { checkedUnits, unitSchema } from '../../../locations/spatial.js';
+import type { SpatialUnit } from '../../../locations/spatial.js';
+import { PlaceRole } from '../../../types/index.js';
 
 /**
  * A runaway guard, not a budget, as for the summaries: the answer is a short list,
@@ -28,8 +11,36 @@ export interface OpenCodePaperLocationJudgeOptions {
  * three attempts plus the fallback. Only generated tokens are billed.
  */
 const MAX_OUTPUT_TOKENS = 16000;
-/** Same provider behaviour as the summaries: an empty 200 is worth re-requesting. */
-const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
+
+export interface PaperLocationCandidateInput {
+  /** Short id the model must answer with (`O1`, `O2`, …); never a free-text name. */
+  id: string;
+  name: string;
+  kind: string;
+  quotes: string[];
+}
+
+export interface PaperLocationJudgmentRequest {
+  /** Provider conversation id; OpenCode Go rejects a request without one. */
+  sessionId: string;
+  heading: string;
+  contextText: string;
+  candidates: PaperLocationCandidateInput[];
+}
+
+export interface GeneratedPaperLocationJudgment {
+  /** Keyed by candidate id. Ids the request did not contain are dropped. */
+  places: Record<string, PlaceRole>;
+  units?: SpatialUnit[];
+  /** The model that answered, when it is not the judge's primary one. */
+  model?: string;
+}
+
+export interface PaperLocationJudge {
+  readonly providerName: string;
+  readonly model: string;
+  judge(request: PaperLocationJudgmentRequest): Promise<GeneratedPaperLocationJudgment>;
+}
 
 const judgmentSchema = z.object({
   units: z.array(unitSchema),
@@ -68,31 +79,14 @@ Antworte ausschließlich als JSON-Objekt:
 {"places":[{"id":"O1","role":"affected"},{"id":"O2","role":"context"}],"units":[{"form":"segment","targets":["O1"],"boundaries":[],"endpoints":["O2"],"locators":[]}]}
 Nenne jeden Kandidaten genau einmal. Verwende kein Markdown.`;
 
-/** OpenCode Go client for place judgments, sharing the summarizer's provider workarounds. */
-export class OpenCodePaperLocationJudge implements PaperLocationJudge {
-  readonly providerName = 'opencode-go';
-  readonly model: string;
-  private readonly languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly fallbackModel?: string;
-  private readonly fallbackLanguageModel?: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly timeoutMs: number;
-
-  constructor(options: OpenCodePaperLocationJudgeOptions) {
-    this.model = options.model;
-    this.timeoutMs = options.timeoutMs;
-    const provider = createOpenAICompatible({
-      name: this.providerName,
-      apiKey: options.apiKey,
-      baseURL: options.baseUrl.replace(/\/$/, ''),
-      fetch: options.fetch,
-    });
-    this.languageModel = provider(options.model);
-    if (options.fallbackModel && options.fallbackModel !== options.model) {
-      this.fallbackModel = options.fallbackModel;
-      this.fallbackLanguageModel = provider(options.fallbackModel);
-    }
+export class JsonPaperLocationJudge implements PaperLocationJudge {
+  constructor(private readonly client: LlmClient) {}
+  get model() {
+    return this.client.model;
   }
-
+  get providerName() {
+    return this.client.providerName;
+  }
   async judge(request: PaperLocationJudgmentRequest): Promise<GeneratedPaperLocationJudgment> {
     const candidates = request.candidates
       .map(
@@ -104,53 +98,16 @@ export class OpenCodePaperLocationJudge implements PaperLocationJudge {
     const prompt = `Vorlage: ${request.heading}\n\nKONTEXT BEGINN\n${request.contextText}\nKONTEXT ENDE\n\nORTSKANDIDATEN BEGINN\n${candidates}\nORTSKANDIDATEN ENDE`;
     const ids = new Set(request.candidates.map(({ id }) => id));
 
-    let lastEmptyResponse: unknown;
-    for (let attempt = 1; attempt <= MAX_EMPTY_RESPONSE_ATTEMPTS; attempt++) {
-      try {
-        const output = await this.requestObject(this.languageModel, prompt, request.sessionId);
-        return parseJudgment(output, ids);
-      } catch (error) {
-        if (!isEmptyResponse(error)) throw error;
-        lastEmptyResponse = error;
-        logger.debug(
-          `Empty location response for ${request.sessionId} (attempt ${attempt}/${MAX_EMPTY_RESPONSE_ATTEMPTS}); requesting again.`,
-        );
-      }
-    }
-    if (!this.fallbackLanguageModel || !this.fallbackModel) throw lastEmptyResponse;
-    logger.info(
-      `${this.model} returned nothing for ${request.sessionId} after ${MAX_EMPTY_RESPONSE_ATTEMPTS} attempts; falling back to ${this.fallbackModel}.`,
-    );
-    const output = await this.requestObject(this.fallbackLanguageModel, prompt, request.sessionId);
-    return { ...parseJudgment(output, ids), model: this.fallbackModel };
-  }
-
-  private async requestObject(
-    languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>,
-    prompt: string,
-    sessionId: string,
-  ): Promise<unknown> {
-    try {
-      const { output } = await generateText({
-        model: languageModel,
-        system: SYSTEM_PROMPT,
-        prompt,
-        temperature: 0,
-        maxOutputTokens: MAX_OUTPUT_TOKENS,
-        maxRetries: 3,
-        timeout: this.timeoutMs,
-        headers: { [SESSION_HEADER]: sessionId },
-        output: Output.json(),
-      });
-      return output;
-    } catch (error) {
-      const salvaged = salvageJsonObject(error);
-      if (salvaged === undefined) throw error;
-      return salvaged;
-    }
+    const result = await this.client.generateJson({
+      sessionId: request.sessionId,
+      system: SYSTEM_PROMPT,
+      prompt,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      parse: (value) => parseJudgment(value, ids),
+    });
+    return result.model === this.model ? result.value : { ...result.value, model: result.model };
   }
 }
-
 export function parseJudgment(
   raw: unknown,
   ids: ReadonlySet<string>,

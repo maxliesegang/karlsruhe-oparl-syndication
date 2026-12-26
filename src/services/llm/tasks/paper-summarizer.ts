@@ -1,22 +1,32 @@
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { generateText, NoObjectGeneratedError, NoOutputGeneratedError, Output } from 'ai';
+import { LlmClient } from '../client.js';
 import { z } from 'zod';
-import { logger } from '../../logger.js';
-import { GeneratedPaperSummary } from '../../types/index.js';
-import { replaceInvalidXmlCharacters } from '../../xml-text.js';
-import { PaperSummarizer, PaperSummaryRequest } from './paper-summarizer.js';
+import { replaceInvalidXmlCharacters } from '../../../xml-text.js';
+import { GeneratedPaperSummary } from '../../../types/index.js';
 
-export interface OpenCodePaperSummarizerOptions {
-  apiKey: string;
-  baseUrl: string;
-  model: string;
-  timeoutMs: number;
+export interface PaperSummaryRequest {
+  heading: string;
   /**
-   * Model to try once after `model` has returned nothing three times. Same
-   * provider, same key — only a second model id. Leave unset to fail instead.
+   * Stable conversation id for the provider. OpenCode Go rejects a request without
+   * one (`MissingSessionID`, HTTP 400, not retryable) and uses it to route and to
+   * cache the repeated prompt prefix. One paper is one conversation: every chunk,
+   * reduction level and corrective retry of a paper shares its id, and the id is
+   * derived from the paper so it stays the same across runs.
    */
-  fallbackModel?: string;
-  fetch?: typeof globalThis.fetch;
+  sessionId: string;
+  /** Structured paper metadata and public consultation history, repeated for every chunk. */
+  contextText: string;
+  sourceText: string;
+  partial: boolean;
+  /** Numeric literals rejected by the deterministic grounding check on the previous attempt. */
+  numericLiteralsToCorrect?: string[];
+  /** References to numbered parts of the paper ("Ziffer 2") found on the previous attempt. */
+  itemReferencesToCorrect?: string[];
+}
+
+export interface PaperSummarizer {
+  readonly providerName: string;
+  readonly model: string;
+  summarize(request: PaperSummaryRequest): Promise<GeneratedPaperSummary>;
 }
 
 /**
@@ -25,7 +35,7 @@ export interface OpenCodePaperSummarizerOptions {
  * model's preamble counts against this limit, and a model cut off mid-reasoning
  * returns nothing — which reads as the provider's "empty response" and costs
  * three attempts plus the fallback model. Only generated tokens are billed, so
- * the slack is free; spend is bounded per run (`SUMMARY_MAX_ITEMS_PER_RUN`,
+ * the slack is free; spend is bounded per run (`LLM_MAX_REQUESTS_PER_RUN`,
  * `LLM_BUDGET_MINUTES`, quota pacing), never per request.
  *
  * Raised from 1600 on 2026-11-04. In a 20-paper test of citation-carrying key
@@ -34,21 +44,6 @@ export interface OpenCodePaperSummarizerOptions {
  * The meeting previews hit the same cliff at 4000 (see the digest writer).
  */
 const MAX_OUTPUT_TOKENS = 16000;
-
-/** Conversation id header OpenCode Go requires on every request. */
-export const SESSION_HEADER = 'x-opencode-session';
-
-/**
- * The provider intermittently answers 200 with nothing usable, and it is not the
- * input: with glm-5.3-flash this hit 5.4% of papers on 2026-09-14, including
- * `papers/54547` hours after the same model summarized the same text. A plain
- * second request healed 42 of 56 such papers, so spend it here instead of
- * leaving the paper to the next scheduled run. Only responses that carry nothing
- * are retried — a schema or grounding rejection is a different failure and stays
- * one request.
- */
-const MAX_EMPTY_RESPONSE_ATTEMPTS = 3;
-
 const summarySchema = z.object({
   summary: z.string().min(1).describe('Ein bis zwei kurze deutsche Sätze.'),
   // Deliberately unbounded: `normalizeGeneratedPaperSummary` slices to four.
@@ -118,31 +113,14 @@ Belege für Kernaussagen:
 Verweise nicht auf Bezeichnungen, die du nicht erklärst („Variante C“, „Modell 2“): nenne die Sache oder erläutere die Bezeichnung kurz.
 Verwende kein Markdown und keine HTML-Tags.`;
 
-/** OpenCode Go client built on the OpenAI-compatible adapter recommended by OpenCode. */
-export class OpenCodePaperSummarizer implements PaperSummarizer {
-  readonly providerName = 'opencode-go';
-  readonly model: string;
-  private readonly languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly fallbackModel?: string;
-  private readonly fallbackLanguageModel?: ReturnType<ReturnType<typeof createOpenAICompatible>>;
-  private readonly timeoutMs: number;
-
-  constructor(options: OpenCodePaperSummarizerOptions) {
-    this.model = options.model;
-    this.timeoutMs = options.timeoutMs;
-    const provider = createOpenAICompatible({
-      name: this.providerName,
-      apiKey: options.apiKey,
-      baseURL: options.baseUrl.replace(/\/$/, ''),
-      fetch: options.fetch,
-    });
-    this.languageModel = provider(options.model);
-    if (options.fallbackModel && options.fallbackModel !== options.model) {
-      this.fallbackModel = options.fallbackModel;
-      this.fallbackLanguageModel = provider(options.fallbackModel);
-    }
+export class JsonPaperSummarizer implements PaperSummarizer {
+  constructor(private readonly client: LlmClient) {}
+  get model() {
+    return this.client.model;
   }
-
+  get providerName() {
+    return this.client.providerName;
+  }
   async summarize(request: PaperSummaryRequest): Promise<GeneratedPaperSummary> {
     const qualifier = request.partial
       ? 'Der Quelltext besteht aus Teilzusammenfassungen einer längeren Vorlage.'
@@ -157,108 +135,19 @@ export class OpenCodePaperSummarizer implements PaperSummarizer {
       : '';
     const prompt = `${qualifier}${numericCorrection}${itemReferenceCorrection}\n\nVorlage: ${request.heading}\n\nSTRUKTURIERTER KONTEXT BEGINN\n${request.contextText}\nSTRUKTURIERTER KONTEXT ENDE\n\nDOKUMENTTEXT BEGINN\n${request.sourceText}\nDOKUMENTTEXT ENDE`;
 
-    let lastEmptyResponse: unknown;
-    for (let attempt = 1; attempt <= MAX_EMPTY_RESPONSE_ATTEMPTS; attempt++) {
-      try {
-        const output = await this.requestSummaryObject(
-          this.languageModel,
-          prompt,
-          request.sessionId,
-        );
-        return normalizeGeneratedPaperSummary(toGeneratedPaperSummary(summarySchema.parse(output)));
-      } catch (error) {
-        if (!isEmptyResponse(error)) throw error;
-        lastEmptyResponse = error;
-        logger.debug(
-          `Empty response for ${request.sessionId} (attempt ${attempt}/${MAX_EMPTY_RESPONSE_ATTEMPTS}); requesting again.`,
-        );
-      }
-    }
-
-    // Some inputs come back empty however often they are re-requested, and a
-    // different model answers them: mimo-v2.5 summarized papers/54641 while
-    // glm-5.3-flash returned nothing four times. Without this the paper stays
-    // in the feed with no summary at all until some later run happens to
-    // succeed. The record names the model that answered, so a fallback text is
-    // visible as such rather than silently attributed to the primary model.
-    if (!this.fallbackLanguageModel || !this.fallbackModel) throw lastEmptyResponse;
-    logger.info(
-      `${this.model} returned nothing for ${request.sessionId} after ${MAX_EMPTY_RESPONSE_ATTEMPTS} attempts; falling back to ${this.fallbackModel}.`,
-    );
-    const output = await this.requestSummaryObject(
-      this.fallbackLanguageModel,
+    const result = await this.client.generateJson({
+      sessionId: request.sessionId,
+      system: SYSTEM_PROMPT,
       prompt,
-      request.sessionId,
-    );
-    return {
-      ...normalizeGeneratedPaperSummary(toGeneratedPaperSummary(summarySchema.parse(output))),
-      provider: this.providerName,
-      model: this.fallbackModel,
-    };
-  }
-
-  /** One request. Throws when the response carries no usable object. */
-  private async requestSummaryObject(
-    languageModel: ReturnType<ReturnType<typeof createOpenAICompatible>>,
-    prompt: string,
-    sessionId: string,
-  ): Promise<unknown> {
-    try {
-      const { output } = await generateText({
-        model: languageModel,
-        system: SYSTEM_PROMPT,
-        prompt,
-        temperature: 0,
-        maxOutputTokens: MAX_OUTPUT_TOKENS,
-        maxRetries: 3,
-        timeout: this.timeoutMs,
-        // OpenCode Go answers a request without this header with HTTP 400
-        // `MissingSessionID`, which axios-retry cannot help with. It is per
-        // request rather than per client so every chunk and retry of one paper
-        // shares a session while different papers stay separate conversations.
-        headers: { [SESSION_HEADER]: sessionId },
-        // OpenCode's compatible endpoint supports JSON mode. Validate the returned
-        // value locally with Zod instead of claiming provider-side JSON Schema support.
-        output: Output.json(),
-      });
-      return output;
-    } catch (error) {
-      // The model sometimes wraps its JSON in a reasoning or code-fence preamble,
-      // which the SDK's strict parse rejects outright. The object is right there
-      // in the rejected text, so recover it rather than spending another request.
-      const salvaged = salvageJsonObject(error);
-      if (salvaged === undefined) throw error;
-      return salvaged;
-    }
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      parse: (value) =>
+        normalizeGeneratedPaperSummary(toGeneratedPaperSummary(summarySchema.parse(value))),
+    });
+    return result.model === this.model
+      ? result.value
+      : { ...result.value, model: result.model, provider: result.provider };
   }
 }
-
-/**
- * Whether the provider returned nothing this client can use: an empty response,
- * or a response whose text held no balanced JSON object for `salvageJsonObject`.
- */
-export function isEmptyResponse(error: unknown): boolean {
-  return NoOutputGeneratedError.isInstance(error) || NoObjectGeneratedError.isInstance(error);
-}
-
-/**
- * Recover the JSON object from a response the SDK could not parse. Returns
- * `undefined` when the text holds no balanced object — a response truncated by
- * `MAX_OUTPUT_TOKENS` is a real failure and must stay one.
- */
-export function salvageJsonObject(error: unknown): unknown {
-  if (!NoObjectGeneratedError.isInstance(error) || !error.text) return undefined;
-  const text = error.text.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/```[a-z]*|```/g, '');
-  const start = text.indexOf('{');
-  const end = text.lastIndexOf('}');
-  if (start === -1 || end <= start) return undefined;
-  try {
-    return JSON.parse(text.slice(start, end + 1));
-  } catch {
-    return undefined;
-  }
-}
-
 /** The schema accepts a key point with or without its quote; carry both, index-aligned. */
 function toGeneratedPaperSummary(parsed: ParsedSummary): GeneratedPaperSummary {
   const keyPoints = parsed.keyPoints.map((point) =>

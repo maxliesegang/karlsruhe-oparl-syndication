@@ -1,10 +1,15 @@
+import { LlmClient, salvageJsonObject } from '../src/services/llm/client.js';
+import { completion } from './llm-completion.js';
 import { NoObjectGeneratedError } from 'ai';
 import { describe, expect, it, vi } from 'vitest';
 import {
   normalizeGeneratedPaperSummary,
-  OpenCodePaperSummarizer,
-  salvageJsonObject,
-} from '../src/services/llm/opencode-paper-summarizer.js';
+  JsonPaperSummarizer,
+} from '../src/services/llm/tasks/paper-summarizer.js';
+
+function createSummarizer(options: ConstructorParameters<typeof LlmClient>[0]) {
+  return new JsonPaperSummarizer(new LlmClient(options));
+}
 
 describe('OpenCode paper summary normalization', () => {
   it('bounds and sanitizes validated public fields', () => {
@@ -42,7 +47,7 @@ describe('OpenCode paper summary normalization', () => {
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       ),
     );
-    const summarizer = new OpenCodePaperSummarizer({
+    const summarizer = createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'deepseek-v4-flash',
@@ -138,7 +143,7 @@ describe('OpenCode paper summary normalization', () => {
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       ),
     );
-    const summarizer = new OpenCodePaperSummarizer({
+    const summarizer = createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'deepseek-v4-flash',
@@ -188,7 +193,7 @@ describe('OpenCode paper summary tolerance', () => {
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       ),
     );
-    const summarizer = new OpenCodePaperSummarizer({
+    const summarizer = createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'deepseek-v4-flash',
@@ -235,21 +240,8 @@ describe('salvaging an unparseable response', () => {
   });
 });
 
-function completion(content: string): Response {
-  return new Response(
-    JSON.stringify({
-      id: 'completion-retry',
-      created: 1,
-      model: 'deepseek-v4-flash',
-      choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content } }],
-      usage: { prompt_tokens: 100, completion_tokens: 20, total_tokens: 120 },
-    }),
-    { status: 200, headers: { 'Content-Type': 'application/json' } },
-  );
-}
-
-function summarizerWith(fetchMock: typeof globalThis.fetch): OpenCodePaperSummarizer {
-  return new OpenCodePaperSummarizer({
+function summarizerWith(fetchMock: typeof globalThis.fetch): JsonPaperSummarizer {
+  return createSummarizer({
     apiKey: 'test-key',
     baseUrl: 'https://opencode.example/zen/go/v1/',
     model: 'deepseek-v4-flash',
@@ -320,8 +312,8 @@ describe('OpenCode empty-response retry', () => {
 describe('OpenCode fallback model', () => {
   const good = '{"summary":"Die Vorlage schl\u00e4gt einen Umbau vor.","keyPoints":["Ein Punkt"]}';
 
-  function fallbackSummarizer(fetchMock: typeof globalThis.fetch): OpenCodePaperSummarizer {
-    return new OpenCodePaperSummarizer({
+  function fallbackSummarizer(fetchMock: typeof globalThis.fetch): JsonPaperSummarizer {
+    return createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'deepseek-v4-flash',
@@ -388,7 +380,7 @@ describe('OpenCode fallback model', () => {
 
   it('ignores a fallback that repeats the primary model', async () => {
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(completion('')));
-    const summarizer = new OpenCodePaperSummarizer({
+    const summarizer = createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'deepseek-v4-flash',
@@ -425,7 +417,7 @@ describe('OpenCode key point quotes', () => {
   }
 
   function summarizeWith(fetchMock: typeof globalThis.fetch) {
-    return new OpenCodePaperSummarizer({
+    return createSummarizer({
       apiKey: 'test-key',
       baseUrl: 'https://opencode.example/zen/go/v1/',
       model: 'mimo-v2.6-pro',

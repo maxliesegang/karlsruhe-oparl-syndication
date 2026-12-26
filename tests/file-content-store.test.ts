@@ -6,7 +6,7 @@ import { canonicalStringify } from '../src/docs-files.js';
 
 // The store schedules PDF extraction on load/add via the extraction queue.
 // Stub the queue so tests never touch the network and can assert scheduling.
-const queueAdd = vi.fn();
+const queueAdd = vi.fn().mockReturnValue(true);
 vi.mock('../src/services/pdf-extraction-queue.js', () => ({
   pdfExtractionQueue: {
     add: (...args: unknown[]) => queueAdd(...args),
@@ -230,7 +230,11 @@ describe('FileContentStore directory loader round-trip', () => {
     ).toEqual(['https://ris/files/100', 'https://ris/files/200']);
     expect(reader.getById('https://ris/files/100')?.extractedText).toBe('extracted body');
     // OParlFile 200 has no extracted text yet, so extraction is scheduled for it.
-    expect(queueAdd).toHaveBeenCalledWith('https://ris/files/200/download', expect.any(Function));
+    expect(queueAdd).toHaveBeenCalledWith(
+      'https://ris/files/200/download',
+      expect.any(Function),
+      expect.any(Function),
+    );
   });
 
   it('does not rewrite unchanged metadata after a reload', async () => {
@@ -312,4 +316,53 @@ describe('FileContentStore legacy migration', () => {
     await store.loadFromDisk();
     expect(store.getAll()).toHaveLength(0);
   });
+});
+
+it('preserves historical text and backfills only the newest missing PDFs within the cap', async () => {
+  const store = new FileContentStore(tmpDir);
+  config.extractPdfText = true;
+  store.add(
+    file('1', {
+      fileModified: '2010-01-01',
+      lastModifiedExtractedDate: '2010-01-01',
+      extractedText: 'archived',
+    }),
+  );
+  store.add(file('2', { fileModified: '2014-01-01' }));
+  store.add(file('3', { fileModified: '2018-01-01' }));
+  expect(queueAdd).not.toHaveBeenCalled();
+  await store.backfillHistoricalPdfs(1);
+  expect(queueAdd).toHaveBeenCalledOnce();
+  expect(queueAdd.mock.calls[0][0]).toBe('https://ris/files/3/download');
+  queueAdd.mock.calls[0][1]('historical text');
+  expect(store.getById('https://ris/files/1')?.extractedText).toBe('archived');
+  expect(store.getById('https://ris/files/3')?.lastModifiedExtractedDate).toBe('2018-01-01');
+  expect(store.drainChangedFileIds()).toContain('https://ris/files/3');
+});
+
+it('retries failed historical downloads after cooldown and ignores obsolete callbacks', async () => {
+  const { generationFailures } = await import('../src/store/failure-store.js');
+  generationFailures.clear();
+  const store = new FileContentStore(tmpDir);
+  config.extractPdfText = true;
+  try {
+    for (let i = 0; i < 2; i++) {
+      store.clear();
+      store.add(file('old', { fileModified: '2010-01-01' }));
+      await store.backfillHistoricalPdfs(1);
+      queueAdd.mock.calls[i][2]();
+    }
+    store.clear();
+    store.add(file('old', { fileModified: '2010-01-01' }));
+    await store.backfillHistoricalPdfs(1);
+    expect(queueAdd).toHaveBeenCalledTimes(2);
+    store.upsertFileMetadata(file('old', { fileModified: '2010-01-02' }));
+    await store.backfillHistoricalPdfs(1);
+    expect(queueAdd).toHaveBeenCalledTimes(3);
+    store.upsertFileMetadata(file('old', { fileModified: '2010-01-03' }));
+    queueAdd.mock.calls[2][1]('stale');
+    expect(store.getById('https://ris/files/old')?.extractedText).toBeUndefined();
+  } finally {
+    generationFailures.clear();
+  }
 });

@@ -1,3 +1,6 @@
+import { fingerprint, generationFailures } from './failure-store.js';
+import { documentTime } from '../services/pdf-extraction-policy.js';
+import type { OParlFile } from '../types/index.js';
 import { BaseStore } from './base-store.js';
 import { config } from '../config.js';
 import { FileContent } from '../types/file-content.js';
@@ -159,15 +162,15 @@ class FileContentStore extends BaseStore<FileContent> {
     this.scheduleExtractionIfNeeded(file);
   }
 
-  private clearExtractedText(file: FileContent): void {
-    const hadExtractedText = !!file.extractedText || !!file.lastModifiedExtractedDate;
-    file.lastModifiedExtractedDate = undefined;
-    file.extractedText = undefined;
-    if (hadExtractedText) {
-      this.changedFileIds.add(file.id);
-    }
+  private readonly dates = new Map<string, number>();
+  private readonly scheduled = new Map<string, string>();
+  registerDocumentDate(file: OParlFile) {
+    this.dates.set(file.id, documentTime(file));
   }
-
+  private recent(file: FileContent) {
+    const date = this.dates.get(file.id);
+    return isRecentFileDate(date === undefined ? file.fileModified : new Date(date).toISOString());
+  }
   private applyExtractedText(file: FileContent, text: string, extractedForModified: string): void {
     const changed =
       file.extractedText !== text || file.lastModifiedExtractedDate !== extractedForModified;
@@ -179,26 +182,57 @@ class FileContentStore extends BaseStore<FileContent> {
     }
   }
 
-  private scheduleExtractionIfNeeded(file: FileContent): void {
-    if (!isRecentFileDate(file.fileModified)) {
-      this.clearExtractedText(file);
-      return;
-    }
+  private needsExtraction(file: FileContent) {
+    return !file.extractedText || file.lastModifiedExtractedDate !== file.fileModified;
+  }
 
-    const needsExtraction =
-      config.extractPdfText &&
-      (file.fileModified !== file.lastModifiedExtractedDate ||
-        (file.lastModifiedExtractedDate && !file.extractedText));
+  private scheduleExtractionIfNeeded(file: FileContent, historical = false): boolean {
+    if (
+      !config.extractPdfText ||
+      !this.needsExtraction(file) ||
+      (!historical && !this.recent(file))
+    )
+      return false;
+    const { fileModified, downloadUrl, id } = file;
+    const key = 'pdf:' + id;
+    const input = fingerprint(fileModified, downloadUrl);
+    if (this.scheduled.get(id) === input || generationFailures.cooling(key, input, !historical))
+      return false;
+    const current = () => file.fileModified === fileModified && file.downloadUrl === downloadUrl;
+    const accepted = pdfExtractionQueue.add(
+      downloadUrl,
+      (text) => {
+        if (!current()) return;
+        this.applyExtractedText(file, text, fileModified);
+        generationFailures.reset(key);
+      },
+      () => {
+        if (current()) generationFailures.fail(key, input);
+      },
+    );
+    if (accepted) this.scheduled.set(id, input);
+    return accepted;
+  }
 
-    if (needsExtraction) {
-      const fileModifiedAtSchedule = file.fileModified;
-      pdfExtractionQueue.add(file.downloadUrl, (text) => {
-        if (file.fileModified !== fileModifiedAtSchedule) {
-          return;
-        }
-        this.applyExtractedText(file, text, fileModifiedAtSchedule);
-      });
+  /** Called once after the current queue drains. Never discard historical text. */
+  async backfillHistoricalPdfs(limit = config.pdfBackfillMaxItemsPerRun) {
+    if (!config.extractPdfText) return;
+    const files = this.getAll();
+    const missing = files.filter((file) => this.needsExtraction(file));
+    const time = (file: FileContent) =>
+      this.dates.get(file.id) ?? (Date.parse(file.fileModified) || 0);
+    const historical = missing
+      .filter((file) => !this.recent(file))
+      .sort((a, b) => time(b) - time(a) || a.id.localeCompare(b.id, 'en'));
+    let scheduled = 0;
+    for (const file of historical) {
+      if (scheduled >= limit) break;
+      if (this.scheduleExtractionIfNeeded(file, true)) scheduled++;
     }
+    if (scheduled) await this.waitForPendingExtractions();
+    logger.info(
+      `PDF coverage: ${files.length - missing.filter((f) => this.needsExtraction(f)).length}/${files.length} current. Historical: ${scheduled} scheduled of ${historical.length} outstanding.`,
+    );
   }
 
   override removeById(id: string): boolean {
@@ -344,6 +378,7 @@ class FileContentStore extends BaseStore<FileContent> {
    * from. Returns the number of records now held.
    */
   private async hydrate(entries: readonly PersistedFileContentMetadata[]): Promise<number> {
+    this.scheduled.clear();
     const fileContentsById = new Map<string, FileContent>();
     const idsWithText = new Set<string>();
 
@@ -393,6 +428,8 @@ class FileContentStore extends BaseStore<FileContent> {
   clear(): void {
     super.clear();
     this.changedFileIds.clear();
+    this.scheduled.clear();
+    this.dates.clear();
     this.dirtyTextIds.clear();
     // Keep persistedMetadataById: --clear-cache only wipes in-memory records, and
     // the on-disk snapshot still describes what is physically on disk.

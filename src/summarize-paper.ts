@@ -1,7 +1,10 @@
+import { generationFailures } from './store/failure-store.js';
+import { LlmClient } from './services/llm/client.js';
+import { resolveModel } from './services/llm/models.js';
 import { config } from './config.js';
 import { recordBasename } from './docs-files.js';
 import { logger } from './logger.js';
-import { OpenCodePaperSummarizer } from './services/llm/opencode-paper-summarizer.js';
+import { JsonPaperSummarizer } from './services/llm/tasks/paper-summarizer.js';
 import { updatePaperSummaries } from './services/paper-summary-service.js';
 import { stores } from './store/index.js';
 import { Paper } from './types/index.js';
@@ -23,14 +26,16 @@ config.extractPdfText = false;
 await stores.loadFromDisk();
 const paper = resolvePaper(options.paper, stores.papers.getAll());
 const previous = stores.paperSummaries.getById(paper.id);
-const summarizer = new OpenCodePaperSummarizer({
-  apiKey: config.llmApiKey,
-  baseUrl: config.llmBaseUrl,
-  model: options.model,
-  // A targeted run names its model deliberately, so it must not quietly answer
-  // with a different one.
-  timeoutMs: config.summaryRequestTimeoutMs,
-});
+const summarizer = new JsonPaperSummarizer(
+  new LlmClient({
+    apiKey: config.llmApiKey,
+    baseUrl: config.llmBaseUrl,
+    model: options.model,
+    // A targeted run names its model deliberately, so it must not quietly answer
+    // with a different one.
+    timeoutMs: config.summaryRequestTimeoutMs,
+  }),
+);
 
 logger.info(
   `Generating summary for ${paper.reference} (${recordBasename(paper.id)}) with ${options.model}.`,
@@ -52,6 +57,8 @@ if (!generated || generated === previous) {
 }
 
 await stores.paperSummaries.saveToDisk();
+generationFailures.reset('paper-summary:' + paper.id);
+await generationFailures.saveToDisk();
 logger.info(`Saved docs/summaries/papers/${recordBasename(paper.id)}.json.`);
 
 function parseOptions(args: string[]): Options {
@@ -59,7 +66,7 @@ function parseOptions(args: string[]): Options {
   if (!paper) {
     throw new Error('Usage: npm run summarize -- --paper <reference-or-id> [--model <id>]');
   }
-  return { paper, model: readFlag(args, 'model') ?? config.llmModel };
+  return { paper, model: readFlag(args, 'model') ?? resolveModel('paper-summary').model };
 }
 
 function readFlag(args: string[], name: string): string | undefined {
