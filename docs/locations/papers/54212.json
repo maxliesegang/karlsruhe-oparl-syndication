@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-26T00:18:46.208Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54212",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "place|osm:poi:relation/4151078|": "affected",
+    "place|osm:poi:way/125626167|": "affected",
+    "place|osm:poi:way/126129628|": "affected",
+    "place|osm:poi:way/129539379|": "affected",
+    "place|osm:street:way/4145850|": "affected",
+    "place|osm:street:way/4197284|": "affected",
+    "place|osm:street:way/4212430|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "3c0dcd84f26cf0cdef46ef37888a3a269c7ebe765ad56d130a55f3149901239f",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:relation/4151078|",
+        "place|osm:street:way/4197284|",
+        "place|osm:street:way/4212430|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/129539379|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/125626167|",
+        "place|osm:street:way/4145850|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/126129628|"
+      ]
+    }
+  ]
+}

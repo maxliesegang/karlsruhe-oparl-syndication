@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-26T00:18:46.208Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54410",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "address|osm:address:relation/1555198:4|": "affected",
+    "place|osm:poi:node/3489585141|": "context",
+    "place|osm:poi:relation/12011069|": "context",
+    "place|osm:poi:relation/1555198|": "affected",
+    "place|osm:poi:way/160612274|": "context",
+    "place|osm:poi:way/4068415|": "context",
+    "place|osm:poi:way/4604409|": "context",
+    "place|osm:poi:way/4711320|": "context",
+    "place|osm:street:way/134898037|": "context",
+    "place|osm:street:way/150939210|": "context",
+    "place|osm:street:way/157435096|": "context",
+    "place|osm:street:way/160723616|": "context",
+    "place|osm:street:way/160949108|": "context",
+    "place|osm:street:way/3100643|": "context",
+    "place|osm:street:way/3100654|": "context",
+    "place|osm:street:way/3390779|": "context",
+    "place|osm:street:way/3390786|": "context",
+    "place|osm:street:way/3428809|": "context",
+    "place|osm:street:way/3431090|": "context",
+    "place|osm:street:way/3454180|": "context",
+    "place|osm:street:way/3527422|": "context",
+    "place|osm:street:way/3527424|": "context",
+    "place|osm:street:way/3527437|": "context",
+    "place|osm:street:way/3527438|": "context",
+    "place|osm:street:way/3527439|": "context",
+    "place|osm:street:way/3527662|": "context",
+    "place|osm:street:way/3527665|": "context",
+    "place|osm:street:way/3527802|": "context",
+    "place|osm:street:way/3528409|": "context",
+    "place|osm:street:way/4211383|": "context"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "a9de03748cd135b06d3d30953e2a3a4b0e74e9d2b62e3517fdb7d8b2be707a4f",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:relation/1555198:4|",
+        "place|osm:poi:relation/1555198|"
+      ]
+    }
+  ]
+}

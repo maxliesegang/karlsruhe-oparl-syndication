@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-26T00:18:46.208Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54458",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "place|osm:poi:node/7572065098|": "affected",
+    "place|osm:poi:way/119758612|": "context",
+    "place|osm:poi:way/4050001|": "affected",
+    "place|osm:street:way/153183974|": "affected",
+    "place|osm:street:way/26661547|": "context",
+    "place|osm:street:way/4293643|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "7d3b7c35d9d1eacc1b9ff4080f511167a8756f4b0c80c5752591ec25026a904b",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/7572065098|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/4050001|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [
+        "place|osm:street:way/26661547|"
+      ],
+      "targets": [
+        "place|osm:street:way/153183974|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4293643|"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-26T00:18:46.208Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/54257",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "address|osm:street:way/132518242|614": "affected",
+    "address|osm:street:way/132518243|330": "affected",
+    "address|osm:street:way/132518243|74": "context",
+    "address|osm:street:way/145978000|387": "context",
+    "address|osm:street:way/30477286|51": "affected",
+    "address|osm:street:way/3924719|154": "context",
+    "address|osm:street:way/3924721|676": "context",
+    "address|osm:street:way/3924726|256": "affected",
+    "address|osm:street:way/3924726|317": "context",
+    "address|osm:street:way/4245972|187": "affected",
+    "address|osm:street:way/4245972|263": "context",
+    "address|osm:street:way/4257470|166": "context",
+    "address|osm:street:way/4257470|334": "affected",
+    "address|osm:street:way/4257471|356": "context",
+    "address|osm:street:way/4257471|675": "affected",
+    "address|osm:street:way/4257472|500": "affected",
+    "address|osm:street:way/4377540|175": "affected",
+    "address|osm:street:way/4404633|253": "context",
+    "address|osm:street:way/4404693|556": "context",
+    "address|osm:street:way/4404698|275": "context",
+    "address|osm:street:way/4404803|145": "affected",
+    "address|osm:street:way/4404805|108": "affected",
+    "address|osm:street:way/4404806|221": "context",
+    "address|osm:street:way/4404806|237": "affected",
+    "address|osm:street:way/4404808|572": "affected",
+    "address|osm:street:way/4405000|312": "affected",
+    "address|osm:street:way/4405000|358": "context",
+    "address|osm:street:way/4405001|300": "affected",
+    "address|osm:street:way/4405001|774": "context",
+    "place|osm:street:way/4407140|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "8f403f26c511b34e7da8b84b463ef901017f586bfb68c80497667f722b7a1f11",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/132518242|614"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/132518243|330"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/30477286|51"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/3924726|256"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4245972|187"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4257470|334"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4257471|675"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4257472|500"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4377540|175"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4404803|145"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4404805|108"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4404806|237"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4404808|572"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4405000|312"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4405001|300"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "segment",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4407140|"
+      ]
+    }
+  ]
+}
