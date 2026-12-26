@@ -24,7 +24,7 @@ const FILE_CONTENT_DIRECTORY = 'file-contents';
 const LEGACY_INDEX_FILE_NAME = 'file-contents.json';
 // Obsolete: extracted text used to be duplicated into bulk-load chunk files.
 // Per-record files (CONTENT_DIR) are now the single source of truth; this
-// directory is removed on the next persist. See AGENTS.md.
+// directory is removed on the next persist.
 const OBSOLETE_CHUNKS_DIRECTORY = 'file-contents-chunks';
 
 /**

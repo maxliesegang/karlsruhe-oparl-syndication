@@ -87,8 +87,8 @@ export const config = {
     'LLM_BASE_URL',
     process.env.LLM_BASE_URL || 'https://opencode.ai/zen/go/v1/',
   ),
-  // `npm run models` lists what the endpoint currently serves; AGENTS.md records
-  // what was measured. mimo-v2.6-pro answered 33 of 34 bake-off papers (p50 ~18 s)
+  // `npm run models` lists what the endpoint currently serves; documentation/llm.md
+  // records what was measured. mimo-v2.6-pro answered 33 of 34 bake-off papers (p50 ~18 s)
   // on 2026-10-21, while glm-5.3-flash, the previous default, returned nothing on
   // most requests and left 59 of ~100 October summaries to the fallback.
   llmModel: process.env.LLM_MODEL || 'mimo-v2.6-pro',
