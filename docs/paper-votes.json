@@ -19,6 +19,7 @@
     "volt": "Volt"
   },
   "missing": {
+    "600671": "2026-12-26",
     "610531": "2026-12-26",
     "619813": "2026-12-26",
     "619814": "2026-12-26",
@@ -91,6 +92,10 @@
   },
   "readerVersion": 1,
   "unreadable": {
+    "21604": "no-panel",
+    "145508": "no-panel",
+    "596093": "no-panel",
+    "602866": "no-printed-totals",
     "604365": "no-printed-totals",
     "607552": "totals-differ",
     "607553": "totals-differ",
@@ -286,6 +291,10557 @@
   },
   "version": 1,
   "votes": {
+    "597411": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597412": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "ja": 8,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 47,
+        "keine": 1
+      }
+    },
+    "597413": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "nein": 1
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 7,
+          "keine": 1,
+          "nein": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 41,
+        "keine": 2,
+        "nein": 5
+      }
+    },
+    "597414": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "enthaltung": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "nein": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 1,
+          "keine": 1,
+          "nein": 8
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 19,
+        "keine": 1,
+        "nein": 28
+      }
+    },
+    "597415": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 2,
+          "keine": 1,
+          "nein": 7
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 23,
+        "keine": 1,
+        "nein": 25
+      }
+    },
+    "597416": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "keine": 2,
+          "nein": 7
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 5,
+          "nein": 5
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 8,
+        "nein": 38
+      }
+    },
+    "597417": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 3,
+          "nein": 7
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 3,
+        "nein": 43
+      }
+    },
+    "597418": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 1,
+        "nein": 45
+      }
+    },
+    "597419": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 1,
+        "nein": 45
+      }
+    },
+    "597420": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 1,
+        "nein": 45
+      }
+    },
+    "597421": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 1,
+        "nein": 2
+      }
+    },
+    "597422": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 4,
+        "keine": 1,
+        "nein": 44
+      }
+    },
+    "597423": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 6,
+        "keine": 1,
+        "nein": 42
+      }
+    },
+    "597424": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 6,
+        "keine": 2,
+        "nein": 41
+      }
+    },
+    "597425": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 4,
+        "keine": 3,
+        "nein": 42
+      }
+    },
+    "597426": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "nein": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 1,
+          "ja": 8
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 1,
+          "nein": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 3,
+        "ja": 41,
+        "keine": 1,
+        "nein": 4
+      }
+    },
+    "597427": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "nein": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 1,
+        "nein": 2
+      }
+    },
+    "597428": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "keine": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 18,
+        "keine": 2,
+        "nein": 29
+      }
+    },
+    "597429": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 13,
+        "ja": 34,
+        "keine": 2
+      }
+    },
+    "597430": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 48,
+        "keine": 1
+      }
+    },
+    "597431": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 2,
+        "nein": 2
+      }
+    },
+    "597432": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597433": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 45,
+        "keine": 2
+      }
+    },
+    "597434": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "ja": 8,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 42,
+        "keine": 3,
+        "nein": 2
+      }
+    },
+    "597435": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 4,
+        "keine": 1,
+        "nein": 44
+      }
+    },
+    "597436": {
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 11,
+        "ja": 3,
+        "keine": 2,
+        "nein": 33
+      }
+    },
+    "597437": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "ja": 8,
+          "keine": 1
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 25,
+        "keine": 2,
+        "nein": 21
+      }
+    },
+    "597438": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 6,
+          "keine": 4
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 30,
+        "keine": 8,
+        "nein": 11
+      }
+    },
+    "597439": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 7,
+          "keine": 3
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "597440": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597441": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597442": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "nein": 2
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 23,
+        "keine": 2,
+        "nein": 24
+      }
+    },
+    "597443": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 5,
+        "keine": 2,
+        "nein": 42
+      }
+    },
+    "597743": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 44,
+        "keine": 3
+      }
+    },
+    "597744": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "keine": 1,
+          "nein": 1
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 4,
+        "nein": 42
+      }
+    },
+    "597745": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597746": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597747": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597748": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597750": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597751": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "597752": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "597753": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597754": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "597755": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "597756": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "597757": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597758": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597759": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597760": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "597761": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "enthaltung": 8,
+          "ja": 1
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 8,
+        "ja": 2,
+        "keine": 4,
+        "nein": 35
+      }
+    },
+    "598165": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598166": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 44,
+        "keine": 3
+      }
+    },
+    "598167": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 44,
+        "keine": 3
+      }
+    },
+    "598168": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "598169": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598170": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "598171": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 31,
+        "keine": 3,
+        "nein": 15
+      }
+    },
+    "598172": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 31,
+        "keine": 3,
+        "nein": 15
+      }
+    },
+    "598173": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "598174": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598577": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 9,
+          "keine": 4
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "598578": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 5,
+          "keine": 1,
+          "nein": 3
+        },
+        "kult": {
+          "ja": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 32,
+        "keine": 5,
+        "nein": 12
+      }
+    },
+    "598579": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 3,
+          "nein": 10
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 1,
+          "nein": 8
+        },
+        "kult": {
+          "ja": 2,
+          "nein": 3
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 6,
+        "keine": 4,
+        "nein": 39
+      }
+    },
+    "598580": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 3,
+          "nein": 10
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 2,
+          "nein": 7
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 12,
+        "keine": 4,
+        "nein": 33
+      }
+    },
+    "598581": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 28,
+        "keine": 4,
+        "nein": 17
+      }
+    },
+    "598582": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "598583": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "598584": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598585": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598586": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 27,
+        "keine": 4,
+        "nein": 18
+      }
+    },
+    "598587": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 3,
+          "nein": 10
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 18,
+        "keine": 4,
+        "nein": 27
+      }
+    },
+    "598588": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598589": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598590": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 1,
+          "nein": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 41,
+        "keine": 5,
+        "nein": 1
+      }
+    },
+    "598591": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 1,
+          "keine": 3,
+          "nein": 9
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "enthaltung": 1,
+          "ja": 1,
+          "nein": 3
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 15,
+        "keine": 4,
+        "nein": 29
+      }
+    },
+    "598592": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "598593": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598594": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598595": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "598596": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "598597": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 3,
+          "nein": 10
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 33,
+        "keine": 4,
+        "nein": 12
+      }
+    },
+    "598598": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 42,
+        "keine": 4,
+        "nein": 2
+      }
+    },
+    "599497": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 1,
+          "nein": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 41,
+        "keine": 7,
+        "nein": 1
+      }
+    },
+    "599498": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "599499": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 44,
+        "keine": 4
+      }
+    },
+    "599500": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "599501": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 4,
+        "nein": 1
+      }
+    },
+    "599502": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "599503": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "599504": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "599505": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "599506": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "599507": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "enthaltung": 1,
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "nein": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 41,
+        "keine": 4,
+        "nein": 2
+      }
+    },
+    "599509": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 3,
+        "keine": 3,
+        "nein": 42
+      }
+    },
+    "599510": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "keine": 1
+        },
+        "gruene": {
+          "ja": 1,
+          "nein": 8
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 4,
+        "nein": 42
+      }
+    },
+    "599515": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 45,
+        "keine": 3
+      }
+    },
+    "599516": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 45,
+        "keine": 3
+      }
+    },
+    "599517": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 33,
+        "keine": 3,
+        "nein": 13
+      }
+    },
+    "599518": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 5
+      }
+    },
+    "599519": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "599520": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "keine": 1,
+          "nein": 1
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "keine": 1,
+          "nein": 8
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "keine": 1,
+          "nein": 8
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 6,
+        "keine": 6,
+        "nein": 36
+      }
+    },
+    "599524": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "602287": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602288": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602289": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 38,
+        "keine": 5,
+        "nein": 6
+      }
+    },
+    "602290": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602291": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602292": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 6,
+          "keine": 2,
+          "nein": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 40,
+        "keine": 6,
+        "nein": 1
+      }
+    },
+    "602293": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 41,
+        "keine": 7,
+        "nein": 1
+      }
+    },
+    "602294": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 42,
+        "keine": 5
+      }
+    },
+    "602296": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 40,
+        "keine": 6,
+        "nein": 3
+      }
+    },
+    "602297": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 39,
+        "keine": 7,
+        "nein": 3
+      }
+    },
+    "602298": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 3,
+        "ja": 38,
+        "keine": 8
+      }
+    },
+    "602299": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 4,
+          "nein": 9
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 31,
+        "keine": 7,
+        "nein": 11
+      }
+    },
+    "602300": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 41,
+        "keine": 8
+      }
+    },
+    "602301": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 40,
+        "keine": 9
+      }
+    },
+    "602302": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602303": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602304": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "keine": 1,
+          "nein": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 40,
+        "keine": 7,
+        "nein": 2
+      }
+    },
+    "602305": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 1,
+          "nein": 2
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 39,
+        "keine": 8,
+        "nein": 2
+      }
+    },
+    "602307": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "enthaltung": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 3,
+        "ja": 39,
+        "keine": 7
+      }
+    },
+    "602801": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602802": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 41,
+        "keine": 6,
+        "nein": 1
+      }
+    },
+    "602803": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602804": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602805": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602806": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602807": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "602808": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 4,
+        "nein": 1
+      }
+    },
+    "602809": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "602810": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "keine": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602814": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "nein": 1
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 8,
+          "keine": 1
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 12,
+        "ja": 27,
+        "keine": 5,
+        "nein": 5
+      }
+    },
+    "602827": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "602828": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602829": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602830": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "602831": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602832": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "602833": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602834": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602835": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 2,
+          "keine": 1,
+          "nein": 6
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 39,
+        "keine": 2,
+        "nein": 8
+      }
+    },
+    "602836": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 35,
+        "keine": 2,
+        "nein": 12
+      }
+    },
+    "602837": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "keine",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "602839": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 2,
+          "nein": 3
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 6,
+        "keine": 2,
+        "nein": 41
+      }
+    },
+    "602840": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 2,
+          "keine": 1,
+          "nein": 10
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 7,
+        "keine": 1,
+        "nein": 41
+      }
+    },
+    "602841": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602842": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 48,
+        "keine": 1
+      }
+    },
+    "602843": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "keine": 1,
+          "nein": 8
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 3,
+        "keine": 7,
+        "nein": 39
+      }
+    },
+    "602844": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602845": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "ja": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "nein": 1
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 3,
+        "ja": 42,
+        "keine": 3,
+        "nein": 1
+      }
+    },
+    "602846": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602847": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602848": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "keine": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 47,
+        "keine": 2
+      }
+    },
+    "602849": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "enthaltung": 1,
+          "ja": 1
+        },
+        "gruene": {
+          "keine": 1,
+          "nein": 8
+        },
+        "kult": {
+          "ja": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 30,
+        "keine": 2,
+        "nein": 16
+      }
+    },
+    "602850": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "keine": 1,
+          "nein": 8
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 2,
+        "keine": 2,
+        "nein": 45
+      }
+    },
+    "602851": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 1,
+          "keine": 1,
+          "nein": 11
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "nein": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 2,
+        "ja": 13,
+        "keine": 3,
+        "nein": 31
+      }
+    },
+    "602852": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "keine": 1,
+          "nein": 8
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 4,
+        "keine": 2,
+        "nein": 43
+      }
+    },
+    "602853": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "keine": 3,
+          "nein": 6
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 3,
+        "keine": 4,
+        "nein": 42
+      }
+    },
+    "602854": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "enthaltung": 2
+        },
+        "gruene": {
+          "enthaltung": 5,
+          "ja": 4
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "nein": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 10,
+        "ja": 9,
+        "keine": 1,
+        "nein": 29
+      }
+    },
+    "602855": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 4,
+          "ja": 5
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 5,
+        "ja": 14,
+        "keine": 2,
+        "nein": 28
+      }
+    },
+    "602856": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 10,
+        "keine": 4,
+        "nein": 35
+      }
+    },
+    "602857": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 4,
+          "keine": 5
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 27,
+        "keine": 9,
+        "nein": 13
+      }
+    },
+    "602864": {
+      "groups": {
+        "afd": {
+          "enthaltung": 2
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 46,
+        "keine": 1
+      }
+    },
+    "602867": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 41,
+        "keine": 8
+      }
+    },
+    "602868": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "keine": 1
+        },
+        "gruene": {
+          "ja": 5,
+          "keine": 4
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 37,
+        "keine": 12
+      }
+    },
+    "602869": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602870": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602871": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 40,
+        "keine": 9
+      }
+    },
+    "602872": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602873": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602874": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602875": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602876": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602877": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602878": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "enthaltung": 1,
+          "ja": 7,
+          "keine": 2
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 29,
+        "keine": 7,
+        "nein": 12
+      }
+    },
+    "602879": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "602880": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 41,
+        "keine": 5,
+        "nein": 3
+      }
+    },
+    "602881": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "602882": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602883": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602885": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602886": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "602887": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 33,
+        "keine": 4,
+        "nein": 12
+      }
+    },
+    "602888": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "602889": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 5,
+        "nein": 1
+      }
+    },
+    "603193": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 1,
+          "nein": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 6,
+        "nein": 1
+      }
+    },
+    "603194": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "603195": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 5
+      }
+    },
+    "603196": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 5
+      }
+    },
+    "603197": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "603198": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603199": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603200": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 37,
+        "keine": 4,
+        "nein": 8
+      }
+    },
+    "603201": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 2,
+          "nein": 11
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 2,
+          "nein": 1
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 30,
+        "keine": 6,
+        "nein": 12
+      }
+    },
+    "603202": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 10,
+        "ja": 34,
+        "keine": 5
+      }
+    },
+    "603203": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 4,
+        "keine": 5,
+        "nein": 40
+      }
+    },
+    "603204": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gfk": {
+          "nein": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "enthaltung": 1,
+          "keine": 1,
+          "nein": 3
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 11,
+        "keine": 5,
+        "nein": 32
+      }
+    },
+    "603205": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 2,
+          "nein": 8
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 17,
+        "keine": 6,
+        "nein": 26
+      }
+    },
+    "603206": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 18,
+        "keine": 4,
+        "nein": 27
+      }
+    },
+    "603207": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "keine": 1,
+          "nein": 12
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 3,
+          "nein": 7
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 13,
+        "keine": 7,
+        "nein": 28
+      }
+    },
+    "603209": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 33,
+        "keine": 5,
+        "nein": 11
+      }
+    },
+    "603210": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "603211": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 1,
+          "keine": 2,
+          "nein": 2
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "enthaltung": 2,
+          "ja": 5,
+          "keine": 3
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 2,
+        "ja": 22,
+        "keine": 9,
+        "nein": 16
+      }
+    },
+    "603215": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 41,
+        "keine": 6
+      }
+    },
+    "603216": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "enthaltung": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gfk": {
+          "enthaltung": 1,
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "nein": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 4,
+        "ja": 34,
+        "keine": 3,
+        "nein": 8
+      }
+    },
+    "603217": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603218": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "nein": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "enthaltung": 1,
+          "keine": 3,
+          "nein": 5
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "enthaltung": 1,
+        "ja": 14,
+        "keine": 6,
+        "nein": 28
+      }
+    },
+    "603220": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 12,
+          "keine": 1
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603221": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603222": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603223": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603225": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 8,
+          "keine": 2
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "603226": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603227": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 2
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603228": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 13
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "keine": 1,
+          "nein": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gfk": {
+          "ja": 1,
+          "nein": 1
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "keine": 1,
+          "nein": 4
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "keine": 1,
+          "nein": 9
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 16,
+        "keine": 5,
+        "nein": 28
+      }
+    },
+    "603745": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 44,
+        "keine": 3,
+        "nein": 1
+      }
+    },
+    "603746": {
+      "groups": {
+        "afd": {
+          "nein": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 7,
+          "keine": 2
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 41,
+        "keine": 5,
+        "nein": 3
+      }
+    },
+    "603747": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603748": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "603749": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 46,
+        "keine": 3
+      }
+    },
+    "603750": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fuer": {
+          "nein": 2
+        },
+        "fw": {
+          "nein": 1
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 3,
+          "keine": 2
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 2,
+          "nein": 8
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 16,
+        "keine": 6,
+        "nein": 27
+      }
+    },
+    "603751": {
+      "groups": {
+        "afd": {
+          "ja": 2
+        },
+        "cdu": {
+          "ja": 11,
+          "keine": 2
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "nein": 2
+        },
+        "fw": {
+          "keine": 1
+        },
+        "gruene": {
+          "nein": 9
+        },
+        "kult": {
+          "ja": 4,
+          "nein": 1
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "keine": 2,
+          "nein": 8
+        }
+      },
+      "mayor": "nein",
+      "total": {
+        "ja": 20,
+        "keine": 5,
+        "nein": 24
+      }
+    },
+    "604315": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 2,
+          "keine": 1
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "604333": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604334": {
+      "groups": {
+        "afd": {
+          "enthaltung": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 1,
+          "keine": 1
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 5
+      }
+    },
+    "604335": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604336": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604337": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604338": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604339": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604340": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604341": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "keine": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "604342": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "604343": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "604344": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 4,
+        "nein": 2
+      }
+    },
+    "604345": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 4,
+          "keine": 1
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 44,
+        "keine": 5
+      }
+    },
+    "604346": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 1,
+        "ja": 43,
+        "keine": 4,
+        "nein": 1
+      }
+    },
+    "604347": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "keine": 3,
+          "nein": 10
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "nein": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "nein": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 30,
+        "keine": 4,
+        "nein": 15
+      }
+    },
+    "604348": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "604349": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 45,
+        "keine": 4
+      }
+    },
+    "604350": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "nein": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "enthaltung": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "enthaltung": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "enthaltung": 2,
+        "ja": 40,
+        "keine": 5,
+        "nein": 2
+      }
+    },
+    "604351": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 9,
+          "keine": 4
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 8,
+          "keine": 1
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 7
+      }
+    },
+    "604352": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 9,
+          "keine": 4
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 6
+      }
+    },
+    "604353": {
+      "groups": {
+        "afd": {
+          "keine": 1,
+          "nein": 1
+        },
+        "cdu": {
+          "ja": 9,
+          "keine": 4
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 3
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 9,
+          "keine": 1
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 42,
+        "keine": 6,
+        "nein": 1
+      }
+    },
+    "604354": {
+      "groups": {
+        "afd": {
+          "ja": 1,
+          "keine": 1
+        },
+        "cdu": {
+          "ja": 10,
+          "keine": 3
+        },
+        "die-linke": {
+          "ja": 2
+        },
+        "fdp": {
+          "ja": 1,
+          "keine": 1,
+          "nein": 1
+        },
+        "fuer": {
+          "ja": 2
+        },
+        "fw": {
+          "ja": 1
+        },
+        "gruene": {
+          "ja": 9
+        },
+        "kult": {
+          "ja": 5
+        },
+        "parteilos": {
+          "ja": 1
+        },
+        "spd": {
+          "ja": 10
+        }
+      },
+      "mayor": "ja",
+      "total": {
+        "ja": 43,
+        "keine": 5,
+        "nein": 1
+      }
+    },
     "604355": {
       "groups": {
         "afd": {
