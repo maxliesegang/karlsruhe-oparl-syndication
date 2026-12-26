@@ -1,34 +1,4 @@
-export interface PaperSummary {
-  id: string;
-  sourceHash: string;
-  promptVersion: string;
-  provider: string;
-  model: string;
-  summary: string;
-  keyPoints: string[];
-  /**
-   * Where each key point comes from, index-aligned with `keyPoints`; `null` where
-   * no source was found. Absent on summaries written before `paper-de-v9` and when
-   * no key point could be located. Additive to the viewer contract: `keyPoints`
-   * stays a plain string array.
-   */
-  keyPointSources?: (PaperSummaryKeyPointSource | null)[];
-  generatedAt: string;
-}
-
-/**
- * The attachment passage a key point rests on, located deterministically from a
- * verbatim quote the model returned — never a file or page the model named.
- */
-export interface PaperSummaryKeyPointSource {
-  /** OParl `File` id of the attachment, as in the paper's `auxiliaryFile`. */
-  file: string;
-  /** 1-based PDF page, when the extracted text carries page markers. */
-  page?: number;
-  /** The located passage as it reads in the attachment (whitespace collapsed). */
-  quote: string;
-}
-
+/** What a summarizer returns; the published record is `PaperSummary` in paper-summary-contract.ts. */
 export interface GeneratedPaperSummary {
   summary: string;
   keyPoints: string[];

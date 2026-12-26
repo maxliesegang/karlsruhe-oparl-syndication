@@ -22,7 +22,7 @@ This repository builds and publishes an Atom feed for Karlsruhe city council age
    - `meetings/<meetingId>.json` and `papers/<paperId>.json` — **one JSON object per record** (see below). These are the two largest, most git-churning stores.
    - `consultations.json`, `organizations.json`, `paper-stadtteile.json`, `paper-submitters.json`, `paper-relations.json`, `paper-similar.json`, `paper-votes.json`, `paper-orte.json`, `orte.geojson` — kept as single monolithic files (small, low churn).
    - `file-contents/<fileId>.json` — **one metadata object per file** (see below), co-located next to its `file-contents/<fileId>.txt` (the single source of truth for extracted text). The metadata JSON never contains the extracted text.
-   - `summaries/papers/<paperId>.json` — one content-addressed LLM summary per public paper with usable extracted text.
+   - `summaries/papers/<paperId>.json` — one content-addressed LLM summary per public paper with usable extracted text. Format, types and `schemas/paper-summary.schema.json` come from `src/paper-summary-contract.ts`; `assertPaperSummary` checks each new summary before it is stored, and a violation costs only that paper its summary. The records carry no format version, so only add optional fields.
    - `locations/papers/<paperId>.json` — one content-addressed LLM place judgment per paper with resolvable place candidates (see Paper Locations).
    - `index.html` — the GitHub Pages landing page, **generated** (see below).
 

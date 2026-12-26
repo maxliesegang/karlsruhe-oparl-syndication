@@ -30,7 +30,8 @@ import {
   buildPaperSimilarityIndex,
   writePaperSimilarityIndex,
 } from './paper-similarity-index-service.js';
-import { preparePaperSummaries } from './paper-summary-service.js';
+import { preparePaperSummaries, writePaperSummarySchema } from './paper-summary-service.js';
+import { PAPER_SUMMARY_SCHEMA_FILE_NAME } from '../paper-summary-contract.js';
 import { NO_LLM_WORK } from '../llm-work-queue.js';
 import { LOCATION_SCHEMA_FILES } from '../locations/contract.js';
 import { readLocationGazetteer } from '../location-gazetteer.js';
@@ -271,6 +272,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
     logger.info(`Dropped ${resolvedCount} cached consultation(s) their papers now carry`);
   }
   await stores.saveToDisk();
+  await writePaperSummarySchema();
   logger.info('Saved store data to disk');
 
   // Only advance the reconciliation checkpoint when a full reconciliation actually
@@ -317,6 +319,7 @@ export async function runFeedGeneration(options: FeedGenerationOptions = {}): Pr
         PAPER_VOTE_INDEX_FILE_NAME,
         PAPER_VOTE_SCHEMA_FILE_NAME,
         'summaries/',
+        PAPER_SUMMARY_SCHEMA_FILE_NAME,
         'locations/',
         config.meetingDigestFeedFileName,
         'digests/meetings/',

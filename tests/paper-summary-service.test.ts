@@ -433,6 +433,23 @@ describe('paper summary service', () => {
     expect(stores.paperSummaries.getById(paper.id)).toEqual(cached);
   });
 
+  it('drops a summary that breaks the published format without failing the run', async () => {
+    const current = await updatePaperSummaries([meeting], {
+      enabled: true,
+      promptVersion: 'test-v1',
+      maximumItems: 10,
+      maximumInputCharacters: 100_000,
+      concurrency: 1,
+      summarizer: {
+        providerName: 'test-provider',
+        model: 'test-model',
+        summarize: vi.fn().mockResolvedValue({ summary: ' ', keyPoints: [] }),
+      },
+    });
+    expect(current.has(paper.id)).toBe(false);
+    expect(stores.paperSummaries.getById(paper.id)).toBeUndefined();
+  });
+
   it('stamps the model a summarizer reports instead of its primary one', async () => {
     // What a fallback to a second model produces; the record must not claim the
     // configured model wrote it.

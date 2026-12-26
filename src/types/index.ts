@@ -5,10 +5,7 @@ export { AgendaItem } from './agenda-item.js';
 export { Consultation } from './consultation.js';
 export { Paper } from './paper.js';
 export { Organization } from './organization.js';
-export {
-  PaperSummary,
-  PaperSummaryKeyPointSource,
-  GeneratedPaperSummary,
-} from './paper-summary.js';
+export { GeneratedPaperSummary } from './paper-summary.js';
+export type { PaperSummary, PaperSummaryKeyPointSource } from '../paper-summary-contract.js';
 export { MeetingDigest, MeetingDigestBody, MeetingDigestLead } from './meeting-digest.js';
 export { PaperLocationJudgment, PlaceRole } from './paper-location-judgment.js';

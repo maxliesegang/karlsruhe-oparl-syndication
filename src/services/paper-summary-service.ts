@@ -1,6 +1,11 @@
 import { config } from '../config.js';
-import { recordBasename } from '../docs-files.js';
+import { atomicWriteFile, canonicalStringify, docsPath, recordBasename } from '../docs-files.js';
 import { logger } from '../logger.js';
+import {
+  assertPaperSummary,
+  buildPaperSummarySchema,
+  PAPER_SUMMARY_SCHEMA_FILE_NAME,
+} from '../paper-summary-contract.js';
 import { stores } from '../store/index.js';
 import {
   GeneratedPaperSummary,
@@ -91,6 +96,13 @@ interface PublicPaperSummarySource {
 }
 
 type SummaryCandidate = PublicPaperSummarySource & PrioritizedLlmWorkItem;
+
+export async function writePaperSummarySchema(): Promise<void> {
+  await atomicWriteFile(
+    docsPath(PAPER_SUMMARY_SCHEMA_FILE_NAME),
+    canonicalStringify(buildPaperSummarySchema()),
+  );
+}
 
 /**
  * Refresh summaries for papers used by public agenda items and return the
@@ -205,6 +217,8 @@ export function preparePaperSummaries(
           ),
           generatedAt: now.toISOString(),
         };
+        // Inside the try: a malformed answer costs one paper its summary, not the run.
+        assertPaperSummary(summary);
         stores.paperSummaries.add(summary);
         current.set(paper.id, summary);
         succeeded++;

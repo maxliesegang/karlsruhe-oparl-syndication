@@ -178,7 +178,7 @@ text receive a concise German summary. Papers whose latest sitting is within `SU
 OpenCode account's weekly and monthly usage is below an even spread over the window
 (`LLM_ARCHIVE_MARGIN_PERCENT`). Summaries are generated once per
 paper, reused across agenda items and stored as canonical per-record JSON under
-`docs/summaries/papers/`.
+`docs/summaries/papers/` ([JSON Schema](docs/schemas/paper-summary.schema.json)).
 
 Cache validity is based on a SHA-256 hash of the paper metadata and current extracted text.
 Changed sources are regenerated; a stale summary is never published while regeneration is

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Written by a language model and not checked by a person; label it as such and link the original documents. A summary stays here when its paper changes, until it is regenerated, so it can describe an earlier state.",
+  "properties": {
+    "generatedAt": {
+      "description": "Start of the run that wrote this summary, in UTC.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "type": "string"
+    },
+    "id": {
+      "description": "OParl id of the paper; the file name is its last path segment.",
+      "pattern": "^https?:\\/\\/\\S+$",
+      "type": "string"
+    },
+    "keyPointSources": {
+      "description": "One entry per key point, in the same order; null where no passage was found. Absent on summaries written before paper-de-v9 and when no passage was found at all.",
+      "items": {
+        "anyOf": [
+          {
+            "description": "The passage a key point rests on, found by searching the attachments for a quote the model gave. It shows where the point comes from, not that the passage proves all of it.",
+            "properties": {
+              "file": {
+                "description": "OParl File id of the attachment, as in the paper's auxiliaryFile.",
+                "pattern": "^https?:\\/\\/\\S+$",
+                "type": "string"
+              },
+              "page": {
+                "description": "1-based PDF page. Absent when the extracted text has no page markers.",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "quote": {
+                "description": "The passage as it reads in the attachment, whitespace collapsed.",
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "quote"
+            ],
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "keyPoints": {
+      "description": "Details that go beyond the summary. Empty when the paper has none.",
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "model": {
+      "description": "Model that wrote this summary.",
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "promptVersion": {
+      "description": "Version of the instructions given to the model.",
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "provider": {
+      "description": "Service that ran the model.",
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "sourceHash": {
+      "description": "Hash of the text and metadata the model was given.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "summary": {
+      "description": "What the paper proposes, in German. Never states an outcome.",
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "summary",
+    "keyPoints",
+    "provider",
+    "model",
+    "promptVersion",
+    "sourceHash",
+    "generatedAt"
+  ],
+  "title": "Generated summary of a Karlsruhe city council paper",
+  "type": "object"
+}

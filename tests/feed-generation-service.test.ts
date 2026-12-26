@@ -141,6 +141,7 @@ vi.mock('../src/services/agenda-item-record-service.js', () => ({
 
 vi.mock('../src/services/paper-summary-service.js', () => ({
   preparePaperSummaries: mocks.preparePaperSummaries,
+  writePaperSummarySchema: vi.fn(),
 }));
 
 vi.mock('../src/docs-files.js', () => ({
@@ -242,6 +243,7 @@ describe('generation service cache handling', () => {
     expect(manifest.artifacts).toContain('schemas/paper-relations.schema.json');
     expect(manifest.artifacts).toContain('paper-similar.json');
     expect(manifest.artifacts).toContain('schemas/paper-similar.schema.json');
+    expect(manifest.artifacts).toContain('schemas/paper-summary.schema.json');
     expect(manifest.artifacts).toContain('paper-stadtteile.json');
     expect(manifest.artifacts).toContain('schemas/paper-stadtteile.schema.json');
     expect(manifest.artifacts).toContain('stadtteile.geojson');
