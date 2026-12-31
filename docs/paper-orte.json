@@ -37704,7 +37704,7 @@
       "status": "no-candidates"
     },
     "51815": {
-      "status": "pending"
+      "status": "judged"
     },
     "51817": {
       "status": "pending"
@@ -38508,7 +38508,7 @@
       "status": "pending"
     },
     "52289": {
-      "status": "pending"
+      "status": "judged"
     },
     "52290": {
       "status": "no-candidates"
@@ -38574,7 +38574,7 @@
       "status": "pending"
     },
     "52333": {
-      "status": "pending"
+      "status": "judged"
     },
     "52334": {
       "status": "pending"
@@ -38777,7 +38777,7 @@
       "status": "no-candidates"
     },
     "52459": {
-      "status": "pending"
+      "status": "judged"
     },
     "52462": {
       "status": "pending"
@@ -39194,7 +39194,7 @@
       "status": "no-candidates"
     },
     "52695": {
-      "status": "pending"
+      "status": "judged"
     },
     "52696": {
       "status": "no-candidates"
@@ -40286,7 +40286,7 @@
       "status": "judged"
     },
     "54094": {
-      "status": "pending"
+      "status": "judged"
     },
     "54096": {
       "status": "judged"
@@ -62602,7 +62602,7 @@
     ],
     "52289": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:address:way/130654292:10",
         "quote": "Bestellung eines Erbbaurechtes an dem Grundstück Nr. 14590 mit 10.007 qm, Gebäude- und Freifläche, Wikingerstraße 10 zugunsten der Firma RH Holding GmbH"
       }
@@ -62631,6 +62631,14 @@
         "basis": "title",
         "place": "osm:street:way/4231280",
         "quote": "Verlagerung von Sportanlagen der ESG Frankonia auf das Areal an der Stuttgarter Straße - Bodenmanagement und Kampfmittelräumung im 3. Bauabschnitt"
+      }
+    ],
+    "52333": [
+      {
+        "basis": "model",
+        "file": "669879",
+        "place": "osm:poi:way/4068431",
+        "quote": "ansachkonto 3300 0000 Betrag: 400.000,00 Euro GBA: PSP 1.670.55.10.06.01 Eintrittsentgelte Zoologischer Stadtgarten Plansachkonto 3300 0000 Betrag: 200.000,00 Euro Beschluss: Antrag an den Gemeinderat – nach Vorberatung im"
       }
     ],
     "52334": [
@@ -62678,6 +62686,14 @@
         "basis": "title",
         "place": "osm:street:way/3527802",
         "quote": "Organisierte Kriminalität in der Amalienstraße?"
+      }
+    ],
+    "52459": [
+      {
+        "basis": "model",
+        "file": "671215",
+        "place": "osm:poi:way/102685791",
+        "quote": "ergeschoß des Bürklin'schen Mausoleums175,00innerhalb Karlsruher Friedhöfe440,00 3.4Grüfte (auf dem Hauptfriedhof)5.3.1.1- im Zusammenhang mit einer weiteren 3.4.1- 1. Größe (eintürig)236,00 Bestattung298,00 3.4.2- 2. Größe (zweitüri"
       }
     ],
     "52464": [
@@ -62916,6 +62932,14 @@
         "basis": "model",
         "place": "osm:poi:node/659502171",
         "quote": "HHS4_GR52 - Einstellung des Sonderausstellungsprogramms im Stadtmuseum - auch als Folge aus HHS Stufe 3"
+      }
+    ],
+    "52695": [
+      {
+        "basis": "model",
+        "file": "674083",
+        "place": "osm:street:way/4491094",
+        "quote": "mit dem KIT-Hochschulsport. 1998 hat die Stadt Karlsruhe vom Bund u.a. auch dieses Gelände in der Nancystraße erworben (Vorlage Nr. 1319, Gemeinderatsbeschluss vom 28.04.1998). Im Rahmen dieses Gemeinderatsbeschlusses wurde auc"
       }
     ],
     "52700": [
@@ -63532,6 +63556,110 @@
         "basis": "model",
         "place": "osm:street:way/4231280",
         "quote": "Verlagerung von Sportanlagen der ESG Frankonia auf das Areal an der Stuttgarter Straße"
+      }
+    ],
+    "54094": [
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:node/29847215",
+        "quote": "9.2509001.40001.112300 S: Südschule Neureut, Ersatzneubau und GTE 24.0904506005.0008.0008.000 S: GS Friedrich-Ebert-Schule, Ganztageseinrichtung 1.900173600910 Helmholtz-Gymnasium, Fluchttreppe 1.712100500500509 Erich-Kästner-Schule, WC-San"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:node/6648291447",
+        "quote": "Sporthalle (Sporthallenbau an Schulen) 9.0003303.0004.860470 S: Leopoldschule, GTE 1.50027064470 S: Waldschule Neureut, Hort, GTE 1.200236 S: Erich-Kästner-Schule, ELA-Anlage 1.41518943631 S: Grundschule Bulach, GTE 1.6503415535 S: Grund"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:relation/13943774",
+        "quote": "1.975140900700105 Ludwig-Erhard-Schule, Hauptgebäude 1.BA Brandschutz + ELA 1.900200800685 K: Kita Geigersberg, Neubau 8.4202.0004.0001.321 S: Bismarck-Gymnasium/Hebel-Schule, Neubau Dreifeldhalle, (Sporthallenbau an Schulen) 17"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/1110749962",
+        "quote": "zbar! --- SPERRVERMERKE --- Gesamt2.20016.06327.10027.01624.1838.300 S: Grundschule Grünwinkel, Modernisierung und GTE 9.2509001.40001.112300 S: Südschule Neureut, Ersatzneubau und GTE 24.0904506005.0008.0008.000 S"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/116001854",
+        "quote": "e, (Sporthallenbau an Schulen) 17.3001.5006.0006.0003.800 TBA: PV-Anlage Klärwerk 7.0001.0005.700 Anne-Frank-Schule, Neubau (Ersatzneubau Gemeinschaftsschule) 48.2008003.0007.0009.0009.000 Kita Wettersbach , Neubau 6-gruppige Kita 11.2"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/125626167",
+        "quote": "esamt15.15527.29428.26413.8112.7981.000 S: GS Knielingen, Ganztageseinrichtung 2.300500951370 S: GS Eichelgartenschule, GTE 6.1246951.0291.450975223 S: Südendschule, Neubau Sporthalle (Sporthallenbau an Schulen) 9.0003303.0004.860470 S: L"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/127968311",
+        "quote": "470 S: Waldschule Neureut, Hort, GTE 1.200236 S: Erich-Kästner-Schule, ELA-Anlage 1.41518943631 S: Grundschule Bulach, GTE 1.6503415535 S: Grundschule Daxlanden, Ganztageseinrichtung 1.550602 S: Kimmelmannschule, Umbau f. Vogesenschule,"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/1392446690",
+        "quote": "27.10027.01624.1838.300 S: Grundschule Grünwinkel, Modernisierung und GTE 9.2509001.40001.112300 S: Südschule Neureut, Ersatzneubau und GTE 24.0904506005.0008.0008.000 S: GS Friedrich-Ebert-Schule, Ganztageseinrichtung 1.900173600910 Hel"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/159880102",
+        "quote": "ptgebäude 1.BA Brandschutz + ELA 1.900200800685 K: Kita Geigersberg, Neubau 8.4202.0004.0001.321 S: Bismarck-Gymnasium/Hebel-Schule, Neubau Dreifeldhalle, (Sporthallenbau an Schulen) 17.3001.5006.0006.0003.800 TBA: PV-Anlage Klärwerk 7."
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/160612274",
+        "quote": "1.450975223 S: Südendschule, Neubau Sporthalle (Sporthallenbau an Schulen) 9.0003303.0004.860470 S: Leopoldschule, GTE 1.50027064470 S: Waldschule Neureut, Hort, GTE 1.200236 S: Erich-Kästner-Schule, ELA-Anlage 1.41518943631 S: Grun"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/313853068",
+        "quote": "rich-Kästner-Schule, WC-Sanierung 1.985100600600557 Gutenbergschule, WC-Sanierung 1.975140900700105 Ludwig-Erhard-Schule, Hauptgebäude 1.BA Brandschutz + ELA 1.900200800685 K: Kita Geigersberg, Neubau 8.4202.0004.0001.321 S: Bismarck-Gymnas"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/540038373",
+        "quote": "1.6503415535 S: Grundschule Daxlanden, Ganztageseinrichtung 1.550602 S: Kimmelmannschule, Umbau f. Vogesenschule, ELA-Anlage 7901193932708 S: Helmholtz-Gymnasium, ELA 2.90202821.0351.035500 Investitionszuschüsse Sportförderung - 3-"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/860028045",
+        "quote": "ngen, Ganztageseinrichtung 2.300500951370 S: GS Eichelgartenschule, GTE 6.1246951.0291.450975223 S: Südendschule, Neubau Sporthalle (Sporthallenbau an Schulen) 9.0003303.0004.860470 S: Leopoldschule, GTE 1.50027064470 S: Waldschule"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:poi:way/97965270",
+        "quote": "S: Grundschule Bulach, GTE 1.6503415535 S: Grundschule Daxlanden, Ganztageseinrichtung 1.550602 S: Kimmelmannschule, Umbau f. Vogesenschule, ELA-Anlage 7901193932708 S: Helmholtz-Gymnasium, ELA 2.90202821.0351.035500 Investitionszusch"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:street:way/147603975",
+        "quote": "ELA 2.90202821.0351.035500 Investitionszuschüsse Sportförderung - 3-Feld-Halle SSC 6.6576.0003.923 Konzerthaus, Umbau 9004.2503.7508231.075 Brandübungsanlage Hansastraße 230900500 Bannwaldallee 8061.2361.300 Wasserläufe, Becken Al"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:street:way/3959178",
+        "quote": "SC 6.6576.0003.923 Konzerthaus, Umbau 9004.2503.7508231.075 Brandübungsanlage Hansastraße 230900500 Bannwaldallee 8061.2361.300 Wasserläufe, Becken Albtal 5004.0008.0006.500 Weiherfeldbrücke 3001.7003.000 Schlossplatztunnel 1.7802.32"
+      },
+      {
+        "basis": "model",
+        "file": "675170",
+        "place": "osm:street:way/4060686",
+        "quote": "age Hansastraße 230900500 Bannwaldallee 8061.2361.300 Wasserläufe, Becken Albtal 5004.0008.0006.500 Weiherfeldbrücke 3001.7003.000 Schlossplatztunnel 1.7802.320 Klimaschutzkonzept 1.0001.0001.0001.0001.0001.000 Projekt e, akt uell nicht"
       }
     ],
     "54096": [
@@ -73887,6 +74015,11 @@
       "name": "Im Brühl",
       "precision": "extent"
     },
+    "osm:street:way/4491094": {
+      "kind": "street",
+      "name": "Nancystraße",
+      "precision": "extent"
+    },
     "osm:street:way/4525760": {
       "kind": "street",
       "name": "Am Heegwald",
@@ -74140,6 +74273,10 @@
         }
       ]
     },
+    "51815": {
+      "references": [],
+      "units": []
+    },
     "52002": {
       "references": [],
       "units": []
@@ -74173,6 +74310,43 @@
       "references": [],
       "units": []
     },
+    "52289": {
+      "references": [
+        {
+          "file": "670153",
+          "page": 3,
+          "place": "osm:street:way/159853354",
+          "quote": "n beliefert. Ein Verkauf des Grundstückes kommt für die Stadt aufgrund der Lage des Grundstückes im Rheinhafen aus grundsätzlichen Erwägungen nicht in Betracht. Durch die Vergabe des Grundstückes im Wege des Erbbaurechts an die Fi"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/159853354"
+          ],
+          "targets": [
+            "osm:address:way/130654292:10"
+          ]
+        }
+      ]
+    },
+    "52333": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/4068431"
+          ]
+        }
+      ]
+    },
     "52397": {
       "references": [],
       "units": []
@@ -74180,6 +74354,20 @@
     "52415": {
       "references": [],
       "units": []
+    },
+    "52459": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/102685791"
+          ]
+        }
+      ]
     },
     "52465": {
       "references": [],
@@ -74532,6 +74720,20 @@
           "locators": [],
           "targets": [
             "osm:poi:node/659502171"
+          ]
+        }
+      ]
+    },
+    "52695": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/4491094"
           ]
         }
       ]
@@ -75238,6 +75440,164 @@
           ],
           "targets": [
             "osm:street:way/4231280"
+          ]
+        }
+      ]
+    },
+    "54094": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/29847215"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/6648291447"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:relation/13943774"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1110749962"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/116001854"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/125626167"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/127968311"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1392446690"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/159880102"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/160612274"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/313853068"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/540038373"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/860028045"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/97965270"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/147603975"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "segment",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3959178"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/4060686"
           ]
         }
       ]
