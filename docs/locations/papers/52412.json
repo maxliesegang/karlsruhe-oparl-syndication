@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2027-01-01T01:33:14.560Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/52412",
+  "model": "mimo-v2.6-pro",
+  "places": {
+    "junction|osm:street:way/159054290|": "affected",
+    "place|osm:poi:node/6245477791|": "affected",
+    "place|osm:poi:way/132161233|": "affected",
+    "place|osm:poi:way/150797693|": "affected",
+    "place|osm:poi:way/22996462|": "affected",
+    "place|osm:poi:way/23041233|": "affected",
+    "place|osm:poi:way/23528714|": "affected",
+    "place|osm:poi:way/24280652|": "affected",
+    "place|osm:poi:way/411102449|": "affected",
+    "place|osm:poi:way/98940634|": "affected",
+    "place|osm:street:way/159054290|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "8e4bd1e08f4efcace0909346d0e4e9fad533fbb11824fe6a3fee10bca44c4bef",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "junction|osm:street:way/159054290|",
+        "place|osm:street:way/159054290|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/6245477791|",
+        "place|osm:poi:way/98940634|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/132161233|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/150797693|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/22996462|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/23041233|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/23528714|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/24280652|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/411102449|"
+      ]
+    }
+  ]
+}

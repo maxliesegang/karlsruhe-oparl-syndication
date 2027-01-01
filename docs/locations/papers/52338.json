@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2027-01-01T01:33:14.560Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/52338",
+  "model": "qwen3.8-flash",
+  "places": {
+    "address|osm:address:way/109149517:16|": "context",
+    "address|osm:address:way/87903360:2|": "context",
+    "place|osm:poi:node/10201637508|": "context",
+    "place|osm:poi:node/12069697629|": "context",
+    "place|osm:poi:node/12458900138|": "context",
+    "place|osm:poi:node/13806812117|": "context",
+    "place|osm:poi:node/30969701|": "context",
+    "place|osm:poi:node/498499894|": "context",
+    "place|osm:poi:node/656404294|": "context",
+    "place|osm:poi:node/8148219248|": "context",
+    "place|osm:poi:relation/13435472|": "context",
+    "place|osm:poi:way/105874707|": "context",
+    "place|osm:poi:way/110101434|": "affected",
+    "place|osm:poi:way/115564781|": "context",
+    "place|osm:poi:way/122164583|": "context",
+    "place|osm:poi:way/129200200|": "context",
+    "place|osm:poi:way/150797686|": "context",
+    "place|osm:poi:way/150797693|": "context",
+    "place|osm:poi:way/155984382|": "context",
+    "place|osm:poi:way/22996462|": "context",
+    "place|osm:poi:way/23041233|": "context",
+    "place|osm:poi:way/23528714|": "context",
+    "place|osm:poi:way/24280652|": "context",
+    "place|osm:poi:way/326808442|": "context",
+    "place|osm:poi:way/4058925|": "context",
+    "place|osm:poi:way/4068431|": "affected",
+    "place|osm:poi:way/411102449|": "context",
+    "place|osm:poi:way/4626528|": "context",
+    "place|osm:poi:way/98940634|": "context",
+    "place|osm:street:way/159054290|": "context"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "1fcf01d80e7cdada4b8c1b47a3e65972c416db1cd26a1bce4a95fcff85eeb920",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/110101434|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/4068431|"
+      ]
+    }
+  ]
+}

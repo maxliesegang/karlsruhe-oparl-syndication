@@ -1,0 +1,276 @@
+{
+  "generatedAt": "2027-01-01T01:33:14.560Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/52607",
+  "model": "qwen3.8-flash",
+  "places": {
+    "address|osm:address:way/103358943:5|": "affected",
+    "address|osm:address:way/108982659:13|": "affected",
+    "address|osm:street:way/4232342|106": "affected",
+    "place|osm:poi:node/124230973|": "affected",
+    "place|osm:poi:node/12458900143|": "none",
+    "place|osm:poi:node/12458900144|": "affected",
+    "place|osm:poi:node/13541994128|": "affected",
+    "place|osm:poi:node/3336779600|": "none",
+    "place|osm:poi:node/34579808|": "none",
+    "place|osm:poi:node/3581876820|": "affected",
+    "place|osm:poi:node/4004213514|": "affected",
+    "place|osm:poi:node/5531759676|": "none",
+    "place|osm:poi:node/6245477791|": "affected",
+    "place|osm:poi:node/659502171|": "affected",
+    "place|osm:poi:node/7093711829|": "affected",
+    "place|osm:poi:node/8012933788|": "affected",
+    "place|osm:poi:node/8075611589|": "affected",
+    "place|osm:poi:way/109764370|": "affected",
+    "place|osm:poi:way/125335287|": "affected",
+    "place|osm:poi:way/156959753|": "affected",
+    "place|osm:poi:way/23229362|": "affected",
+    "place|osm:poi:way/362290783|": "affected",
+    "place|osm:poi:way/371970579|": "affected",
+    "place|osm:poi:way/4058925|": "affected",
+    "place|osm:poi:way/4068431|": "affected",
+    "place|osm:poi:way/416450453|": "affected",
+    "place|osm:poi:way/439340927|": "affected",
+    "place|osm:poi:way/54828232|": "affected",
+    "place|osm:street:way/103361548|": "affected",
+    "place|osm:street:way/369401366|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "2d6057396de419ca7ed66cb9dce465e156b9d6bd937ca92f413c2efbac00a185",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:way/103358943:5|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:address:way/108982659:13|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "address|osm:street:way/4232342|106"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/124230973|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/12458900144|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/13541994128|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/3581876820|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/4004213514|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/6245477791|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/659502171|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/7093711829|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/8012933788|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:node/8075611589|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/109764370|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/125335287|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/156959753|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/23229362|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/362290783|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/371970579|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/4058925|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "area",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/4068431|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/416450453|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/439340927|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:poi:way/54828232|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/103361548|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/369401366|"
+      ]
+    }
+  ]
+}

@@ -964,6 +964,22 @@
     {
       "geometry": {
         "coordinates": [
+          8.470785,
+          48.998502
+        ],
+        "type": "Point"
+      },
+      "id": "osm:address:way/103358943:5",
+      "properties": {
+        "kind": "address",
+        "name": "Am Zwinger 5",
+        "precision": "address"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           8.452533,
           48.974903
         ],
@@ -1229,6 +1245,22 @@
       "properties": {
         "kind": "address",
         "name": "Gottesauer Straße 37",
+        "precision": "address"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          8.396886,
+          49.012169
+        ],
+        "type": "Point"
+      },
+      "id": "osm:address:way/108982659:13",
+      "properties": {
+        "kind": "address",
+        "name": "Stephanienstraße 13",
         "precision": "address"
       },
       "type": "Feature"
@@ -4020,6 +4052,22 @@
     {
       "geometry": {
         "coordinates": [
+          8.508303,
+          48.953957
+        ],
+        "type": "Point"
+      },
+      "id": "osm:poi:node/11575195206",
+      "properties": {
+        "kind": "building",
+        "name": "Brückenwaage",
+        "precision": "site"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           8.426154,
           49.001996
         ],
@@ -5149,6 +5197,22 @@
       "properties": {
         "kind": "building",
         "name": "Opfer- und Traumaambulanz",
+        "precision": "site"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          8.405623,
+          49.008736
+        ],
+        "type": "Point"
+      },
+      "id": "osm:poi:node/8075611589",
+      "properties": {
+        "kind": "building",
+        "name": "Amt für Stadtentwicklung",
         "precision": "site"
       },
       "type": "Feature"
@@ -7197,6 +7261,22 @@
       "properties": {
         "kind": "building",
         "name": "Schwarzwaldhalle",
+        "precision": "site"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          8.399864,
+          48.98036
+        ],
+        "type": "Point"
+      },
+      "id": "osm:poi:way/24280652",
+      "properties": {
+        "kind": "place",
+        "name": "Freibad Rüppurr",
         "precision": "site"
       },
       "type": "Feature"
@@ -91366,6 +91446,76 @@
         "coordinates": [
           [
             [
+              8.469806,
+              49.00081
+            ],
+            [
+              8.470087,
+              49.000797
+            ],
+            [
+              8.470581,
+              49.000696
+            ],
+            [
+              8.470981,
+              49.000532
+            ]
+          ],
+          [
+            [
+              8.468429,
+              48.999328
+            ],
+            [
+              8.468431,
+              48.999342
+            ],
+            [
+              8.468439,
+              48.999386
+            ],
+            [
+              8.468471,
+              48.999587
+            ],
+            [
+              8.468642,
+              48.999961
+            ],
+            [
+              8.46888,
+              49.000228
+            ],
+            [
+              8.469175,
+              49.000527
+            ],
+            [
+              8.469471,
+              49.000684
+            ],
+            [
+              8.469806,
+              49.00081
+            ]
+          ]
+        ],
+        "type": "MultiLineString"
+      },
+      "id": "osm:street:way/41289927",
+      "properties": {
+        "kind": "street",
+        "name": "Bienleinstorstraße",
+        "precision": "extent"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
               8.397203,
               48.9877
             ],
@@ -151323,6 +151473,132 @@
       "properties": {
         "kind": "street",
         "name": "Junge Hälden",
+        "precision": "extent"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              8.348433,
+              49.029969
+            ],
+            [
+              8.348546,
+              49.030059
+            ],
+            [
+              8.348563,
+              49.030077
+            ],
+            [
+              8.348572,
+              49.030094
+            ],
+            [
+              8.348596,
+              49.03016
+            ],
+            [
+              8.348608,
+              49.0302
+            ],
+            [
+              8.348612,
+              49.030211
+            ],
+            [
+              8.348623,
+              49.030231
+            ],
+            [
+              8.348638,
+              49.030252
+            ],
+            [
+              8.348782,
+              49.030401
+            ],
+            [
+              8.34894,
+              49.03055
+            ]
+          ],
+          [
+            [
+              8.34894,
+              49.03055
+            ],
+            [
+              8.349016,
+              49.030619
+            ],
+            [
+              8.349254,
+              49.03083
+            ],
+            [
+              8.34948,
+              49.031033
+            ]
+          ],
+          [
+            [
+              8.347537,
+              49.029266
+            ],
+            [
+              8.347584,
+              49.029296
+            ],
+            [
+              8.347726,
+              49.029409
+            ],
+            [
+              8.347862,
+              49.029516
+            ],
+            [
+              8.348125,
+              49.029725
+            ],
+            [
+              8.348251,
+              49.029825
+            ],
+            [
+              8.348369,
+              49.029919
+            ],
+            [
+              8.348433,
+              49.029969
+            ]
+          ],
+          [
+            [
+              8.34948,
+              49.031033
+            ],
+            [
+              8.349522,
+              49.03107
+            ],
+            [
+              8.349569,
+              49.031114
+            ]
+          ]
+        ],
+        "type": "MultiLineString"
+      },
+      "id": "osm:street:way/4412921",
+      "properties": {
+        "kind": "street",
+        "name": "Wilhelm-Trübner-Weg",
         "precision": "extent"
       },
       "type": "Feature"
