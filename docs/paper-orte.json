@@ -30825,7 +30825,7 @@
       "status": "no-candidates"
     },
     "48063": {
-      "status": "pending"
+      "status": "judged"
     },
     "48064": {
       "status": "pending"
@@ -34675,7 +34675,7 @@
       "status": "no-candidates"
     },
     "50173": {
-      "status": "pending"
+      "status": "judged"
     },
     "50174": {
       "status": "pending"
@@ -37414,7 +37414,7 @@
       "status": "no-candidates"
     },
     "51657": {
-      "status": "pending"
+      "status": "judged"
     },
     "51659": {
       "status": "pending"
@@ -37480,7 +37480,7 @@
       "status": "pending"
     },
     "51707": {
-      "status": "pending"
+      "status": "judged"
     },
     "51711": {
       "status": "no-candidates"
@@ -37689,7 +37689,7 @@
       "status": "pending"
     },
     "51805": {
-      "status": "pending"
+      "status": "judged"
     },
     "51807": {
       "status": "no-candidates"
@@ -37752,7 +37752,7 @@
       "status": "pending"
     },
     "51841": {
-      "status": "pending",
+      "status": "judged",
       "truncated": true
     },
     "51842": {
@@ -37837,7 +37837,7 @@
       "status": "pending"
     },
     "51884": {
-      "status": "pending"
+      "status": "judged"
     },
     "51885": {
       "status": "no-candidates"
@@ -37945,7 +37945,7 @@
       "status": "pending"
     },
     "51955": {
-      "status": "pending"
+      "status": "judged"
     },
     "51959": {
       "status": "no-candidates"
@@ -38086,10 +38086,10 @@
       "status": "no-candidates"
     },
     "52041": {
-      "status": "pending"
+      "status": "judged"
     },
     "52042": {
-      "status": "pending"
+      "status": "judged"
     },
     "52043": {
       "status": "pending"
@@ -38152,7 +38152,7 @@
       "status": "no-candidates"
     },
     "52079": {
-      "status": "pending"
+      "status": "judged"
     },
     "52080": {
       "status": "no-candidates"
@@ -38167,7 +38167,7 @@
       "status": "no-candidates"
     },
     "52086": {
-      "status": "pending"
+      "status": "judged"
     },
     "52087": {
       "status": "no-candidates"
@@ -38233,7 +38233,7 @@
       "status": "pending"
     },
     "52122": {
-      "status": "pending"
+      "status": "judged"
     },
     "52124": {
       "status": "pending"
@@ -38254,7 +38254,7 @@
       "status": "pending"
     },
     "52133": {
-      "status": "pending"
+      "status": "judged"
     },
     "52134": {
       "status": "pending"
@@ -38371,7 +38371,7 @@
       "status": "pending"
     },
     "52204": {
-      "status": "pending",
+      "status": "judged",
       "truncated": true
     },
     "52205": {
@@ -38381,7 +38381,7 @@
       "status": "pending"
     },
     "52207": {
-      "status": "pending"
+      "status": "judged"
     },
     "52208": {
       "status": "pending"
@@ -38390,7 +38390,7 @@
       "status": "pending"
     },
     "52210": {
-      "status": "pending"
+      "status": "judged"
     },
     "52211": {
       "status": "no-candidates"
@@ -38414,7 +38414,7 @@
       "status": "pending"
     },
     "52220": {
-      "status": "pending"
+      "status": "judged"
     },
     "52221": {
       "status": "no-candidates"
@@ -38444,7 +38444,7 @@
       "status": "judged"
     },
     "52239": {
-      "status": "pending"
+      "status": "judged"
     },
     "52245": {
       "status": "pending"
@@ -38532,10 +38532,10 @@
       "status": "pending"
     },
     "52301": {
-      "status": "pending"
+      "status": "judged"
     },
     "52302": {
-      "status": "pending"
+      "status": "judged"
     },
     "52309": {
       "status": "pending"
@@ -38568,7 +38568,7 @@
       "status": "no-candidates"
     },
     "52330": {
-      "status": "pending"
+      "status": "judged"
     },
     "52332": {
       "status": "pending"
@@ -38602,7 +38602,7 @@
       "status": "pending"
     },
     "52345": {
-      "status": "pending"
+      "status": "judged"
     },
     "52347": {
       "status": "no-candidates"
@@ -58342,13 +58342,8 @@
     ],
     "48063": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:street:way/30477286",
-        "quote": "Möglichkeiten der Umgestaltung in der Steinkreuzstr. zwischen Katzenberg- und Ringstr."
-      },
-      {
-        "basis": "title",
-        "place": "osm:street:way/3924721",
         "quote": "Möglichkeiten der Umgestaltung in der Steinkreuzstr. zwischen Katzenberg- und Ringstr."
       }
     ],
@@ -60609,7 +60604,7 @@
     ],
     "50173": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:street:way/262435736",
         "quote": "Lebenswerte Südstadt - Werderplatz autofrei"
       }
@@ -62071,7 +62066,7 @@
     ],
     "51657": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:street:way/262435736",
         "quote": "Werderplatz - Eingliederung des westlichen Teils in die Fußgängerzone"
       }
@@ -62116,6 +62111,44 @@
         "basis": "title",
         "place": "osm:address:way/105633167:1",
         "quote": "Umnutzung Kirche und Neubau Wohnen Michiganstraße 1, Nordstadt"
+      }
+    ],
+    "51707": [
+      {
+        "basis": "model",
+        "file": "667391",
+        "place": "osm:poi:way/1004067730",
+        "quote": "flächen der Turngemeinde Neureut 1893 e. V. (TG Neureut) sowie auf Randbereichen des Fußballclubs FC Neureut 08 e. V. (FC Neureut) untergebracht werden. – 4 – Gesamtergebnis aller Standortuntersuchungen Als Gesamtergebn"
+      },
+      {
+        "basis": "model",
+        "file": "667391",
+        "place": "osm:poi:way/1434434209",
+        "quote": "mgesetzt werden. Das gesonderte Softballfeld könnte auf einem Teilbereich der Spielfeldflächen der Turngemeinde Neureut 1893 e. V. (TG Neureut) sowie auf Randbereichen des Fußballclubs FC Neureut 08 e. V. (FC Neureut) untergebracht werden."
+      },
+      {
+        "basis": "model",
+        "file": "667391",
+        "place": "osm:street:way/3527428",
+        "quote": "trainierende Spielerinnen und Spieler. Die Spielfelder der Cougars befinden sich derzeit an der Erzbergerstraße in der Nordweststadt. Eigentümer der entsprechenden Grundstücke ist das Land Baden-Württemberg. Zwischen dem Land Bad"
+      },
+      {
+        "basis": "model",
+        "file": "666508",
+        "place": "osm:street:way/4360151",
+        "quote": "ANLAGE 1 (Stand Januar 2025) Zusammenfassung der Prüfungsergebnisse der Neureuter Fläche „Unterer Dammweg / An der Sandgrube“ Das Gelände „An der Sandgrube“ in Neureut liegt im Außenbereich und ist nach § 35 Abs. 2 Bauges"
+      },
+      {
+        "basis": "model",
+        "file": "666508",
+        "place": "osm:street:way/4408410",
+        "quote": "and Januar 2025) Zusammenfassung der Prüfungsergebnisse der Neureuter Fläche „Unterer Dammweg / An der Sandgrube“ Das Gelände „An der Sandgrube“ in Neureut liegt im Außenbereich und ist nach § 35 Abs. 2 Baugesetzbuch (BauGB) zu"
+      },
+      {
+        "basis": "model",
+        "file": "667391",
+        "place": "osm:street:way/4774069",
+        "quote": "enötigt. Derzeit werden dazu Lösungsmöglichkeiten, u.a. auf dem Gelände des Kleintierzuchtvereins „Am Junkertschritt“ eruiert. Dabei handelt es sich um ein städtisches Grundstück. Westlich an den Brieftaubenzuchtverein Heimatliebe g"
       }
     ],
     "51713": [
@@ -62328,6 +62361,146 @@
         "quote": "er Laufzeit des Erbbaurechts an dem städtischen Grundstück Nr. 1257/1 mit 6.182 m² Erholungsfläche, Erbprinzenstraße, Friedrichsplatz"
       }
     ],
+    "51841": [
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:node/11341313309",
+        "quote": "Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 06/2024 11.700.000 € 12 GS Bergwald (OV) PE derzeit keine Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 04/2024 5.100.000 € 13 G"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:node/25929965",
+        "quote": "PE Baumaßnahme in Bearbeitung, Förderung beantragt 28/29 2031 Kostenrahmen 10/2023 21.000.000 € 39 Tullaschule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 40 Viktor-von-Scheffel-Schule"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:node/29847215",
+        "quote": "fschule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 7 Friedrich-Ebert-Schule PM Baumaßnahme in Arbeit, Minimallösung, Förderung teilweise beantragt 26/27 09/ 2028 Kostenrahmen 08/2024 1.900.000 €"
+      },
+      {
+        "basis": "model",
+        "file": "668876",
+        "place": "osm:poi:node/4171917602",
+        "quote": "len umzuwandeln. Bei der Lidellschule und der Schule am Weinweg sollen mit der Tullaschule und der Grundschule Rintheim „Campus-Lösungen“ gefunden werden, um möglichst gute Synergieeffekte zu erzeugen und Inklusion zu fördern. An der Turm"
+      },
+      {
+        "basis": "model",
+        "file": "668876",
+        "place": "osm:poi:node/525166780",
+        "quote": "schule sieht das Land in jedem Fall vor, diese in gesetzliche Ganztagsschulen umzuwandeln. Bei der Lidellschule und der Schule am Weinweg sollen mit der Tullaschule und der Grundschule Rintheim „Campus-Lösungen“ gefunden werden, u"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:node/6648291447",
+        "quote": "e Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2022 14.000. 000 € 41 Waldschule Neureut (OV) PM Baumaßnahme GT-Einrichtung in Bearbeitung, Förderung beantragt 26/27 12/ 2026 Kostenrahmen 11/2024 1.850.000 €"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:relation/4151078",
+        "quote": "schule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 40 Viktor-von-Scheffel-Schule PE derzeit keine Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2022 14.000. 000 € 41"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/100650913",
+        "quote": "handen, keine Baumaßnahme geplant ? ? 0 € 29 Nebeniusschule -/- Keine Erweiterung möglich, Nutzung Uhlandschule, keine Baumaßnahme geplant ? ? 0 € 30 Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zuges"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/1042986149",
+        "quote": "in Bearbeitung, Schulbauförderung beantragt 22/23 12/2026 Kostenberechnung 06/2022 30.760.000 € 36 Schule im Lustgarten (OV) PE Politische Entscheidung ausstehend, BMK-Freigabe/Konzeptbeschluss ausstehend ? ? Kostenrahmen 10/2024 9 .900.00"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/116001854",
+        "quote": "nahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 04/2024 16.800.000 € 2 Anne-Frank-Schule GMS PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 11/2024 45-50.000.000 3 Augus"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/118469677",
+        "quote": "Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zugestimmt ? ? ? ? ? 31 Oberwaldschule Aue PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenberechnung 05/2023 24.900.000 € 32 Pestaloz"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/119931062",
+        "quote": "nicht vor ? ? ? ? ? 22 Hans-Thoma-Schule -/- in Prüfung SuS, keine Baumaßnahme geplant ? ? 0 € 23 Hardtschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis liegt noch nicht vor ? ? ? ? ? 24 Hebelschule -/- in Prüfung SuS, keine"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/123271222",
+        "quote": "lf.-Nr. Grundschule Abtl. Bemerkungen DHH Zeitplan Kostenart Kostenstand Kosten 1 Adam-Remmele-Schule PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 04/2024 16.800.000 € 2 Anne-Frank"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/125626167",
+        "quote": "sschule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 5 Eichelgartenschule PM Baumaßnahme in Bearbeitung, Förderung beantragt 26/27 09/ 2028 Kostenschätzung 02/2025 5.542.000 € 6 Eichendorffschu"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/126129628",
+        "quote": "05/2023 24.900.000 € 32 Pestalozzischule PE Machbarkeitsstudie derzeit in Bearbeitung ? ? ? ? ? 33 Riedschule PE derzeit keine Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 04/2022 23.000.000 € 34 Schil"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/132049336",
+        "quote": "usschule -/- Keine Erweiterung möglich, Nutzung Uhlandschule, keine Baumaßnahme geplant ? ? 0 € 30 Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zugestimmt ? ? ? ? ? 31 Oberwaldschule Aue PM Baumaßna"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/1392446690",
+        "quote": "€ 37 Südendschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis liegt noch nicht vor ? ? ? ? ? 38 Südschule Neureut (OV) PE Baumaßnahme in Bearbeitung, Förderung beantragt 28/29 2031 Kostenrahmen 10/2023 21.000.000 € 39 Tullaschule -/"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/160612274",
+        "quote": "e Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2020 35.000.000 € 27 Leopoldschule PM Baumaßnahme in Bearbeitung, Förderung beantragt 26/27 09/ 2027 Kostenrahmen 04/2024 1.130.000 € 28 Marylandschule -"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/161707904",
+        "quote": "21 Gutenbergschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis liegt noch nicht vor ? ? ? ? ? 22 Hans-Thoma-Schule -/- in Prüfung SuS, keine Baumaßnahme geplant ? ? 0 € 23 Hardtschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis li"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:poi:way/23232312",
+        "quote": "ruktur vorh., keine Baumaßnahme geplant, Förderung beantragt fertiggestellt fertiggestellt 0 € 35 Schloss-Schule Durlach PM Baumaßnahme in Bearbeitung, Schulbauförderung beantragt 22/23 12/2026 Kostenberechnung 06/2022 30.760.000 € 36 Schu"
+      },
+      {
+        "basis": "model",
+        "file": "668876",
+        "place": "osm:poi:way/27081689",
+        "quote": "der Schulen ändern (Ringtausch Vogesenschule in Kimmelmannschule, Hardtschule in Vogesenschule und Federbachschule in Hardtschule), was eine Raumplanung erschwert. Daraus resultiert, dass eine Umsetzung des Rechtsanspruchs erst im"
+      },
+      {
+        "basis": "model",
+        "file": "668876",
+        "place": "osm:poi:way/540038373",
+        "quote": "den, wenn es unterschiedliche Abholzeiten gäbe. Für die beiden Startchancenschulen Albschule und Vogesenschule sieht das Land in jedem Fall vor, diese in gesetzliche Ganztagsschulen umzuwandeln. Bei der Lidellschule und der Schul"
+      },
+      {
+        "basis": "model",
+        "file": "667700",
+        "place": "osm:street:way/3431433",
+        "quote": "1.900.000 € 8 Gartenschule PE Umbau Inseltheater, erst nach Staatstheater umsetzbar ? ? ? ? ? 9 GS Am Rennbuckel PM Baumaßnahme in Arbeit, Projektleitung PM muss festgelegt werden 28/29 ? Kostenrahmen 12/2024 3.700.000 € 10 GS Am Wa"
+      }
+    ],
     "51874": [
       {
         "basis": "title",
@@ -62470,14 +62643,14 @@
     ],
     "52041": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:street:way/4060183",
         "quote": "Aufstockung Mehrfamilienwohnhaus Bernhardstraße"
       }
     ],
     "52042": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:address:way/105633167:1",
         "quote": "Umnutzung Kirche und Neubau Wohnen Michiganstraße 1, Nordstadt"
       }
@@ -62491,21 +62664,17 @@
     ],
     "52122": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:poi:way/150797693",
         "quote": "Instandhaltung Hallenbad Grötzingen (interfraktioneller Antrag)"
       }
     ],
     "52133": [
       {
-        "basis": "title",
-        "place": "osm:poi:node/289245508",
-        "quote": "Joint-Venture zwischen Badischem Staatstheater und Sandkorn-Theater im Ordensteinsaal"
-      },
-      {
-        "basis": "title",
-        "place": "osm:poi:way/1113356599",
-        "quote": "Joint-Venture zwischen Badischem Staatstheater und Sandkorn-Theater im Ordensteinsaal"
+        "basis": "model",
+        "file": "668815",
+        "place": "osm:address:way/110321037:11c",
+        "quote": "raum umgewidmet wird. Dabei wurde u.a. der Ordensteinsaal im ehemaligen Badischen Konservatorium (Kaiserallee 11c) besichtigt. Das Amt für Hochbau und Gebäudewirtschaft hat nach einer Begehung mit den Vertreter*innen des Staatst"
       }
     ],
     "52160": [
@@ -62582,6 +62751,146 @@
         "quote": "Entwicklung der Kosten und Zuschauerzahlen am Badischen Staatstheater Karlsruhe"
       }
     ],
+    "52204": [
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:node/11341313309",
+        "quote": "Ganztagsplätzen zum Schuljahr 2026/27 dieselbe sein wird wie aktuell. Es wird mit der Grundschule Bergwald auch eine Schule geben, die den Rechtsanspruch aufgrund fehlender Räume und Mensa (noch) nicht erfüllt. Gleichzeitig w"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:node/25929965",
+        "quote": "tzliche Ganztagsschulen umzuwandeln. Bei der Lidellschule und der Schule am Weinweg sollen mit der Tullaschule und der Grundschule Rintheim „Campus-Lösungen“ gefunden werden, um möglichst gute Synergieeffekte zu erzeugen und Inkl"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:node/29847215",
+        "quote": "fschule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 7 Friedrich-Ebert-Schule PM Baumaßnahme in Arbeit, Minimallösung, Förderung teilweise beantragt 26/27 09/ 2028 Kostenrahmen 08/2024 1.900.000 €"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:node/4171917602",
+        "quote": "len umzuwandeln. Bei der Lidellschule und der Schule am Weinweg sollen mit der Tullaschule und der Grundschule Rintheim „Campus-Lösungen“ gefunden werden, um möglichst gute Synergieeffekte zu erzeugen und Inklusion zu fördern. An der Turm"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:node/525166780",
+        "quote": "schule sieht das Land in jedem Fall vor, diese in gesetzliche Ganztagsschulen umzuwandeln. Bei der Lidellschule und der Schule am Weinweg sollen mit der Tullaschule und der Grundschule Rintheim „Campus-Lösungen“ gefunden werden, u"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:node/6648291447",
+        "quote": "e Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2022 14.000. 000 € 41 Waldschule Neureut (OV) PM Baumaßnahme GT-Einrichtung in Bearbeitung, Förderung beantragt 26/27 12/ 2026 Kostenrahmen 11/2024 1.850.000 €"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:relation/4151078",
+        "quote": "schule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 40 Viktor-von-Scheffel-Schule PE derzeit keine Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2022 14.000. 000 € 41"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/100650913",
+        "quote": "handen, keine Baumaßnahme geplant ? ? 0 € 29 Nebeniusschule -/- Keine Erweiterung möglich, Nutzung Uhlandschule, keine Baumaßnahme geplant ? ? 0 € 30 Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zuges"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/1042986149",
+        "quote": "in Bearbeitung, Schulbauförderung beantragt 22/23 12/2026 Kostenberechnung 06/2022 30.760.000 € 36 Schule im Lustgarten (OV) PE Politische Entscheidung ausstehend, BMK-Freigabe/Konzeptbeschluss ausstehend ? ? Kostenrahmen 10/2024 9 .900.00"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/116001854",
+        "quote": "nahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 04/2024 16.800.000 € 2 Anne-Frank-Schule GMS PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 11/2024 45-50.000.000 3 Augus"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/118469677",
+        "quote": "Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zugestimmt ? ? ? ? ? 31 Oberwaldschule Aue PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenberechnung 05/2023 24.900.000 € 32 Pestaloz"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:way/119931062",
+        "quote": "Zudem werden sich die Standorte der Schulen ändern (Ringtausch Vogesenschule in Kimmelmannschule, Hardtschule in Vogesenschule und Federbachschule in Hardtschule), was eine Raumplanung erschwert. Daraus resultiert, dass eine"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/123271222",
+        "quote": "lf.-Nr. Grundschule Abtl. Bemerkungen DHH Zeitplan Kostenart Kostenstand Kosten 1 Adam-Remmele-Schule PM Baumaßnahme steht an, Bearbeitung wegen Haushaltslage gestoppt ? ? Kostenschätzung 04/2024 16.800.000 € 2 Anne-Frank"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/125626167",
+        "quote": "sschule -/- Infrastruktur vorhanden, keine Baumaßnahme geplant fertiggestellt fertiggestellt 0 € 5 Eichelgartenschule PM Baumaßnahme in Bearbeitung, Förderung beantragt 26/27 09/ 2028 Kostenschätzung 02/2025 5.542.000 € 6 Eichendorffschu"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/126129628",
+        "quote": "05/2023 24.900.000 € 32 Pestalozzischule PE Machbarkeitsstudie derzeit in Bearbeitung ? ? ? ? ? 33 Riedschule PE derzeit keine Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 04/2022 23.000.000 € 34 Schil"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/132049336",
+        "quote": "usschule -/- Keine Erweiterung möglich, Nutzung Uhlandschule, keine Baumaßnahme geplant ? ? 0 € 30 Nordschule Neureut (OV) PE derzeit keine Bearbeitung, OV hat Standort nicht zugestimmt ? ? ? ? ? 31 Oberwaldschule Aue PM Baumaßna"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/1392446690",
+        "quote": "€ 37 Südendschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis liegt noch nicht vor ? ? ? ? ? 38 Südschule Neureut (OV) PE Baumaßnahme in Bearbeitung, Förderung beantragt 28/29 2031 Kostenrahmen 10/2023 21.000.000 € 39 Tullaschule -/"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/160612274",
+        "quote": "e Bearbeitung, BMK-Freigabe/Konzeptbeschluss erforderlich ? ? Kostenrahmen 02/2020 35.000.000 € 27 Leopoldschule PM Baumaßnahme in Bearbeitung, Förderung beantragt 26/27 09/ 2027 Kostenrahmen 04/2024 1.130.000 € 28 Marylandschule -"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/161707904",
+        "quote": "21 Gutenbergschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis liegt noch nicht vor ? ? ? ? ? 22 Hans-Thoma-Schule -/- in Prüfung SuS, keine Baumaßnahme geplant ? ? 0 € 23 Hardtschule PE Machbarkeitsstudie in Bearbeitung, Ergebnis li"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:poi:way/23232312",
+        "quote": "ruktur vorh., keine Baumaßnahme geplant, Förderung beantragt fertiggestellt fertiggestellt 0 € 35 Schloss-Schule Durlach PM Baumaßnahme in Bearbeitung, Schulbauförderung beantragt 22/23 12/2026 Kostenberechnung 06/2022 30.760.000 € 36 Schu"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:way/27081689",
+        "quote": "der Schulen ändern (Ringtausch Vogesenschule in Kimmelmannschule, Hardtschule in Vogesenschule und Federbachschule in Hardtschule), was eine Raumplanung erschwert. Daraus resultiert, dass eine Umsetzung des Rechtsanspruchs erst im"
+      },
+      {
+        "basis": "model",
+        "file": "669048",
+        "place": "osm:poi:way/540038373",
+        "quote": "den, wenn es unterschiedliche Abholzeiten gäbe. Für die beiden Startchancenschulen Albschule und Vogesenschule sieht das Land in jedem Fall vor, diese in gesetzliche Ganztagsschulen umzuwandeln. Bei der Lidellschule und der Schul"
+      },
+      {
+        "basis": "model",
+        "file": "669058",
+        "place": "osm:street:way/3431433",
+        "quote": "1.900.000 € 8 Gartenschule PE Umbau Inseltheater, erst nach Staatstheater umsetzbar ? ? ? ? ? 9 GS Am Rennbuckel PM Baumaßnahme in Arbeit, Projektleitung PM muss festgelegt werden 28/29 ? Kostenrahmen 12/2024 3.700.000 € 10 GS Am Wa"
+      }
+    ],
     "52206": [
       {
         "basis": "title",
@@ -62589,11 +62898,27 @@
         "quote": "Baubeschluss: Bahnübergangsbeseitigung Brunnenstückweg"
       }
     ],
+    "52207": [
+      {
+        "basis": "model",
+        "file": "669765",
+        "place": "osm:street:way/3665750",
+        "quote": "lengrabens in Ettlingen und Karlsruhe (Maßnahme M3) • Neubau eines steuerbaren Auslaufbauwerkes am Petergraben in Karlsruhe (Maßnahme M4) Die Verfeinerung der Planung macht die Aktualisierung der Steuerung des Eto- und Autobahn"
+      }
+    ],
     "52208": [
       {
         "basis": "title",
         "place": "osm:street:way/4077882",
         "quote": "aft und Kundendienst für die Gewerke Heizung, Lüftung und Wasseraufbereitung im Gebäudekomplex ZKM, Lorenzstraße 9-27 in 76135 Karlsruhe"
+      }
+    ],
+    "52210": [
+      {
+        "basis": "model",
+        "file": "669071",
+        "place": "osm:street:way/159054290",
+        "quote": "1.814.00090.7001.723.300 Betriebskostenzuschuss KEK (THH3100) 209.00010.450198.550 Verlustabdeckung Fächerbad (THH 5200)5.000.000250.0004.750.000 Verlustabdeckung KBG (THH 5200)4.000.000200.0003.800.000 Summe 162.285.55010.136.77"
       }
     ],
     "52218": [
@@ -62651,6 +62976,80 @@
         "basis": "model",
         "place": "osm:address:way/130654292:10",
         "quote": "Bestellung eines Erbbaurechtes an dem Grundstück Nr. 14590 mit 10.007 qm, Gebäude- und Freifläche, Wikingerstraße 10 zugunsten der Firma RH Holding GmbH"
+      }
+    ],
+    "52302": [
+      {
+        "basis": "model",
+        "file": "670428",
+        "place": "osm:poi:node/124230973",
+        "quote": ".100,00 € 5.100,00 € 2025/0681 1500 Stadtamt Durlach Mehrerträge aus Vermietungseinnahm en bei der Nikolauskapelle 12.100,00 € 12.100,00 € 2025/0681 1500 Stadtamt Durlach Streichung des Budget für Zuschüss e bei der Karlsburg aufgrun"
+      },
+      {
+        "basis": "model",
+        "file": "670427",
+        "place": "osm:poi:node/6245477791",
+        "quote": "me Vierordtbad ab 01.01.2028 0,00 0,00 2025/0871 5200 Bäderbetriebe Schließung des Rheinstrandbads Rappenwört für 2 Jahre ‐ während Ausbau des Restaurants und Ertüchtigung des Freibads 902.245,00 902.245,00 2025/0591 6200 Liege"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:poi:node/659502171",
+        "quote": "t bestehen 4.000,00 4.000,00 2025/0568 4100 Kulturamt Besetzungssperre aufgrund der Schließung des Stadtmuseum ‐ Eins tellung des Ausstellungsprograms (siehe auch Maßnahme GR) 68.300,00 111.700,00 2025/0568 4100 Kulturamt Bes"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:poi:way/125335287",
+        "quote": "ausgaben Großmarktreinigung 55.000,00 55.000,00 2025/0565 7200 Marktamt Minderausgaben Stromkosten Großmarkt 9.000,00 9.000,00 2025/0565 7200 Marktamt Gebühren im Bereich Großmarkt ‐ Mehrerträge in Folge vonBeschlussvorlage 202"
+      },
+      {
+        "basis": "model",
+        "file": "670428",
+        "place": "osm:poi:way/23229362",
+        "quote": "200,00 € 26.200,00 € 2025/0681 1500 Stadtamt Durlach Mehrerträge aus Vermietungseinnahm en bei der Karlsburg 5.100,00 € 5.100,00 € 2025/0681 1500 Stadtamt Durlach Mehrerträge aus Vermietungseinnahm en bei der Nikolauskapelle 12"
+      },
+      {
+        "basis": "model",
+        "file": "670428",
+        "place": "osm:poi:way/54828232",
+        "quote": ".200,00 € 1.200,00 € 2025/0681 1500 Stadtamt Durlach Mehrerträge aus Vermietungseinnahm en bei der Festhalle 26.200,00 € 26.200,00 € 2025/0681 1500 Stadtamt Durlach Mehrerträge aus Vermietungseinnahm en bei der Karlsburg 5.100,"
+      },
+      {
+        "basis": "model",
+        "file": "670428",
+        "place": "osm:poi:way/7652212",
+        "quote": "hwarzwaldvereins in Neureut 10.000,00 € 10.000,00 € 1500 OV Neureut Erhöhung der Entgelte für die Badnerlandhalle 0,00 € 0,00 € 1500 OV Neureut Personaleinsparungen 168.313,00 € 148.313,00 € 1500 OV Wettersbach Abgabe Verwaltung Li"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:street:way/103361548",
+        "quote": "20.000,00 2025/0559 6700 Gartenbauamt Ganzjähriger Verbleib des portugiesisc hen Lorbeers auf dem Marktplatz 10.000,00 10.000,00 2025/0559 6700 Gartenbauamt Reduzierung des Mittelansatzes im Förd erprogramm für Hof‐, Dach‐ und"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:street:way/3426306",
+        "quote": "e 3.000,00 3.000,00 2025/0560 6100 Stadtplanungsamt Kostenreduzierung bei Realisierung swettbewerb Bahnhofplatz Nord 0,00 125.000,00 2025/0560 6100 Stadtplanungsamt Kritische Betrachtung Begleitung v on Bplänen / Planungen 46.5"
+      },
+      {
+        "basis": "model",
+        "file": "670427",
+        "place": "osm:street:way/369401366",
+        "quote": "500.000,00 2025/0604 8800 Hochbau‐ und Gebäudewirtschaft Streichung Mietkostenzuschüsse Hallen am Festplatz (u.a. Pfenni gbasar) ‐ Entfall Bezuschussung insgesamt 48.000,00 48.000,00 2025/0604 8800 Hochbau‐ und Gebäudewirtsc"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:street:way/4230597",
+        "quote": "\"Durlacher Allee, Güterumgehungsbahn Karlsru he 4210, Durlacher Allee 106 (Alter Gleisbauhof) und Ostring\" (2028 auf 2030) 0,00 0,00 2025/0560 6100 Stadtplanungsamt Verzicht auf Verkehrsdatenerhebung mittels Zählschleifen a"
+      },
+      {
+        "basis": "model",
+        "file": "670426",
+        "place": "osm:street:way/4232342",
+        "quote": "hung Öffentlichkeitsarbeit 35.000,00 15.000,00 2025/0560 6100 Stadtplanungsamt Verschiebung Bplan \"Durlacher Allee, Güterumgehungsbahn Karlsru he 4210, Durlacher Allee 106 (Alter Gleisbauhof) und Ostring\" (2028 auf 2030) 0,00 0,00 20"
       }
     ],
     "52309": [
@@ -62715,7 +63114,7 @@
     ],
     "52345": [
       {
-        "basis": "title",
+        "basis": "model",
         "place": "osm:address:way/105633167:1",
         "quote": "Umnutzung Kirche und Neubau Wohnen Michiganstraße 1, Nordstadt"
       }
@@ -70398,6 +70797,11 @@
       "name": "Haus der Familie",
       "precision": "site"
     },
+    "osm:poi:node/4171917602": {
+      "kind": "school",
+      "name": "Grundschule Rintheim",
+      "precision": "site"
+    },
     "osm:poi:node/4225635190": {
       "kind": "building",
       "name": "Blumenmarkt",
@@ -70713,6 +71117,11 @@
       "name": "Friedhof Palmbach",
       "precision": "site"
     },
+    "osm:poi:way/1004067730": {
+      "kind": "place",
+      "name": "FC Neureut 08",
+      "precision": "site"
+    },
     "osm:poi:way/100650913": {
       "kind": "school",
       "name": "Uhlandschule",
@@ -70973,6 +71382,11 @@
       "name": "Südschule Neureut",
       "precision": "site"
     },
+    "osm:poi:way/1434434209": {
+      "kind": "place",
+      "name": "Turngemeinde Neureut 1893",
+      "precision": "site"
+    },
     "osm:poi:way/1450885233": {
       "kind": "place",
       "name": "BBBank Wildpark",
@@ -71086,6 +71500,11 @@
     "osm:poi:way/160614498": {
       "kind": "school",
       "name": "Karlshochschule International University",
+      "precision": "site"
+    },
+    "osm:poi:way/161707904": {
+      "kind": "school",
+      "name": "Hans-Thoma-Schule",
       "precision": "site"
     },
     "osm:poi:way/162249623": {
@@ -72501,6 +72920,11 @@
     "osm:street:way/3431428": {
       "kind": "street",
       "name": "Landauer Straße",
+      "precision": "extent"
+    },
+    "osm:street:way/3431433": {
+      "kind": "street",
+      "name": "Am Rennbuckel",
       "precision": "extent"
     },
     "osm:street:way/3453100": {
@@ -74378,6 +74802,11 @@
       "name": "Im Speitel",
       "precision": "extent"
     },
+    "osm:street:way/4408410": {
+      "kind": "street",
+      "name": "An der Sandgrube",
+      "precision": "extent"
+    },
     "osm:street:way/4408424": {
       "kind": "street",
       "name": "Am Pfinztor",
@@ -74811,6 +75240,125 @@
         }
       ]
     },
+    "48063": {
+      "references": [
+        {
+          "file": "644174",
+          "place": "osm:street:way/132518242",
+          "quote": "che und Grün, keine direkte Bebauung). Des Weiteren wird die Situation mit der parallel führenden Hangstraße von manchen Bürgen als verkehrsplanerisch unglücklich betrachtet. Aufgrund der Steinkreuz- und Hangstraße ergibt sich"
+        },
+        {
+          "place": "osm:street:way/3924721",
+          "quote": "Möglichkeiten der Umgestaltung in der Steinkreuzstr. zwischen Katzenberg- und Ringstr."
+        },
+        {
+          "file": "644174",
+          "place": "osm:street:way/4404806",
+          "quote": "anungen nach Vollendung dem Ortschaftsrat vor. Begründung: Die Steinkreuzstraße wurde zwischen Katzenbergstraße und Ortsausgang Richtung Ettlingen umgestaltet. Der Bereich zwischen Katzenbergstraße und Ortsausgang Richtung Durlach"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [
+            "osm:street:way/3924721",
+            "osm:street:way/4404806"
+          ],
+          "form": "segment",
+          "locators": [
+            "osm:street:way/132518242"
+          ],
+          "targets": [
+            "osm:street:way/30477286"
+          ]
+        }
+      ]
+    },
+    "50173": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/262435736"
+          ]
+        }
+      ]
+    },
+    "51657": {
+      "references": [
+        {
+          "file": "665812",
+          "place": "osm:street:way/4048288",
+          "quote": "33 37 40 47 43 53 24 26 32 45 30 29 34a 31 36 41 49 39 29 31 35b 46 48 52 38 45 53 34 Wilhelmstraße Marienstraße 34 36 33 39 35 41 45 51 36 49 35 25 32 39 51 49 51a 35 27 35a 37 43 45 47 50 41 43 Werderplatz Ladezone werktags 7 -19"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "area",
+          "locators": [
+            "osm:street:way/4048288"
+          ],
+          "targets": [
+            "osm:street:way/262435736"
+          ]
+        }
+      ]
+    },
+    "51707": {
+      "references": [
+        {
+          "file": "667391",
+          "place": "osm:street:way/3527431",
+          "quote": "Das Gebiet wurde mit dem Bebauungsplan „Westlich der Erzberger Straße zwischen New-York-Straße und Lilienthalstraße“ (in Kraft getreten am 16. Dezember 2022) überplant, welcher für das Sportgelände der Cougars ein urbanes Gebiet mit B"
+        },
+        {
+          "file": "667391",
+          "place": "osm:street:way/4242629",
+          "quote": "nanzministerium. Das Gebiet wurde mit dem Bebauungsplan „Westlich der Erzberger Straße zwischen New-York-Straße und Lilienthalstraße“ (in Kraft getreten am 16. Dezember 2022) überplant, welcher für das Sportgelände der Cougars ei"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "area",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1004067730",
+            "osm:poi:way/1434434209",
+            "osm:street:way/4360151",
+            "osm:street:way/4408410"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/3527431",
+            "osm:street:way/4242629"
+          ],
+          "targets": [
+            "osm:street:way/3527428"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/4774069"
+          ]
+        }
+      ]
+    },
     "51758": {
       "references": [],
       "units": [
@@ -74862,7 +75410,227 @@
         }
       ]
     },
+    "51805": {
+      "references": [],
+      "units": []
+    },
     "51815": {
+      "references": [],
+      "units": []
+    },
+    "51841": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3431433"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/11341313309"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/25929965"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/29847215"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/4171917602"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/525166780"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/6648291447"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:relation/4151078"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/100650913"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1042986149"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/116001854"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/118469677"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/119931062"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/123271222"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/125626167"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/126129628"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/132049336"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1392446690"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/160612274"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/161707904"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/23232312"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/27081689"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/540038373"
+          ]
+        }
+      ]
+    },
+    "51884": {
       "references": [],
       "units": []
     },
@@ -74880,6 +75648,10 @@
         }
       ]
     },
+    "51955": {
+      "references": [],
+      "units": []
+    },
     "52002": {
       "references": [],
       "units": []
@@ -74887,6 +75659,98 @@
     "52019": {
       "references": [],
       "units": []
+    },
+    "52041": {
+      "references": [
+        {
+          "file": "667845",
+          "place": "osm:poi:node/3770510514",
+          "quote": "aus liegt direkt gegenüber der Kirche St. Bernhard mit dessen Vorplatz sowie in der Blickachse zum Durlacher Tor und dem Bernhardusplatz. Die geplante Aufstockung des Vorhabens ist durch seine prominente Lage städtebaulich präs"
+        },
+        {
+          "file": "667845",
+          "place": "osm:poi:way/1497031005",
+          "quote": "über der Kirche St. Bernhard mit dessen Vorplatz sowie in der Blickachse zum Durlacher Tor und dem Bernhardusplatz. Die geplante Aufstockung des Vorhabens ist durch seine prominente Lage städtebaulich präsent und wird somit dem G"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:poi:node/3770510514",
+            "osm:poi:way/1497031005"
+          ],
+          "targets": [
+            "osm:street:way/4060183"
+          ]
+        }
+      ]
+    },
+    "52042": {
+      "references": [
+        {
+          "file": "668118",
+          "place": "osm:street:way/3454244",
+          "quote": "den. Das Grundstück liegt am nördlichen Ende des baumbestandenen Grünstreifens zwischen Knielinger Allee und Michiganstraße, durch den ein kleiner Weg führt. Die Wohnbebauung im Westen hat drei Vollgeschosse, die Zeilen im"
+        },
+        {
+          "file": "668118",
+          "place": "osm:street:way/3454247",
+          "quote": "ichtet, ist ein Kulturdenkmal gemäß § 2 Denkmalschutzgesetz. Es befindet sich auf der Südseite der Michiganstraße, die als sogenannter „Schlossstrahl“ eine besondere städtebauliche Bedeutung hat. Aus diesen Gründen soll die Planung"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/3454244",
+            "osm:street:way/3454247"
+          ],
+          "targets": [
+            "osm:address:way/105633167:1"
+          ]
+        }
+      ]
+    },
+    "52079": {
+      "references": [],
+      "units": []
+    },
+    "52086": {
+      "references": [],
+      "units": []
+    },
+    "52122": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/150797693"
+          ]
+        }
+      ]
+    },
+    "52133": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:address:way/110321037:11c"
+          ]
+        }
+      ]
     },
     "52194": {
       "references": [
@@ -74909,6 +75773,250 @@
         }
       ]
     },
+    "52204": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3431433"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/11341313309"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/25929965"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/29847215"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/4171917602"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/525166780"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/6648291447"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:relation/4151078"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/100650913"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1042986149"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/116001854"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/118469677"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/119931062"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/123271222"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/125626167"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/126129628"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/132049336"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/1392446690"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/160612274"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/161707904"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/23232312"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/27081689"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/540038373"
+          ]
+        }
+      ]
+    },
+    "52207": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3665750"
+          ]
+        }
+      ]
+    },
+    "52210": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/159054290"
+          ]
+        }
+      ]
+    },
+    "52220": {
+      "references": [],
+      "units": []
+    },
     "52236": {
       "references": [],
       "units": [
@@ -74923,6 +76031,10 @@
           ]
         }
       ]
+    },
+    "52239": {
+      "references": [],
+      "units": []
     },
     "52281": {
       "references": [],
@@ -74950,6 +76062,119 @@
           ]
         }
       ]
+    },
+    "52301": {
+      "references": [],
+      "units": []
+    },
+    "52302": {
+      "references": [],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/124230973"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/6245477791"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:node/659502171"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/125335287"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/23229362"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/54828232"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:poi:way/7652212"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/103361548"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/3426306"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [],
+          "targets": [
+            "osm:street:way/369401366"
+          ]
+        },
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "area",
+          "locators": [],
+          "targets": [
+            "osm:street:way/4230597",
+            "osm:street:way/4232342"
+          ]
+        }
+      ]
+    },
+    "52330": {
+      "references": [],
+      "units": []
     },
     "52333": {
       "references": [],
@@ -74984,6 +76209,34 @@
           "locators": [],
           "targets": [
             "osm:poi:way/4068431"
+          ]
+        }
+      ]
+    },
+    "52345": {
+      "references": [
+        {
+          "file": "669939",
+          "place": "osm:street:way/3454244",
+          "quote": "stellt werden. Das Grundstück liegt am nördlichen Ende des baumbestandenen Grünstreifens zwischen Knielinger Allee und Michiganstraße, durch den ein kleiner Weg führt. Die Wohnbebauung im Westen hat drei Vollgeschosse, die Zeilen im"
+        },
+        {
+          "file": "669939",
+          "place": "osm:street:way/3454247",
+          "quote": "ichtet, ist ein Kulturdenkmal gemäß § 2 Denkmalschutzgesetz. Es befindet sich auf der Südseite der Michiganstraße, die als sogenannter „Schlossstrahl“ eine besondere städtebauliche Bedeutung hat. Aus diesen Gründen soll die Planung"
+        }
+      ],
+      "units": [
+        {
+          "boundaries": [],
+          "endpoints": [],
+          "form": "site",
+          "locators": [
+            "osm:street:way/3454244",
+            "osm:street:way/3454247"
+          ],
+          "targets": [
+            "osm:address:way/105633167:1"
           ]
         }
       ]

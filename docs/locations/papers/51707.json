@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2027-01-01T12:56:28.135Z",
+  "id": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/papers/vo/51707",
+  "model": "qwen3.8-flash",
+  "places": {
+    "address|osm:address:way/132269167:17|": "context",
+    "address|osm:address:way/132269293:3|": "context",
+    "junction|osm:street:way/121667679|": "context",
+    "junction|osm:street:way/4267671|": "context",
+    "junction|osm:street:way/4269651|": "context",
+    "junction|osm:street:way/4301837|": "context",
+    "junction|osm:street:way/4360151|": "affected",
+    "junction|osm:street:way/4392974|": "context",
+    "junction|osm:street:way/4408410|": "affected",
+    "junction|osm:street:way/4439019|": "context",
+    "place|osm:poi:node/5887068644|": "context",
+    "place|osm:poi:node/6236352432|": "context",
+    "place|osm:poi:node/7184652228|": "context",
+    "place|osm:poi:way/1004067730|": "affected",
+    "place|osm:poi:way/1434434209|": "affected",
+    "place|osm:street:way/3527428|": "affected",
+    "place|osm:street:way/3527431|": "context",
+    "place|osm:street:way/4231280|": "context",
+    "place|osm:street:way/4242629|": "context",
+    "place|osm:street:way/4360151|": "affected",
+    "place|osm:street:way/4408410|": "affected",
+    "place|osm:street:way/4774069|": "affected"
+  },
+  "promptVersion": "location-de-v3",
+  "provider": "opencode-go",
+  "sourceHash": "eeda2ca94268e122c988b39d1f41495f3bdc37b8f91deeb0bc9f0174a2750e2e",
+  "units": [
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "area",
+      "locators": [],
+      "targets": [
+        "junction|osm:street:way/4360151|",
+        "junction|osm:street:way/4408410|",
+        "place|osm:poi:way/1004067730|",
+        "place|osm:poi:way/1434434209|",
+        "place|osm:street:way/4360151|",
+        "place|osm:street:way/4408410|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [
+        "place|osm:street:way/3527431|",
+        "place|osm:street:way/4242629|"
+      ],
+      "targets": [
+        "place|osm:street:way/3527428|"
+      ]
+    },
+    {
+      "boundaries": [],
+      "endpoints": [],
+      "form": "site",
+      "locators": [],
+      "targets": [
+        "place|osm:street:way/4774069|"
+      ]
+    }
+  ]
+}
